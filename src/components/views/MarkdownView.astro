@@ -1,0 +1,54 @@
+---
+// Página de texto longo (Markdown em src/content/pages/<lang>/<key>.md) com slot opcional ao lado
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getPage } from '../../lib/content';
+import { defaultLang, type Lang, type RouteKey } from '../../i18n/routes';
+
+interface Props {
+	routeKey: RouteKey;
+}
+
+const { routeKey } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const { lead, Content } = await getPage(routeKey, lang);
+const hasAside = Astro.slots.has('aside');
+---
+
+<PageLayout routeKey={routeKey} lead={lead}>
+	<div class:list={['layout', { 'has-aside': hasAside }]}>
+		<article class="prose">
+			<Content />
+			<slot />
+		</article>
+		{
+			hasAside && (
+				<aside class="aside">
+					<slot name="aside" />
+				</aside>
+			)
+		}
+	</div>
+</PageLayout>
+
+<style>
+	.layout {
+		display: grid;
+		gap: var(--s-7);
+	}
+
+	.prose > :global(h2:first-child) {
+		margin-block-start: 0;
+	}
+
+	@media (min-width: 60rem) {
+		.has-aside {
+			grid-template-columns: minmax(0, 1fr) 20rem;
+		}
+
+		.aside {
+			position: sticky;
+			top: calc(var(--header-h) + var(--s-5));
+			align-self: start;
+		}
+	}
+</style>

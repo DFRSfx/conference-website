@@ -1,0 +1,103 @@
+---
+import { site } from '../config/site';
+import { localizePath, type Lang, type RouteKey } from '../i18n/routes';
+import { formatRange, pageMeta, t } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props {
+	lang: Lang;
+	routeKey?: RouteKey;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', 'contact'];
+---
+
+<footer class="site-footer">
+	<div class="container grid-footer">
+		<div class="stack about">
+			<p class="brand"><Logo /> {site.name}</p>
+			<p class="muted">{site.fullName[lang]}</p>
+			<p>
+				{formatRange(new Date(site.start), new Date(site.end), lang)} · {site.city}, {site.country[lang]}
+			</p>
+		</div>
+
+		<nav aria-labelledby="footer-links">
+			<h2 id="footer-links" class="f-heading">{tr('footer.links')}</h2>
+			<ul role="list">
+				{
+					quick.map((key) => (
+						<li>
+							<a href={localizePath(key, lang)}>{pageMeta[key].title[lang]}</a>
+						</li>
+					))
+				}
+				<li><a href={site.links.reviewers} rel="noopener">{tr('footer.reviewers')}</a></li>
+			</ul>
+		</nav>
+
+		<div>
+			<h2 class="f-heading">{tr('footer.contact')}</h2>
+			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+			<p class="muted small">{site.organizer[lang]}</p>
+		</div>
+	</div>
+	<div class="container legal">
+		<p class="muted small">© 2026 {site.name}</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-block-start: var(--s-8);
+		padding-block: var(--s-7) var(--s-5);
+		background: var(--c-surface);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.grid-footer {
+		display: grid;
+		gap: var(--s-6);
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: var(--s-2);
+		font-weight: 700;
+		font-size: var(--fs-1);
+	}
+
+	.f-heading {
+		font-size: var(--fs--1);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--c-text-muted);
+		margin-block-end: var(--s-3);
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-2);
+	}
+
+	a {
+		color: var(--c-text);
+	}
+
+	.small {
+		font-size: var(--fs--1);
+		margin-block-start: var(--s-2);
+	}
+
+	.legal {
+		margin-block-start: var(--s-6);
+		padding-block-start: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
+	}
+</style>

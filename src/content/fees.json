@@ -1,0 +1,40 @@
+[
+	{
+		"id": "author-onsite",
+		"category": { "pt": "Autor", "en": "Author" },
+		"mode": "onsite",
+		"early": 350,
+		"late": 420,
+		"note": { "pt": "Inclui atas, almoços, coffee breaks e jantar da conferência.", "en": "Includes proceedings, lunches, coffee breaks and conference dinner." }
+	},
+	{
+		"id": "student-onsite",
+		"category": { "pt": "Estudante (autor)", "en": "Student (author)" },
+		"mode": "onsite",
+		"early": 250,
+		"late": 300,
+		"note": { "pt": "Requer comprovativo de matrícula.", "en": "Proof of enrolment required." }
+	},
+	{
+		"id": "attendee-onsite",
+		"category": { "pt": "Participante sem artigo", "en": "Attendee without paper" },
+		"mode": "onsite",
+		"early": 150,
+		"late": 180
+	},
+	{
+		"id": "author-online",
+		"category": { "pt": "Autor (apresentação remota)", "en": "Author (remote presentation)" },
+		"mode": "online",
+		"early": 220,
+		"late": 260
+	},
+	{
+		"id": "attendee-online",
+		"category": { "pt": "Participante online sem artigo", "en": "Online attendee without paper" },
+		"mode": "online",
+		"early": 0,
+		"late": 0,
+		"note": { "pt": "Gratuito, mediante registo.", "en": "Free, registration required." }
+	}
+]

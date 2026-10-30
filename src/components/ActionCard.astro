@@ -1,0 +1,52 @@
+---
+// Cartão lateral com chamadas à ação (submeter, template, próximo prazo)
+import { site } from '../config/site';
+import { defaultLang, localizePath, type Lang } from '../i18n/routes';
+import { formatDate, t } from '../i18n/ui';
+import { getDates } from '../lib/content';
+
+interface Props {
+	showTemplate?: boolean;
+	showRegister?: boolean;
+}
+
+const { showTemplate = true, showRegister = false } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const next = (await getDates()).find((d) => d.status === 'next');
+---
+
+<div class="card stack">
+	{
+		next && (
+			<div>
+				<p class="eyebrow">{tr('dates.next')}</p>
+				<p class="deadline">{formatDate(next.data.date, lang)}</p>
+				<p class="muted">{next.data.label[lang]}</p>
+			</div>
+		)
+	}
+	<div class="buttons">
+		<a class="btn btn--primary" href={site.links.submit} rel="noopener">{tr('cta.submit')}</a>
+		{showRegister && <a class="btn btn--primary" href={site.links.register} rel="noopener">{tr('cta.register')}</a>}
+		{showTemplate && <a class="btn btn--secondary" href={site.links.template} download>{tr('home.template')}</a>}
+	</div>
+	<p><a href={localizePath('dates', lang)}>{tr('dates.all')} →</a></p>
+</div>
+
+<style>
+	.deadline {
+		font-size: var(--fs-2);
+		font-weight: 700;
+		line-height: var(--lh-tight);
+	}
+
+	.buttons {
+		display: grid;
+		gap: var(--s-2);
+	}
+
+	.buttons .btn {
+		justify-content: center;
+	}
+</style>

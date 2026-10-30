@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const members = await getCollection('committee');
+
+const groupLabels = {
+	'general-chair': { pt: 'Presidência', en: 'General chair' },
+	'advisory-board': { pt: 'Conselho consultivo', en: 'Advisory board' },
+	'organization-chair': { pt: 'Presidência da organização', en: 'Organization chair' },
+	'publications-chair': { pt: 'Publicações', en: 'Publications chair' },
+	organization: { pt: 'Comissão organizadora', en: 'Organizing committee' },
+	scientific: { pt: 'Comissão científica', en: 'Scientific committee' },
+} as const;
+
+const surname = (name: string) => name.split(/\s+/).at(-1) ?? name;
+const collator = new Intl.Collator(lang === 'pt' ? 'pt-PT' : 'en');
+const byGroup = (g: keyof typeof groupLabels) =>
+	members.filter((m) => m.data.group === g).sort((a, b) => collator.compare(surname(a.data.name), surname(b.data.name)));
+
+const leadership = (['general-chair', 'organization-chair', 'publications-chair'] as const).flatMap(byGroup);
+const smallGroups = (['advisory-board', 'organization'] as const).map((g) => ({ g, people: byGroup(g) }));
+
+// Comissão científica agrupada pela inicial do apelido, com índice A–Z
+const scientific = byGroup('scientific');
+const letter = (name: string) => surname(name).normalize('NFD')[0].toUpperCase();
+const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
+---
+
+<PageLayout routeKey="committees">
+	<section aria-labelledby="lead-h" class="block">
+		<h2 id="lead-h" class="visually-hidden">{groupLabels['general-chair'][lang]}</h2>
+		<div class="grid" style="--grid-min: 16rem">
+			{
+				leadership.map((m) => (
+					<div class="card person">
+						<p class="eyebrow">{m.data.position?.[lang] ?? groupLabels[m.data.group][lang]}</p>
+						<p class="name">{m.data.name}</p>
+						<p class="muted">
+							{m.data.affiliation}, {m.data.country}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	{
+		smallGroups.map(({ g, people }) => (
+			<section aria-labelledby={`${g}-h`} class="block">
+				<h2 id={`${g}-h`}>{groupLabels[g][lang]}</h2>
+				<ul class="people" role="list">
+					{people.map((m) => (
+						<li>
+							<span class="name">{m.data.name}</span>
+							<span class="muted">
+								{m.data.affiliation}, {m.data.country}
+							</span>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+
+	<section aria-labelledby="scientific-h" class="block">
+		<h2 id="scientific-h">{groupLabels.scientific[lang]} <span class="count muted">({scientific.length})</span></h2>
+		<nav aria-label={tr('committees.index')} class="az">
+			<ul role="list">
+				{
+					letters.map((l) => (
+						<li>
+							<a href={`#letra-${l}`}>{l}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		{
+			letters.map((l) => (
+				<div class="letter-group" id={`letra-${l}`}>
+					<h3 class="letter">{l}</h3>
+					<ul class="people" role="list">
+						{scientific
+							.filter((m) => letter(m.data.name) === l)
+							.map((m) => (
+								<li>
+									<span class="name">{m.data.name}</span>
+									<span class="muted">
+										{m.data.affiliation}, {m.data.country}
+									</span>
+								</li>
+							))}
+					</ul>
+				</div>
+			))
+		}
+	</section>
+</PageLayout>
+
+<style>
+	.block + .block {
+		margin-block-start: var(--s-8);
+	}
+
+	h2 {
+		font-size: var(--fs-2);
+		margin-block-end: var(--s-4);
+	}
+
+	.count {
+		font-size: var(--fs-1);
+		font-weight: 400;
+	}
+
+	.person .name {
+		font-size: var(--fs-1);
+		font-weight: 700;
+		margin-block: var(--s-1);
+	}
+
+	.people {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+		gap: var(--s-3) var(--s-6);
+	}
+
+	.people li {
+		display: grid;
+	}
+
+	.people .name {
+		font-weight: 600;
+	}
+
+	.people .muted {
+		font-size: var(--fs--1);
+	}
+
+	.az ul {
+		list-style: none;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-1);
+		margin-block-end: var(--s-5);
+	}
+
+	.az a {
+		display: grid;
+		place-items: center;
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.az a:hover {
+		background: var(--c-primary-soft);
+	}
+
+	.letter-group {
+		padding-block: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.letter {
+		font-size: var(--fs-2);
+		color: var(--c-primary);
+		margin-block-end: var(--s-3);
+	}
+</style>

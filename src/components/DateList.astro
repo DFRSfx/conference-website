@@ -1,0 +1,135 @@
+---
+import { getDates } from '../lib/content';
+import type { Lang } from '../i18n/routes';
+import { formatDate, formatRange, t } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	compact?: boolean;
+}
+
+const { lang, compact = false } = Astro.props;
+const tr = t(lang);
+const dates = await getDates();
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<ol class:list={['timeline', { compact }]} role="list">
+	{
+		dates.map((d) => (
+			<li class:list={['item', d.status, { highlight: d.data.highlight }]}>
+				<span class="dot" aria-hidden="true" />
+				<div class="body">
+					<p class="when">
+						{d.data.end ? (
+							<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>{formatRange(d.data.date, d.data.end, lang)}</time>
+						) : (
+							<time datetime={iso(d.data.date)}>{formatDate(d.data.date, lang)}</time>
+						)}
+						{d.status === 'next' && <span class="badge badge-next">{tr('dates.next')}</span>}
+						{d.status === 'done' && <span class="badge badge-done">{tr('dates.done')}</span>}
+					</p>
+					<p class="label">
+						{d.status === 'done' ? <s>{d.data.label[lang]}</s> : d.data.label[lang]}
+					</p>
+					{!compact && d.data.note && <p class="note muted">{d.data.note[lang]}</p>}
+				</div>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.timeline {
+		list-style: none;
+		padding: 0;
+		position: relative;
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		inset-block: 0.6rem;
+		inset-inline-start: 0.55rem;
+		width: 2px;
+		background: var(--c-border);
+	}
+
+	.item {
+		position: relative;
+		display: flex;
+		gap: var(--s-4);
+		padding-block: var(--s-3);
+	}
+
+	.dot {
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		margin-block-start: 0.25rem;
+		border-radius: 50%;
+		background: var(--c-bg);
+		border: 3px solid var(--c-border);
+		z-index: 1;
+	}
+
+	.done .dot {
+		background: var(--c-border);
+	}
+
+	.next .dot {
+		border-color: var(--c-accent);
+		box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-accent), transparent 80%);
+	}
+
+	.highlight:not(.done) .dot {
+		border-color: var(--c-primary);
+	}
+
+	.next.highlight .dot {
+		border-color: var(--c-accent);
+	}
+
+	.when {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2);
+		font-weight: 700;
+	}
+
+	.label {
+		font-size: var(--fs-1);
+	}
+
+	.done .label,
+	.done .when {
+		color: var(--c-text-muted);
+	}
+
+	.done .label {
+		font-size: var(--fs-0);
+	}
+
+	.next .label {
+		font-weight: 600;
+	}
+
+	.note {
+		margin-block-start: var(--s-1);
+		max-width: var(--measure);
+	}
+
+	.badge-next {
+		background: var(--c-accent);
+		color: var(--c-on-accent);
+	}
+
+	.compact .label {
+		font-size: var(--fs-0);
+	}
+
+	.compact .item {
+		padding-block: var(--s-2);
+	}
+</style>

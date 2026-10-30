@@ -1,0 +1,38 @@
+[
+	{
+		"id": "design",
+		"dimension": { "pt": "Desenho de investigação", "en": "Research design" },
+		"intro": { "pt": "Como formular e estruturar um estudo.", "en": "How to frame and structure a study." },
+		"items": [
+			{ "pt": "Formulação de problemas e questões de investigação", "en": "Problem statements and research questions" },
+			{ "pt": "Revisões sistemáticas e scoping reviews", "en": "Systematic and scoping reviews" },
+			{ "pt": "Design Science Research", "en": "Design Science Research" },
+			{ "pt": "Estudos de caso e investigação-ação", "en": "Case studies and action research" },
+			{ "pt": "Métodos mistos", "en": "Mixed methods" }
+		]
+	},
+	{
+		"id": "data",
+		"dimension": { "pt": "Recolha e análise de dados", "en": "Data collection and analysis" },
+		"intro": { "pt": "Técnicas, instrumentos e ferramentas.", "en": "Techniques, instruments and tools." },
+		"items": [
+			{ "pt": "Inquéritos e validação de instrumentos", "en": "Surveys and instrument validation" },
+			{ "pt": "Entrevistas, focus groups e análise temática", "en": "Interviews, focus groups and thematic analysis" },
+			{ "pt": "Estatística aplicada e modelação", "en": "Applied statistics and modelling" },
+			{ "pt": "Ciência de dados e aprendizagem automática na investigação", "en": "Data science and machine learning in research" },
+			{ "pt": "IA generativa como ferramenta de investigação", "en": "Generative AI as a research tool" }
+		]
+	},
+	{
+		"id": "practice",
+		"dimension": { "pt": "Ética, ciência aberta e comunicação", "en": "Ethics, open science and communication" },
+		"intro": { "pt": "Integridade e impacto da investigação.", "en": "Research integrity and impact." },
+		"items": [
+			{ "pt": "Ética e proteção de dados (RGPD)", "en": "Ethics and data protection (GDPR)" },
+			{ "pt": "Reprodutibilidade e dados abertos", "en": "Reproducibility and open data" },
+			{ "pt": "Escrita científica e revisão por pares", "en": "Scientific writing and peer review" },
+			{ "pt": "Ensino de metodologias de investigação", "en": "Teaching research methods" },
+			{ "pt": "Avaliação de impacto e métricas", "en": "Impact assessment and metrics" }
+		]
+	}
+]

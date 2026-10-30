@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DateList from '../DateList.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site';
+import { defaultLang, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
+import { formatDate, formatRange, pageMeta, t } from '../../i18n/ui';
+import { getNews, initials } from '../../lib/content';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const start = new Date(site.start);
+const end = new Date(site.end);
+const news = (await getNews(lang)).slice(0, 3);
+const keynotes = (await getCollection('speakers'))
+	.filter((s) => s.data.kind === 'keynote')
+	.sort((a, b) => a.data.order - b.data.order);
+const topics = await getCollection('topics');
+
+const copy = {
+	pt: {
+		intro: 'Três dias para discutir como se desenha, executa e comunica investigação científica, com autores de várias áreas e países.',
+		topicsTitle: 'Temas',
+		keynotesTitle: 'Oradores principais',
+		pubText: 'Artigos aceites publicados em atas com ISBN e DOI. Os melhores são convidados para revistas internacionais.',
+	},
+	en: {
+		intro: 'Three days to discuss how scientific research is designed, conducted and communicated, with authors from many fields and countries.',
+		topicsTitle: 'Topics',
+		keynotesTitle: 'Keynote speakers',
+		pubText: 'Accepted papers published in proceedings with ISBN and DOI. The best are invited to international journals.',
+	},
+}[lang];
+
+const isNewsKey = (k?: string): k is RouteKey => !!k && k in routes;
+
+// schema.org Event para resultados de pesquisa
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Event',
+	name: `${site.name} — ${site.fullName[lang]}`,
+	startDate: site.start,
+	endDate: site.end,
+	eventStatus: 'https://schema.org/EventScheduled',
+	eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+	location: {
+		'@type': 'Place',
+		name: site.venue.name,
+		address: site.venue.address,
+	},
+	description: pageMeta.home.description[lang],
+	inLanguage: ['pt-PT', 'en'],
+	url: new URL(localizePath('home', lang), Astro.site).href,
+	image: new URL(site.ogImage, Astro.site).href,
+	organizer: { '@type': 'Organization', name: site.organizer[lang], email: site.email },
+};
+---
+
+<BaseLayout routeKey="home">
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+	<section class="hero">
+		<div class="container hero-grid">
+			<div class="hero-text">
+				<p class="eyebrow">{site.fullName[lang]}</p>
+				<h1>{site.name}</h1>
+				<p class="hero-intro">{copy.intro}</p>
+				<dl class="facts">
+					<div>
+						<dt>{tr('home.when')}</dt>
+						<dd>
+							<time datetime={`${site.start}/${site.end}`}>{formatRange(start, end, lang)}</time>
+						</dd>
+					</div>
+					<div>
+						<dt>{tr('home.where')}</dt>
+						<dd><a href={localizePath('venue', lang)}>{site.city}, {site.country[lang]}</a></dd>
+					</div>
+				</dl>
+				<div class="cluster">
+					<a class="btn btn--primary" href={site.links.submit} rel="noopener">{tr('cta.submit')}</a>
+					<a class="btn btn--secondary" href={localizePath('cfp', lang)}>{tr('home.readcfp')}</a>
+				</div>
+			</div>
+
+			<div class="card dates-card">
+				<h2 class="card-title">{pageMeta.dates.title[lang]}</h2>
+				<DateList lang={lang} compact />
+				<p class="dates-links">
+					<a href={localizePath('dates', lang)}>{tr('dates.all')} →</a>
+					<a href="/datas.ics" download>{tr('dates.ics')}</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="topics-title">
+		<div class="container stack" style="--stack-space: var(--s-5)">
+			<div class="section-head">
+				<h2 id="topics-title">{copy.topicsTitle}</h2>
+				<a href={localizePath('topics', lang)}>{pageMeta.topics.title[lang]} →</a>
+			</div>
+			<div class="grid" style="--grid-min: 18rem">
+				{
+					topics.map((topic) => (
+						<article class="card">
+							<h3>{topic.data.dimension[lang]}</h3>
+							<ul class="topic-list">
+								{topic.data.items.slice(0, 3).map((item) => (
+									<li>{item[lang]}</li>
+								))}
+							</ul>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	{
+		keynotes.length > 0 && (
+			<section class="section section--alt" aria-labelledby="keynotes-title">
+				<div class="container stack" style="--stack-space: var(--s-5)">
+					<div class="section-head">
+						<h2 id="keynotes-title">{copy.keynotesTitle}</h2>
+						<a href={localizePath('program', lang)}>{pageMeta.program.title[lang]} →</a>
+					</div>
+					<div class="grid" style="--grid-min: 20rem">
+						{keynotes.map((s) => (
+							<article class="card speaker">
+								<span class="avatar" aria-hidden="true">
+									{initials(s.data.name)}
+								</span>
+								<div>
+									<h3>{s.data.name}</h3>
+									<p class="muted">{s.data.affiliation}</p>
+									{s.data.talk && <p class="talk">“{s.data.talk[lang]}”</p>}
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section" aria-labelledby="news-title">
+		<div class="container news-grid">
+			<div class="stack">
+				<div class="section-head">
+					<h2 id="news-title">{tr('news.latest')}</h2>
+					<a href={localizePath('news', lang)}>{tr('news.all')} →</a>
+				</div>
+				<ul class="news" role="list">
+					{
+						news.map((n) => (
+							<li>
+								<time datetime={n.data.date.toISOString().slice(0, 10)} class="muted">
+									{formatDate(n.data.date, lang)}
+								</time>
+								<h3>
+									{isNewsKey(n.data.link) ? <a href={localizePath(n.data.link, lang)}>{n.data.title}</a> : n.data.title}
+								</h3>
+								<div class="news-body">
+									<n.Content />
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<aside class="card stack pub">
+				<p class="eyebrow">{tr('home.publications')}</p>
+				<p>{copy.pubText}</p>
+				<p><a href={localizePath('publications', lang)}>{pageMeta.publications.title[lang]} →</a></p>
+				<p><a href={site.links.template} download>{tr('home.template')}</a></p>
+			</aside>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding-block: var(--s-8);
+		background:
+			radial-gradient(60rem 30rem at 85% -10%, var(--c-primary-soft), transparent 70%),
+			var(--c-bg);
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.hero-grid {
+		display: grid;
+		gap: var(--s-7);
+		align-items: center;
+	}
+
+	.hero-text > * + * {
+		margin-block-start: var(--s-5);
+	}
+
+	h1 {
+		font-size: var(--fs-5);
+		letter-spacing: -0.03em;
+	}
+
+	.hero-intro {
+		font-size: var(--fs-1);
+		color: var(--c-text-muted);
+		max-width: 38rem;
+	}
+
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-4) var(--s-7);
+	}
+
+	.facts dt {
+		font-size: var(--fs--1);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--c-text-muted);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-size: var(--fs-1);
+		font-weight: 700;
+	}
+
+	.facts a {
+		color: inherit;
+	}
+
+	.card-title {
+		font-size: var(--fs-1);
+		margin-block-end: var(--s-3);
+	}
+
+	.dates-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--s-2) var(--s-4);
+		margin-block-start: var(--s-3);
+		padding-block-start: var(--s-3);
+		border-block-start: 1px solid var(--c-border);
+		font-size: var(--fs--1);
+	}
+
+	.section-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--s-2) var(--s-4);
+	}
+
+	.topic-list {
+		margin-block-start: var(--s-3);
+		padding-inline-start: 1.1em;
+		color: var(--c-text-muted);
+	}
+
+	.topic-list li + li {
+		margin-block-start: var(--s-1);
+	}
+
+	.speaker {
+		display: flex;
+		gap: var(--s-4);
+		align-items: flex-start;
+	}
+
+	.avatar {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		background: var(--c-primary);
+		color: var(--c-on-primary);
+		font-weight: 700;
+		font-size: var(--fs-1);
+	}
+
+	.talk {
+		margin-block-start: var(--s-2);
+		font-style: italic;
+	}
+
+	.news-grid {
+		display: grid;
+		gap: var(--s-7);
+	}
+
+	.news {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-5);
+	}
+
+	.news li {
+		padding-block-end: var(--s-5);
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.news li:last-child {
+		border: 0;
+	}
+
+	.news time {
+		font-size: var(--fs--1);
+	}
+
+	.news h3 {
+		margin-block: var(--s-1) var(--s-2);
+	}
+
+	.news-body {
+		color: var(--c-text-muted);
+		max-width: var(--measure);
+	}
+
+	.pub {
+		align-self: start;
+	}
+
+	@media (min-width: 60rem) {
+		.hero-grid {
+			grid-template-columns: 1.3fr 1fr;
+		}
+
+		.news-grid {
+			grid-template-columns: minmax(0, 1fr) 20rem;
+		}
+	}
+</style>

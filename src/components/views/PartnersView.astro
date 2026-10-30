@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const partners = await getCollection('partners');
+const kinds = {
+	supporting: { pt: 'Entidades de apoio', en: 'Supporting organisations' },
+	publisher: { pt: 'Publicação', en: 'Publisher' },
+	'co-located': { pt: 'Eventos associados', en: 'Co-located events' },
+} as const;
+---
+
+<PageLayout routeKey="partners">
+	{
+		(Object.keys(kinds) as (keyof typeof kinds)[]).map((kind) => {
+			const list = partners.filter((p) => p.data.kind === kind);
+			return (
+				list.length > 0 && (
+					<section aria-labelledby={`${kind}-h`} class="block">
+						<h2 id={`${kind}-h`}>{kinds[kind][lang]}</h2>
+						<ul class="grid" role="list" style="--grid-min: 16rem">
+							{list.map((p) => (
+								<li class="card">
+									<a href={p.data.url} rel="noopener" class="name">
+										{p.data.name}
+										<span class="visually-hidden">{tr('external')}</span>
+									</a>
+									{p.data.description && <p class="muted">{p.data.description[lang]}</p>}
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			);
+		})
+	}
+</PageLayout>
+
+<style>
+	.block + .block {
+		margin-block-start: var(--s-7);
+	}
+
+	h2 {
+		font-size: var(--fs-2);
+		margin-block-end: var(--s-4);
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+
+	.name {
+		font-weight: 700;
+		font-size: var(--fs-1);
+	}
+
+	.card p {
+		margin-block-start: var(--s-2);
+	}
+</style>

@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { defaultLang, type Lang, type RouteKey } from '../i18n/routes';
+import { htmlLang, pageMeta, t } from '../i18n/ui';
+
+interface Props {
+	routeKey?: RouteKey;
+	title?: string;
+	description?: string;
+	ogImage?: string;
+	noindex?: boolean;
+}
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const { routeKey, ogImage, noindex } = Astro.props;
+const title = Astro.props.title ?? (routeKey ? pageMeta[routeKey].title[lang] : '');
+const description = Astro.props.description ?? (routeKey ? pageMeta[routeKey].description[lang] : '');
+const tr = t(lang);
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#1d3a8a" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0e131d" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<meta name="generator" content={Astro.generator} />
+		<SEO lang={lang} title={title} description={description} routeKey={routeKey} ogImage={ogImage} noindex={noindex} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">{tr('skip')}</a>
+		<Header lang={lang} routeKey={routeKey} />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<Footer lang={lang} routeKey={routeKey} />
+	</body>
+</html>
+
+<style>
+	.skip-link {
+		position: absolute;
+		inset-inline-start: var(--s-4);
+		inset-block-start: var(--s-2);
+		z-index: 100;
+		padding: var(--s-2) var(--s-4);
+		background: var(--c-primary);
+		color: var(--c-on-primary);
+		border-radius: var(--radius);
+		font-weight: 600;
+		transform: translateY(-200%);
+	}
+
+	.skip-link:focus {
+		transform: none;
+	}
+</style>

@@ -1,0 +1,28 @@
+[
+	{
+		"id": "university",
+		"name": "Universidade Exemplo",
+		"url": "https://university.example",
+		"kind": "supporting",
+		"description": { "pt": "Instituição anfitriã.", "en": "Host institution." }
+	},
+	{
+		"id": "association",
+		"name": "Associação para a Promoção da Investigação (placeholder)",
+		"url": "https://association.example",
+		"kind": "supporting"
+	},
+	{
+		"id": "publisher",
+		"name": "Editora Científica Exemplo",
+		"url": "https://publisher.example",
+		"kind": "publisher",
+		"description": { "pt": "Publicação das atas.", "en": "Proceedings publisher." }
+	},
+	{
+		"id": "colocated-ds",
+		"name": "Workshop em Ciência de Dados (placeholder)",
+		"url": "https://workshop.example",
+		"kind": "co-located"
+	}
+]

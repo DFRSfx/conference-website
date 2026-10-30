@@ -1,0 +1,74 @@
+/* Design tokens. Pares de cor verificados para contraste AA (≥ 4.5:1 texto normal). */
+:root {
+	color-scheme: light dark;
+
+	/* Cor */
+	--c-bg: #ffffff;
+	--c-surface: #f4f6fa;
+	--c-surface-2: #e8ecf4;
+	--c-text: #141a26;          /* 16.9:1 em --c-bg */
+	--c-text-muted: #4a5568;    /* 7.5:1 em --c-bg, 6.9:1 em --c-surface */
+	--c-border: #cfd6e3;
+	--c-primary: #1d3a8a;       /* 10.1:1 em --c-bg */
+	--c-primary-soft: #e6ecfb;
+	--c-on-primary: #ffffff;
+	--c-accent: #b4410f;        /* 5.6:1 em --c-bg; branco em cima 5.6:1 */
+	--c-on-accent: #ffffff;
+	--c-success: #1f6f43;       /* 6.3:1 em --c-bg */
+	--c-focus: #c2410c;
+
+	/* Tipografia — stack do sistema até haver fonte self-hosted em public/fonts/ */
+	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+	--fs--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+	--fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+	--fs-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+	--fs-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.8rem);
+	--fs-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.4rem);
+	--fs-4: clamp(2.07rem, 1.7rem + 1.9vw, 3.3rem);
+	--fs-5: clamp(2.5rem, 1.9rem + 3vw, 4.4rem);
+
+	--lh-tight: 1.15;
+	--lh-base: 1.6;
+
+	/* Espaço (base 8px) */
+	--s-1: 0.25rem;
+	--s-2: 0.5rem;
+	--s-3: 0.75rem;
+	--s-4: 1rem;
+	--s-5: 1.5rem;
+	--s-6: 2rem;
+	--s-7: 3rem;
+	--s-8: 4rem;
+	--s-9: 6rem;
+
+	/* Forma */
+	--radius: 0.5rem;
+	--radius-lg: 1rem;
+	--shadow: 0 1px 2px rgb(20 26 38 / 0.06), 0 4px 16px rgb(20 26 38 / 0.06);
+
+	--measure: 68ch;
+	--container: 72rem;
+	--gutter: clamp(1rem, 4vw, 2rem);
+	--header-h: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--c-bg: #0e131d;
+		--c-surface: #161d2b;
+		--c-surface-2: #1f2838;
+		--c-text: #e7ebf3;          /* 15.2:1 */
+		--c-text-muted: #a9b3c5;    /* 8.4:1 */
+		--c-border: #2e3a50;
+		--c-primary: #9cb5ff;       /* 9.0:1 */
+		--c-primary-soft: #1c2847;
+		--c-on-primary: #0e131d;
+		--c-accent: #ff9a62;        /* 8.6:1 */
+		--c-on-accent: #0e131d;
+		--c-success: #6fd59c;
+		--c-focus: #ffb184;
+		--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+	}
+}

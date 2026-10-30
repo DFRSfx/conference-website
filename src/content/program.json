@@ -1,0 +1,20 @@
+[
+	{ "id": "d1-reg", "day": "2026-11-25", "start": "08:30", "end": "09:15", "type": "social", "title": { "pt": "Receção e acreditação", "en": "Registration and welcome" }, "room": "Átrio" },
+	{ "id": "d1-open", "day": "2026-11-25", "start": "09:15", "end": "09:45", "type": "opening", "title": { "pt": "Sessão de abertura", "en": "Opening session" }, "room": "Auditório A" },
+	{ "id": "d1-key", "day": "2026-11-25", "start": "09:45", "end": "10:45", "type": "keynote", "title": { "pt": "Rigor e relevância: o que torna uma investigação útil", "en": "Rigour and relevance: what makes research useful" }, "room": "Auditório A", "speakers": ["helena-vasconcelos"] },
+	{ "id": "d1-cb1", "day": "2026-11-25", "start": "10:45", "end": "11:15", "type": "break", "title": { "pt": "Coffee break", "en": "Coffee break" } },
+	{ "id": "d1-s1", "day": "2026-11-25", "start": "11:15", "end": "13:00", "type": "session", "title": { "pt": "Sessão 1 — Desenho de investigação", "en": "Session 1 — Research design" }, "room": "Sala 1", "chair": "Isabel Moura" },
+	{ "id": "d1-lunch", "day": "2026-11-25", "start": "13:00", "end": "14:30", "type": "break", "title": { "pt": "Almoço", "en": "Lunch" } },
+	{ "id": "d1-s2", "day": "2026-11-25", "start": "14:30", "end": "16:15", "type": "session", "title": { "pt": "Sessão 2 — Métodos qualitativos", "en": "Session 2 — Qualitative methods" }, "room": "Sala 1", "chair": "Ricardo Sampaio" },
+	{ "id": "d1-poster", "day": "2026-11-25", "start": "16:15", "end": "17:30", "type": "poster", "title": { "pt": "Sessão de posters e coffee break", "en": "Poster session and coffee break" }, "room": "Átrio" },
+	{ "id": "d2-key", "day": "2026-11-26", "start": "09:30", "end": "10:30", "type": "keynote", "title": { "pt": "IA generativa na revisão de literatura: promessas e armadilhas", "en": "Generative AI in literature reviews: promises and pitfalls" }, "room": "Auditório A", "speakers": ["samuel-okafor"] },
+	{ "id": "d2-cb1", "day": "2026-11-26", "start": "10:30", "end": "11:00", "type": "break", "title": { "pt": "Coffee break", "en": "Coffee break" } },
+	{ "id": "d2-s3", "day": "2026-11-26", "start": "11:00", "end": "13:00", "type": "session", "title": { "pt": "Sessão 3 — Análise quantitativa", "en": "Session 3 — Quantitative analysis" }, "room": "Sala 1", "chair": "Teresa Lima" },
+	{ "id": "d2-lunch", "day": "2026-11-26", "start": "13:00", "end": "14:30", "type": "break", "title": { "pt": "Almoço", "en": "Lunch" } },
+	{ "id": "d2-ws", "day": "2026-11-26", "start": "14:30", "end": "16:30", "type": "workshop", "title": { "pt": "Workshop — Escrever para revistas indexadas", "en": "Workshop — Writing for indexed journals" }, "room": "Sala 2" },
+	{ "id": "d2-dinner", "day": "2026-11-26", "start": "20:00", "end": "23:00", "type": "social", "title": { "pt": "Jantar da conferência", "en": "Conference dinner" } },
+	{ "id": "d3-panel", "day": "2026-11-27", "start": "09:30", "end": "11:00", "type": "panel", "title": { "pt": "Painel — Ética e dados pessoais em estudos qualitativos", "en": "Panel — Ethics and personal data in qualitative studies" }, "room": "Auditório A", "speakers": ["lucia-ferraz"] },
+	{ "id": "d3-cb1", "day": "2026-11-27", "start": "11:00", "end": "11:30", "type": "break", "title": { "pt": "Coffee break", "en": "Coffee break" } },
+	{ "id": "d3-s4", "day": "2026-11-27", "start": "11:30", "end": "12:45", "type": "session", "title": { "pt": "Sessão 4 — Ciência aberta e reprodutibilidade", "en": "Session 4 — Open science and reproducibility" }, "room": "Sala 1" },
+	{ "id": "d3-close", "day": "2026-11-27", "start": "12:45", "end": "13:15", "type": "closing", "title": { "pt": "Prémios e encerramento", "en": "Awards and closing" }, "room": "Auditório A" }
+]

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+---
+
+<BaseLayout title={ui['404.title'].pt} description={ui['404.text'].pt} noindex>
+	<div class="container wrap stack">
+		<p class="code" aria-hidden="true">404</p>
+		<h1>{ui['404.title'].pt}</h1>
+		<p class="muted">{ui['404.text'].pt}</p>
+		<p><a class="btn btn--primary" href="/">{ui['404.home'].pt}</a></p>
+		<hr />
+		<div lang="en" class="stack">
+			<h2>{ui['404.title'].en}</h2>
+			<p class="muted">{ui['404.text'].en}</p>
+			<p><a class="btn btn--secondary" href="/en/">{ui['404.home'].en}</a></p>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.wrap {
+		padding-block: var(--s-8);
+		max-width: 40rem;
+	}
+
+	.code {
+		font-size: var(--fs-5);
+		font-weight: 800;
+		color: var(--c-primary);
+		line-height: 1;
+	}
+
+	h2 {
+		font-size: var(--fs-2);
+	}
+
+	hr {
+		border: 0;
+		border-block-start: 1px solid var(--c-border);
+		margin-block: var(--s-6);
+	}
+</style>

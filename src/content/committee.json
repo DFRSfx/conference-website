@@ -1,0 +1,273 @@
+[
+	{
+		"id": "m1",
+		"name": "Maria Albuquerque",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "Portugal",
+		"group": "general-chair",
+		"position": {
+			"pt": "Presidente da conferência",
+			"en": "General chair"
+		}
+	},
+	{
+		"id": "m2",
+		"name": "Henrik Larsen",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "Denmark",
+		"group": "advisory-board"
+	},
+	{
+		"id": "m3",
+		"name": "Isabel Moura",
+		"affiliation": "Universidade Exemplo 4",
+		"country": "Portugal",
+		"group": "advisory-board"
+	},
+	{
+		"id": "m4",
+		"name": "Kenji Tanaka",
+		"affiliation": "Universidade Exemplo 5",
+		"country": "Japan",
+		"group": "advisory-board"
+	},
+	{
+		"id": "m5",
+		"name": "Ricardo Sampaio",
+		"affiliation": "Universidade Exemplo 6",
+		"country": "Portugal",
+		"group": "organization-chair",
+		"position": {
+			"pt": "Presidente da organização",
+			"en": "Organization chair"
+		}
+	},
+	{
+		"id": "m6",
+		"name": "Teresa Lima",
+		"affiliation": "Universidade Exemplo 7",
+		"country": "Portugal",
+		"group": "publications-chair",
+		"position": {
+			"pt": "Responsável pelas publicações",
+			"en": "Publications chair"
+		}
+	},
+	{
+		"id": "m7",
+		"name": "André Couto",
+		"affiliation": "Universidade Exemplo 1",
+		"country": "Portugal",
+		"group": "organization"
+	},
+	{
+		"id": "m8",
+		"name": "Beatriz Faria",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "Portugal",
+		"group": "organization"
+	},
+	{
+		"id": "m9",
+		"name": "Carlos Pinto",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "Portugal",
+		"group": "organization"
+	},
+	{
+		"id": "m10",
+		"name": "Ana Abreu",
+		"affiliation": "Universidade Exemplo 4",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "m11",
+		"name": "Bruno Lopes",
+		"affiliation": "Universidade Exemplo 5",
+		"country": "Spain",
+		"group": "scientific"
+	},
+	{
+		"id": "m12",
+		"name": "Carla Wagner",
+		"affiliation": "Universidade Exemplo 6",
+		"country": "Germany",
+		"group": "scientific"
+	},
+	{
+		"id": "m13",
+		"name": "Diogo Fonseca",
+		"affiliation": "Universidade Exemplo 7",
+		"country": "Italy",
+		"group": "scientific"
+	},
+	{
+		"id": "m14",
+		"name": "Elena Quintas",
+		"affiliation": "Universidade Exemplo 1",
+		"country": "Netherlands",
+		"group": "scientific"
+	},
+	{
+		"id": "m15",
+		"name": "Filipe Brandão",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "Brazil",
+		"group": "scientific"
+	},
+	{
+		"id": "m16",
+		"name": "Gabriela Klein",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "United Kingdom",
+		"group": "scientific"
+	},
+	{
+		"id": "m17",
+		"name": "Hugo Valente",
+		"affiliation": "Universidade Exemplo 4",
+		"country": "Turkey",
+		"group": "scientific"
+	},
+	{
+		"id": "m18",
+		"name": "Inês Esteves",
+		"affiliation": "Universidade Exemplo 5",
+		"country": "China",
+		"group": "scientific"
+	},
+	{
+		"id": "m19",
+		"name": "João Pereira",
+		"affiliation": "Universidade Exemplo 6",
+		"country": "Poland",
+		"group": "scientific"
+	},
+	{
+		"id": "m20",
+		"name": "Katarina Martins",
+		"affiliation": "Universidade Exemplo 7",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "m21",
+		"name": "Luís Jansen",
+		"affiliation": "Universidade Exemplo 1",
+		"country": "Spain",
+		"group": "scientific"
+	},
+	{
+		"id": "m22",
+		"name": "Marta Urbano",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "Germany",
+		"group": "scientific"
+	},
+	{
+		"id": "m23",
+		"name": "Nuno Duarte",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "Italy",
+		"group": "scientific"
+	},
+	{
+		"id": "m24",
+		"name": "Olga Oliveira",
+		"affiliation": "Universidade Exemplo 4",
+		"country": "Netherlands",
+		"group": "scientific"
+	},
+	{
+		"id": "m25",
+		"name": "Pedro Zhang",
+		"affiliation": "Universidade Exemplo 5",
+		"country": "Brazil",
+		"group": "scientific"
+	},
+	{
+		"id": "m26",
+		"name": "Rita Ibáñez",
+		"affiliation": "Universidade Exemplo 6",
+		"country": "United Kingdom",
+		"group": "scientific"
+	},
+	{
+		"id": "m27",
+		"name": "Sofia Teixeira",
+		"affiliation": "Universidade Exemplo 7",
+		"country": "Turkey",
+		"group": "scientific"
+	},
+	{
+		"id": "m28",
+		"name": "Tiago Costa",
+		"affiliation": "Universidade Exemplo 1",
+		"country": "China",
+		"group": "scientific"
+	},
+	{
+		"id": "m29",
+		"name": "Vera Nunes",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "Poland",
+		"group": "scientific"
+	},
+	{
+		"id": "m30",
+		"name": "Wei Yilmaz",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "m31",
+		"name": "Yusuf Henriques",
+		"affiliation": "Universidade Exemplo 4",
+		"country": "Spain",
+		"group": "scientific"
+	},
+	{
+		"id": "m32",
+		"name": "Zara Silva",
+		"affiliation": "Universidade Exemplo 5",
+		"country": "Germany",
+		"group": "scientific"
+	},
+	{
+		"id": "m33",
+		"name": "Miguel Barros",
+		"affiliation": "Universidade Exemplo 6",
+		"country": "Italy",
+		"group": "scientific"
+	},
+	{
+		"id": "m34",
+		"name": "Laura Moreira",
+		"affiliation": "Universidade Exemplo 7",
+		"country": "Netherlands",
+		"group": "scientific"
+	},
+	{
+		"id": "m35",
+		"name": "Thomas Xavier",
+		"affiliation": "Universidade Exemplo 1",
+		"country": "Brazil",
+		"group": "scientific"
+	},
+	{
+		"id": "m36",
+		"name": "Chiara García",
+		"affiliation": "Universidade Exemplo 2",
+		"country": "United Kingdom",
+		"group": "scientific"
+	},
+	{
+		"id": "m37",
+		"name": "Rafael Rossi",
+		"affiliation": "Universidade Exemplo 3",
+		"country": "Turkey",
+		"group": "scientific"
+	}
+]

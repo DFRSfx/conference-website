@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { site } from '../../config/site';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import { formatDate, formatMoney, pageMeta, t } from '../../i18n/ui';
+import { getDates } from '../../lib/content';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const fees = (await getCollection('fees')).sort((a, b) => b.data.early - a.data.early);
+const earlyDeadline = (await getDates()).find((d) => d.id === 'camera-ready')!.data.date;
+const deadline = formatDate(earlyDeadline, lang, { day: 'numeric', month: 'short' });
+const groups = (['onsite', 'online'] as const).map((mode) => ({ mode, rows: fees.filter((f) => f.data.mode === mode) }));
+const price = (v: number) => (v === 0 ? (lang === 'pt' ? 'Gratuito' : 'Free') : formatMoney(v, lang));
+
+const copy = {
+	pt: {
+		lead: `Pelo menos um autor de cada artigo aceite tem de fazer a inscrição até ${formatDate(earlyDeadline, lang)}.`,
+		includes: 'O que está incluído',
+		includesList: ['Acesso a todas as sessões', 'Atas digitais', 'Almoços e coffee breaks (presencial)', 'Certificado de participação'],
+		policy: 'Cada inscrição de autor cobre um artigo. Para artigos adicionais do mesmo autor aplica-se um suplemento de 100 €. Cancelamentos até 10 de novembro têm reembolso de 50%.',
+		vat: 'Preços com IVA incluído.',
+	},
+	en: {
+		lead: `At least one author of each accepted paper must register by ${formatDate(earlyDeadline, lang)}.`,
+		includes: 'What is included',
+		includesList: ['Access to all sessions', 'Digital proceedings', 'Lunches and coffee breaks (on-site)', 'Certificate of attendance'],
+		policy: 'Each author registration covers one paper. Additional papers by the same author carry a €100 supplement. Cancellations until 10 November are refunded at 50%.',
+		vat: 'Prices include VAT.',
+	},
+}[lang];
+---
+
+<PageLayout routeKey="registration" lead={copy.lead}>
+	<div class="layout">
+		<div class="stack" style="--stack-space: var(--s-6)">
+			{
+				groups.map(({ mode, rows }) => (
+					<section aria-labelledby={`fees-${mode}`} class="stack">
+						<h2 id={`fees-${mode}`} class="h-fees">{tr(`fees.${mode}`)}</h2>
+						<div class="table-wrap">
+							<table>
+								<thead>
+									<tr>
+										<th scope="col">{tr('fees.category')}</th>
+										<th scope="col" class="num">{tr('fees.early')} {deadline}</th>
+										<th scope="col" class="num">{tr('fees.late')} {deadline}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{rows.map((f) => (
+										<tr>
+											<th scope="row">
+												{f.data.category[lang]}
+												{f.data.note && <span class="note muted">{f.data.note[lang]}</span>}
+											</th>
+											<td class="num price">{price(f.data.early)}</td>
+											<td class="num">{price(f.data.late)}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					</section>
+				))
+			}
+			<p class="muted">{copy.vat}</p>
+			<div class="prose">
+				<p>{copy.policy}</p>
+			</div>
+		</div>
+
+		<aside class="card stack">
+			<h2 class="h-side">{copy.includes}</h2>
+			<ul class="checks">
+				{copy.includesList.map((i) => <li>{i}</li>)}
+			</ul>
+			<a class="btn btn--primary" href={site.links.register} rel="noopener">{tr('cta.register')}</a>
+			<p><a href={localizePath('dates', lang)}>{pageMeta.dates.title[lang]} →</a></p>
+		</aside>
+	</div>
+</PageLayout>
+
+<style>
+	.layout {
+		display: grid;
+		gap: var(--s-7);
+	}
+
+	.h-fees {
+		font-size: var(--fs-2);
+	}
+
+	th[scope='row'] {
+		font-weight: 600;
+	}
+
+	.note {
+		display: block;
+		font-weight: 400;
+		font-size: var(--fs--1);
+	}
+
+	.num {
+		text-align: end !important;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.price {
+		font-weight: 700;
+		color: var(--c-primary);
+		font-size: var(--fs-1);
+	}
+
+	.h-side {
+		font-size: var(--fs-1);
+	}
+
+	.checks {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-2);
+	}
+
+	.checks li::before {
+		content: '✓';
+		color: var(--c-success);
+		font-weight: 700;
+		margin-inline-end: var(--s-2);
+	}
+
+	aside .btn {
+		justify-content: center;
+	}
+
+	@media (min-width: 60rem) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) 20rem;
+		}
+
+		aside {
+			position: sticky;
+			top: calc(var(--header-h) + var(--s-5));
+			align-self: start;
+		}
+	}
+</style>

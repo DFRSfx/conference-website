@@ -1,0 +1,45 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import DateList from '../DateList.astro';
+import ActionCard from '../ActionCard.astro';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const lead = {
+	pt: 'Todos os prazos terminam às 23:59 (hora de Lisboa) do dia indicado.',
+	en: 'All deadlines end at 23:59 (Lisbon time) on the stated day.',
+}[lang];
+---
+
+<PageLayout routeKey="dates" lead={lead}>
+	<div class="layout">
+		<div class="stack">
+			<DateList lang={lang} />
+			<p>
+				<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>
+			</p>
+		</div>
+		<aside><ActionCard showTemplate={false} /></aside>
+	</div>
+</PageLayout>
+
+<style>
+	.layout {
+		display: grid;
+		gap: var(--s-7);
+	}
+
+	@media (min-width: 60rem) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) 20rem;
+		}
+
+		aside {
+			position: sticky;
+			top: calc(var(--header-h) + var(--s-5));
+			align-self: start;
+		}
+	}
+</style>

@@ -1,0 +1,305 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
+import { initials } from '../../lib/content';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+
+const sessions = (await getCollection('program')).sort(
+	(a, b) => a.data.day.getTime() - b.data.day.getTime() || a.data.start.localeCompare(b.data.start),
+);
+const withSpeakers = await Promise.all(
+	sessions.map(async (s) => ({ ...s, people: await getEntries(s.data.speakers) })),
+);
+
+const days = [...new Set(withSpeakers.map((s) => s.data.day.toISOString().slice(0, 10)))].map((iso, i) => ({
+	iso,
+	id: `${lang === 'pt' ? 'dia' : 'day'}-${i + 1}`,
+	date: new Date(iso),
+	sessions: withSpeakers.filter((s) => s.data.day.toISOString().slice(0, 10) === iso),
+}));
+
+const speakers = (await getCollection('speakers')).sort((a, b) => a.data.order - b.data.order);
+
+const typeLabel: Record<string, { pt: string; en: string }> = {
+	opening: { pt: 'Abertura', en: 'Opening' },
+	keynote: { pt: 'Keynote', en: 'Keynote' },
+	session: { pt: 'Sessão paralela', en: 'Paper session' },
+	panel: { pt: 'Painel', en: 'Panel' },
+	workshop: { pt: 'Workshop', en: 'Workshop' },
+	poster: { pt: 'Posters', en: 'Posters' },
+	break: { pt: 'Pausa', en: 'Break' },
+	social: { pt: 'Social', en: 'Social' },
+	closing: { pt: 'Encerramento', en: 'Closing' },
+};
+const dayLabel = (d: Date) => formatDate(d, lang, { weekday: 'long', day: 'numeric', month: 'long' });
+const lead = {
+	pt: 'Horários em hora de Lisboa (WET). O programa pode sofrer ajustes até ao início da conferência.',
+	en: 'Times in Lisbon time (WET). The programme may be adjusted until the conference starts.',
+}[lang];
+---
+
+<PageLayout routeKey="program" lead={lead}>
+	{
+		days.length === 0 ? (
+			<p class="card">{tr('program.empty')}</p>
+		) : (
+			<>
+				<nav class="day-nav" aria-label={tr('program.days')}>
+					<ul role="list">
+						{days.map((d, i) => (
+							<li>
+								<a href={`#${d.id}`}>
+									<span class="muted">{lang === 'pt' ? `Dia ${i + 1}` : `Day ${i + 1}`}</span>
+									<span>{formatDate(d.date, lang, { day: 'numeric', month: 'short' })}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				{days.map((d) => (
+					<section id={d.id} class="day" aria-labelledby={`${d.id}-h`}>
+						<h2 id={`${d.id}-h`}>{dayLabel(d.date)}</h2>
+						<table class="schedule">
+							<caption class="visually-hidden">{dayLabel(d.date)}</caption>
+							<thead>
+								<tr>
+									<th scope="col">{tr('program.time')}</th>
+									<th scope="col">{tr('program.session')}</th>
+									<th scope="col">{tr('program.room')}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{d.sessions.map((s) => (
+									<tr class:list={['row', s.data.type]}>
+										<td class="time">
+											<time datetime={`${d.iso}T${s.data.start}`}>{s.data.start}</time>–<time datetime={`${d.iso}T${s.data.end}`}>{s.data.end}</time>
+										</td>
+										<td class="what">
+											<span class="badge type">{typeLabel[s.data.type][lang]}</span>
+											<p class="title">{s.data.title[lang]}</p>
+											{s.people.length > 0 && (
+												<p class="people">{s.people.map((p) => `${p.data.name} (${p.data.affiliation})`).join(', ')}</p>
+											)}
+											{s.data.chair && <p class="muted chair">{lang === 'pt' ? 'Moderação' : 'Chair'}: {s.data.chair}</p>}
+										</td>
+										<td class="room">{s.data.room ?? '—'}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</section>
+				))}
+			</>
+		)
+	}
+
+	{
+		speakers.length > 0 && (
+			<section class="speakers" aria-labelledby="speakers-h">
+				<h2 id="speakers-h">{tr('program.speakers')}</h2>
+				<div class="grid" style="--grid-min: 20rem">
+					{speakers.map((s) => (
+						<article class="card speaker" id={s.id}>
+							<span class="avatar" aria-hidden="true">{initials(s.data.name)}</span>
+							<div class="stack" style="--stack-space: var(--s-2)">
+								<h3>{s.data.name}</h3>
+								<p class="muted">{s.data.affiliation}</p>
+								{s.data.talk && <p class="talk">“{s.data.talk[lang]}”</p>}
+								<p>{s.data.bio[lang]}</p>
+								{s.data.links.website && (
+									<p><a href={s.data.links.website} rel="noopener">{lang === 'pt' ? 'Página pessoal' : 'Website'}<span class="visually-hidden"> — {s.data.name}</span></a></p>
+								)}
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+		)
+	}
+</PageLayout>
+
+<style>
+	.day-nav {
+		position: sticky;
+		top: var(--header-h);
+		z-index: 5;
+		margin-block-end: var(--s-6);
+		padding-block: var(--s-2);
+		background: var(--c-bg);
+	}
+
+	.day-nav ul {
+		display: flex;
+		gap: var(--s-2);
+		list-style: none;
+		padding: 0;
+		overflow-x: auto;
+	}
+
+	.day-nav a {
+		display: grid;
+		padding: var(--s-2) var(--s-5);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius-lg);
+		text-decoration: none;
+		font-weight: 700;
+		white-space: nowrap;
+		line-height: 1.3;
+	}
+
+	.day-nav a:hover {
+		border-color: var(--c-primary);
+	}
+
+	.day-nav .muted {
+		font-size: var(--fs--1);
+		font-weight: 500;
+	}
+
+	.day + .day {
+		margin-block-start: var(--s-8);
+	}
+
+	.day h2 {
+		font-size: var(--fs-2);
+		margin-block-end: var(--s-4);
+	}
+
+	.day h2::first-letter {
+		text-transform: uppercase;
+	}
+
+	.day:target h2 {
+		color: var(--c-primary);
+	}
+
+	.schedule th,
+	.schedule td {
+		padding: var(--s-3) var(--s-4);
+		text-align: start;
+		vertical-align: top;
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.schedule thead th {
+		font-size: var(--fs--1);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--c-text-muted);
+	}
+
+	.time {
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		width: 8rem;
+	}
+
+	.title {
+		font-weight: 600;
+		margin-block-start: var(--s-1);
+	}
+
+	.people {
+		margin-block-start: var(--s-1);
+	}
+
+	.chair {
+		font-size: var(--fs--1);
+	}
+
+	.room {
+		width: 9rem;
+		color: var(--c-text-muted);
+	}
+
+	.break,
+	.social {
+		background: var(--c-surface);
+	}
+
+	.break .title {
+		font-weight: 500;
+		color: var(--c-text-muted);
+	}
+
+	.keynote .type,
+	.panel .type {
+		background: var(--c-primary);
+		color: var(--c-on-primary);
+	}
+
+	.speakers {
+		margin-block-start: var(--s-8);
+	}
+
+	.speakers h2 {
+		margin-block-end: var(--s-5);
+	}
+
+	.speaker {
+		display: flex;
+		gap: var(--s-4);
+		align-items: flex-start;
+	}
+
+	.avatar {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		background: var(--c-primary);
+		color: var(--c-on-primary);
+		font-weight: 700;
+	}
+
+	.talk {
+		font-style: italic;
+	}
+
+	/* Mobile: tabela vira lista de cartões */
+	@media (max-width: 40rem) {
+		.schedule thead {
+			display: none;
+		}
+
+		.schedule,
+		.schedule tbody,
+		.schedule tr,
+		.schedule td {
+			display: block;
+			width: auto;
+		}
+
+		.schedule tr {
+			padding: var(--s-3) 0;
+			border-block-end: 1px solid var(--c-border);
+		}
+
+		.schedule td {
+			border: 0;
+			padding: 0 var(--s-3);
+		}
+
+		.room:not(:empty) {
+			font-size: var(--fs--1);
+		}
+	}
+
+	@media print {
+		.day-nav {
+			display: none;
+		}
+
+		.day {
+			break-inside: avoid-page;
+		}
+	}
+</style>

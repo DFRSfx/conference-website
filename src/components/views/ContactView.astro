@@ -1,0 +1,70 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { site } from '../../config/site';
+import { defaultLang, localizePath, type Lang, type RouteKey } from '../../i18n/routes';
+import { pageMeta, t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const copy = {
+	pt: {
+		lead: 'Antes de escrever, vê se a resposta está numa destas páginas.',
+		faq: 'Perguntas frequentes',
+	},
+	en: {
+		lead: 'Before writing, check whether the answer is on one of these pages.',
+		faq: 'Frequently asked',
+	},
+}[lang];
+const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
+---
+
+<PageLayout routeKey="contact" lead={copy.lead}>
+	<div class="grid" style="--grid-min: 18rem">
+		<section class="card stack" aria-labelledby="sec-h">
+			<h2 id="sec-h">{tr('contact.secretariat')}</h2>
+			<p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+			<p class="muted">{tr('contact.reply')}</p>
+			<address>
+				{site.organizer[lang]}<br />
+				{site.venue.address}
+			</address>
+		</section>
+
+		<nav class="card stack" aria-labelledby="faq-h">
+			<h2 id="faq-h">{copy.faq}</h2>
+			<ul role="list">
+				{
+					shortcuts.map((key) => (
+						<li>
+							<a href={localizePath(key, lang)}>{pageMeta[key].title[lang]}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</PageLayout>
+
+<style>
+	h2 {
+		font-size: var(--fs-1);
+	}
+
+	.email {
+		font-size: var(--fs-1);
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	address {
+		font-style: normal;
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-2);
+	}
+</style>

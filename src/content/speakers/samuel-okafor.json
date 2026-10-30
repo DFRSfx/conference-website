@@ -1,0 +1,11 @@
+{
+	"name": "Samuel Okafor",
+	"affiliation": "Example Institute of Technology, United Kingdom",
+	"kind": "keynote",
+	"talk": { "pt": "IA generativa na revisão de literatura: promessas e armadilhas", "en": "Generative AI in literature reviews: promises and pitfalls" },
+	"bio": {
+		"pt": "Investigador em ciência de dados aplicada e reprodutibilidade. (Texto placeholder.)",
+		"en": "Researcher in applied data science and reproducibility. (Placeholder text.)"
+	},
+	"order": 2
+}
