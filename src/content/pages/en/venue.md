@@ -1,16 +1,10 @@
 ---
-lead: The conference takes place in central Braga, a 5-minute walk from the train station.
+lead: The conference takes place in the ISLA Gaia auditorium, Vila Nova de Gaia.
 ---
-## Getting there
+## The venue
 
-- **Plane**: Porto Airport (OPO), 50 km away. Direct hourly bus to Braga (about 50 min).
-- **Train**: Braga station, with frequent connections to Porto (Campanhã) and Lisbon.
-- **Car**: A3 motorway (Porto–Valença), Braga exit. Public parking next to the venue.
+ISCCT2026 takes place on 2 December 2026 in the ISLA Gaia auditorium, Vila Nova de Gaia, Portugal.
 
-## Accommodation
+## To be announced
 
-We recommend booking early, as November is a busy conference season. Several options are within a 10-minute walk. *(Placeholder: add hotels with discount codes.)*
-
-## Accessibility
-
-The building has step-free access, a lift and accessible toilets. If you need specific support, please contact the secretariat.
+Directions, parking and accessibility information for the auditorium will be posted here.

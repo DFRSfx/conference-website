@@ -15,7 +15,7 @@
 	color-scheme: light; /* tema único, claro, como a identidade ISLA */
 
 	/* Cor */
-	--c-bg: #ffffff;
+	--c-bg: #fffcfc;            /* branco com um toque de carmim, impercetível ao lado do branco ISLA */
 	--c-surface: #f1f5f9;       /* slate-100 */
 	--c-text: #0f172a;          /* 17.9:1 */
 	--c-text-muted: #475569;    /* 7.6:1 */
@@ -23,10 +23,26 @@
 	--c-rule-strong: #64748b;   /* 4.8:1, eixos e controlos */
 	--c-primary: #a50624;       /* carmim ISLA, 7.9:1 */
 	--c-primary-soft: #fde8ec;
-	--c-on-primary: #ffffff;
+	--c-on-primary: #fff7f8;    /* branco tingido de carmim, 7.5:1 */
 	--c-marker: #a50624;        /* "agora" usa o carmim */
-	--c-on-marker: #ffffff;
+	--c-on-marker: #fff7f8;
 	--c-focus: #a50624;
+
+	/* Superfícies escuras (faixa dos oradores, rodapé) e carmim (CTA) */
+	--c-ink: #0f172a;
+	--c-on-ink: #f1f5f9;        /* 16.3:1 */
+	--c-on-ink-muted: #cbd5e1;  /* 12:1 */
+	--c-on-ink-link: #fda4af;   /* 9.4:1 */
+	--c-on-ink-rule: rgb(241 245 249 / 0.2);
+	--c-on-ink-focus: #f1f5f9;
+	--c-on-brand: #fff7f8;      /* 7.5:1 sobre o carmim */
+	--c-on-brand-muted: rgb(255 247 248 / 0.9);
+
+	/* Legendas sobre fotografia, sombras, contorno de imagens */
+	--c-scrim: rgb(15 23 42 / 0.85);
+	--c-scrim-clear: rgb(15 23 42 / 0);
+	--c-shadow: rgb(15 23 42 / 0.22);
+	--c-image-outline: oklch(0 0 0 / 0.1);
 
 	/* Tipografia */
 	--font-sans: 'Atkinson Hyperlegible Next', 'Atkinson fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -64,7 +80,8 @@
 
 	--measure: 66ch;
 	--container: 76rem;
-	--gutter: clamp(1rem, 4vw, 2.5rem);
+	/* Em landscape com notch, o gutter nunca fica por baixo da zona segura */
+	--gutter: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 	--header-h: 4.25rem;
 }
 

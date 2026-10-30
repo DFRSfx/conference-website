@@ -3,7 +3,6 @@ import { site } from '../config/site';
 import { localizePath, nav, type Lang, type RouteKey } from '../i18n/routes';
 import { pageMeta, t } from '../i18n/ui';
 import Logo from './Logo.astro';
-import { getDates } from '../lib/content';
 
 interface Props {
 	lang: Lang;
@@ -15,9 +14,10 @@ const tr = t(lang);
 const otherLang: Lang = lang === 'pt' ? 'en' : 'pt';
 const label = (key: RouteKey) => pageMeta[key].title[lang];
 const current = (key: RouteKey) => (key === routeKey ? 'page' : undefined);
-// O botão do header segue a fase: submeter enquanto há prazo de submissão, depois inscrever
-const submitting = (await getDates()).find((d) => d.status === 'next')?.id.startsWith('submission') ?? false;
-const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : { href: site.links.register, label: tr('cta.register') };
+// Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
+const cta = site.links.submit
+	? { href: site.links.submit, label: tr('cta.submit') }
+	: { href: localizePath('cfp', lang), label: pageMeta.cfp.title[lang] };
 ---
 
 <header class="site-header">
@@ -72,13 +72,13 @@ const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : 
 				lang={otherLang}
 				aria-label={tr('lang.switch')}>{otherLang.toUpperCase()}</a
 			>
-			<a class="btn btn--primary cta" href={cta.href} rel="noopener">{cta.label}</a>
+			<a class="btn btn--primary cta" href={cta.href}>{cta.label}</a>
 		</div>
 
 		<!-- Mobile: um único <details> com os grupos expandidos -->
 		<details class="nav-mobile">
 			<summary aria-label={tr('nav.menu')}>
-				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
 					<path class="open" d="M3 6h14M3 14h14"></path>
 					<path class="close" d="M5 5l10 10M15 5L5 15"></path>
 				</svg>
@@ -108,8 +108,7 @@ const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : 
 					)
 				}
 				<div class="m-actions">
-					<a class="btn btn--primary" href={site.links.submit} rel="noopener">{tr('cta.submit')}</a>
-					<a class="btn btn--secondary" href={site.links.register} rel="noopener">{tr('cta.register')}</a>
+					<a class="btn btn--primary" href={cta.href}>{cta.label}</a>
 				</div>
 			</nav>
 		</details>
@@ -135,6 +134,7 @@ const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : 
 		z-index: 50;
 		background: var(--c-bg);
 		border-block-end: 1px solid var(--c-border);
+		padding-block-start: env(safe-area-inset-top, 0px);
 	}
 
 	.bar {
@@ -236,7 +236,7 @@ const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : 
 		background: var(--c-bg);
 		border: 1px solid var(--c-border);
 		border-radius: var(--radius);
-		box-shadow: 0 12px 32px -12px rgb(21 32 59 / 0.25);
+		box-shadow: 0 12px 32px -12px var(--c-shadow);
 		transform-origin: top left;
 		transition:
 			opacity 160ms var(--ease-out),
@@ -319,7 +319,8 @@ const cta = submitting ? { href: site.links.submit, label: tr('cta.submit') } : 
 		inset-block-start: 100%;
 		max-height: calc(100dvh - var(--header-h));
 		overflow-y: auto;
-		padding: var(--s-5) var(--gutter) var(--s-7);
+		padding: var(--s-5) var(--gutter) calc(var(--s-7) + env(safe-area-inset-bottom, 0px));
+		overscroll-behavior: contain; /* o scroll do menu não arrasta a página por trás */
 		background: var(--c-bg);
 		border-block-end: 1px solid var(--c-border);
 		display: grid;

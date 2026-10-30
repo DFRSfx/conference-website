@@ -4,19 +4,32 @@ import DateList from '../DateList.astro';
 import Timeline from '../Timeline.astro';
 import { defaultLang, type Lang } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
+import { getDates } from '../../lib/content';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
-const lead = {
-	pt: 'Todos os prazos terminam às 23:59 (hora de Lisboa) do dia indicado.',
-	en: 'All deadlines end at 23:59 (Lisbon time) on the stated day.',
+// O cronograma só faz sentido com vários marcos; até lá, a lista basta
+const showTimeline = (await getDates()).length >= 3;
+const copy = {
+	pt: {
+		lead: 'A conferência realiza-se num só dia. Os prazos de submissão, notificação e versão final serão anunciados aqui.',
+		pending: 'Prazos de submissão, notificação e versão final',
+	},
+	en: {
+		lead: 'The conference runs on a single day. Submission, notification and camera-ready deadlines will be announced here.',
+		pending: 'Submission, notification and camera-ready deadlines',
+	},
 }[lang];
 ---
 
-<PageLayout routeKey="dates" lead={lead}>
-	<Timeline lang={lang} />
-	<div class="detail">
+<PageLayout routeKey="dates" lead={copy.lead}>
+	{showTimeline && <Timeline lang={lang} />}
+	<div class:list={['detail', { spaced: showTimeline }]}>
 		<DateList lang={lang} />
+		<p class="pending">
+			<span>{copy.pending}</span>
+			<span class="badge">{tr('tba')}</span>
+		</p>
 		<p class="ics">
 			<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>
 		</p>
@@ -25,8 +38,21 @@ const lead = {
 
 <style>
 	.detail {
-		margin-block-start: var(--s-8);
 		max-width: 52rem;
+	}
+
+	.spaced {
+		margin-block-start: var(--s-8);
+	}
+
+	.pending {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2) var(--s-3);
+		padding-block: var(--s-4);
+		border-block-end: 1px solid var(--c-border);
+		color: var(--c-text-muted);
 	}
 
 	.ics {

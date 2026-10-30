@@ -1,19 +1,16 @@
 ---
-lead: A meeting to discuss how research is done, and how it can be done better.
+lead: An academic conference organised by students, on Computing and Technology.
 ---
-## Welcome
+## The conference
 
-We are pleased to invite researchers, lecturers, PhD students and practitioners to the **MI 2026 Conference**, held in Braga from 25 to 27 November 2026.
+The **International Student Conference on Computing and Technology (ISCCT2026)** is an academic conference with submission and review of scientific papers and presentations in sessions. It takes place on 2 December 2026, in the ISLA Gaia auditorium, Vila Nova de Gaia.
 
-Over three days we will share experiences, discuss methodological issues and present the latest developments in designing, conducting and communicating scientific research. *(Placeholder text.)*
+The main scientific area is Computer Science, focused on Computing and Technology. Secondary areas will be defined by the Scientific Programme Committee.
 
-## Mission
+## Who organises it
 
-The conference addresses research methodologies comprehensively, from technical, organisational and social perspectives, and bridges academia and practice.
+Executive organisation is in the hands of the student committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course. The course lecturer provides scientific and pedagogical advice.
 
-## Goals
+## Languages
 
-- Bring together researchers from different fields around shared methodological problems.
-- Disseminate good practice in rigour, ethics and open science.
-- Support early-career researchers with feedback from experienced reviewers.
-- Promote publication of quality work in proceedings and indexed journals.
+The conference language policy (Portuguese and English) is still under discussion and will be announced here.

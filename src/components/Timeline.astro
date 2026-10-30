@@ -64,7 +64,7 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 							<span class="when">
 								{d.data.end ? (
 									<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>
-										{formatDate(d.data.date, lang, { day: 'numeric' })}–{short(d.data.end)}
+										{d.data.date.getUTCDate()} {lang === 'pt' ? 'a' : 'to'} {short(d.data.end)}
 									</time>
 								) : (
 									<time datetime={iso(d.data.date)}>{short(d.data.date)}</time>
@@ -206,6 +206,27 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 		.today {
 			animation: appear 400ms var(--ease-out) both;
 			animation-delay: calc(500ms + var(--i, 5) * 60ms);
+		}
+
+		/* O cronograma está abaixo da dobra: com scroll-driven animations o eixo desenha-se quando entra
+		   no ecrã, em vez de no carregamento (quando ninguém o vê). Só transform/opacity, fora da main thread.
+		   Sem suporte, fica a versão por tempo acima. */
+		@supports (animation-timeline: view()) {
+			.axis,
+			.event,
+			.today {
+				animation-timeline: view();
+				animation-delay: 0s;
+			}
+
+			.axis {
+				animation-range: entry 10% cover 40%;
+			}
+
+			.event,
+			.today {
+				animation-range: entry calc(25% + var(--i, 5) * 4%) cover 45%;
+			}
 		}
 	}
 

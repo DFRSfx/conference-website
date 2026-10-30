@@ -24,7 +24,7 @@ const t = {
 		{
 			slides.map((p, i) => (
 				<li class="slide" aria-roledescription={lang === 'pt' ? 'diapositivo' : 'slide'} aria-label={`${i + 1} ${t.of} ${slides.length}`}>
-					<figure>
+					<figure class="photo-outline">
 						<Picture
 							src={p.src}
 							alt={p.alt[lang]}
@@ -114,6 +114,7 @@ const t = {
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		scrollbar-width: none;
+		overscroll-behavior-x: contain; /* no fim da faixa, o gesto não passa para a página nem dispara o "voltar" */
 		border-radius: var(--radius);
 		list-style: none;
 		padding: 0;
@@ -151,13 +152,13 @@ const t = {
 		align-items: end;
 		gap: var(--s-1) var(--s-4);
 		padding: var(--s-7) var(--s-5) var(--s-4);
-		background: linear-gradient(to top, rgb(15 23 42 / 0.85), rgb(15 23 42 / 0));
-		color: #fff;
+		background: linear-gradient(to top, var(--c-scrim), var(--c-scrim-clear));
+		color: var(--c-on-ink);
 		font-weight: 600;
 	}
 
 	.credit {
-		color: rgb(255 255 255 / 0.85);
+		color: var(--c-on-ink-muted);
 		font-size: var(--fs--1);
 		font-weight: 400;
 	}
@@ -189,7 +190,7 @@ const t = {
 	}
 
 	.ctl:active {
-		transform: scale(0.94);
+		transform: scale(0.96);
 	}
 
 	@media (hover: hover) and (pointer: fine) {

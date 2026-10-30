@@ -7,103 +7,108 @@ import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
 import { photos } from '../../config/photos';
 import { defaultLang, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
-import { formatDate, formatRange, pageMeta, t } from '../../i18n/ui';
+import { formatDate, pageMeta, t } from '../../i18n/ui';
 import { getDates, getNews } from '../../lib/content';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
-const start = new Date(site.start);
-const end = new Date(site.end);
+const day = formatDate(new Date(site.start), lang, { day: 'numeric', month: 'long', year: 'numeric' });
 const news = (await getNews(lang)).slice(0, 3);
+const dates = await getDates();
 const keynotes = (await getCollection('speakers'))
 	.filter((s) => s.data.kind === 'keynote')
 	.sort((a, b) => a.data.order - b.data.order);
-const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 
-// A ação principal acompanha o calendário: submeter enquanto há prazo de submissão, depois inscrever
-const next = (await getDates()).find((d) => d.status === 'next');
-const submitting = next?.id.startsWith('submission') ?? false;
-const primary = submitting
+// Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
+const primary = site.links.submit
 	? { href: site.links.submit, label: tr('cta.submit') }
-	: { href: site.links.register, label: tr('cta.register') };
-const secondary = submitting
-	? { href: localizePath('cfp', lang), label: tr('home.readcfp') }
-	: { href: localizePath('program', lang), label: lang === 'pt' ? 'Ver o programa' : 'See the programme' };
-const nextDay = next && formatDate(next.data.date, lang, { day: 'numeric', month: 'long' });
+	: { href: localizePath('cfp', lang), label: tr('cta.cfp') };
 
 const copy = {
 	pt: {
-		title: 'Metodologias de Investigação',
-		when: `Conferência internacional em ${site.city}, ${formatRange(start, end, lang)}.`,
-		intro: 'Três dias para discutir como se desenha, executa e comunica investigação científica, com autores de várias áreas e países.',
-		carousel: 'Fotografias da conferência e de Braga',
-		timeline: 'Cronograma',
-		timelineMore: 'Todas as datas e calendário',
-		topics: 'O que procuramos',
-		topicsIntro: 'Trabalhos sobre a forma de investigar, em qualquer área científica.',
-		topicsMore: 'Lista completa de temas',
-		keynotes: 'Oradores principais',
-		programMore: 'Programa completo',
-		cityTitle: 'Braga, entre o barroco e a universidade',
-		cityText: [
-			'Uma das cidades mais antigas do país, fundada pelos romanos como Bracara Augusta, e hoje uma das mais jovens, com uma comunidade académica numerosa.',
-			'O santuário do Bom Jesus do Monte, Património Mundial da UNESCO, fica a 15 minutos do centro. A conferência decorre a pé da estação de comboios.',
+		when: `${day}, ${site.venue.name.pt}, ${site.city}.`,
+		intro: 'Conferência académica organizada por estudantes, com submissão e revisão de trabalhos científicos e apresentação em sessões.',
+		about: 'Sobre a conferência',
+		carousel: 'Fotografias de Vila Nova de Gaia e ilustrativas da conferência',
+		factsTitle: 'Em resumo',
+		facts: [
+			['Data', day],
+			['Local', `${site.venue.name.pt}, ${site.city}, ${site.country.pt}`],
+			['Área principal', site.area.pt],
+			['Áreas secundárias', 'Por definir pelo Comité de Programa Científico'],
+			['Submissões', 'EasyChair (previsto), para submissões e revisões'],
+			['Línguas', 'Política português/inglês em discussão'],
 		],
-		cityMore: 'Local, viagem e alojamento',
+		timeline: 'Cronograma',
+		timelineMore: 'Todas as datas',
+		orgTitle: 'Organizada por estudantes',
+		orgText: [
+			'A ISCCT2026 é organizada pela comissão de estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação.',
+			'A organização executiva cabe aos estudantes. O docente presta aconselhamento científico e pedagógico.',
+		],
+		orgMore: 'Comissões',
+		keynotes: 'Oradores principais',
+		programMore: 'Programa',
+		venueTitle: 'No Auditório do ISLA Gaia',
+		venueText: `A conferência decorre num só dia, ${day}, em ${site.city}, na margem sul do Douro, em frente ao Porto.`,
+		venueMore: 'Local',
 		news: 'Notícias',
-		pub: 'Os artigos completos e curtos aceites são publicados em atas com ISBN e DOI. Os melhores são convidados para números especiais de revistas internacionais.',
-		pubLink: 'Como e onde publicamos',
-		ctaTitle: submitting ? `Submissões abertas até ${nextDay}` : `Inscrição de autores até ${nextDay}`,
-		ctaText: submitting
-			? 'Artigos completos, curtos, posters e relatos de prática, em português ou inglês.'
-			: 'Pelo menos um autor de cada artigo aceite tem de estar inscrito para o artigo constar no programa.',
+		ctaTitle: 'Chamada de trabalhos',
+		ctaText: 'Trabalhos científicos em Computação e Tecnologia. Os prazos e as normas de submissão serão anunciados.',
 	},
 	en: {
-		title: 'Research Methodologies',
-		when: `An international conference in ${site.city}, ${formatRange(start, end, lang)}.`,
-		intro: 'Three days to discuss how scientific research is designed, conducted and communicated, with authors from many fields and countries.',
-		carousel: 'Photos of the conference and Braga',
-		timeline: 'Timeline',
-		timelineMore: 'All dates and calendar',
-		topics: 'What we are looking for',
-		topicsIntro: 'Work on how research is done, from any scientific field.',
-		topicsMore: 'Full list of topics',
-		keynotes: 'Keynote speakers',
-		programMore: 'Full programme',
-		cityTitle: 'Braga, between baroque and university',
-		cityText: [
-			'One of the oldest cities in the country, founded by the Romans as Bracara Augusta, and today one of the youngest, with a large academic community.',
-			'The Bom Jesus do Monte sanctuary, a UNESCO World Heritage site, is 15 minutes from the centre. The venue is a short walk from the train station.',
+		when: `${day}, ${site.venue.name.en}, ${site.city}.`,
+		intro: 'An academic conference organised by students, with submission and review of scientific papers and presentations in sessions.',
+		about: 'About the conference',
+		carousel: 'Photos of Vila Nova de Gaia and illustrative photos of the conference',
+		factsTitle: 'At a glance',
+		facts: [
+			['Date', day],
+			['Venue', `${site.venue.name.en}, ${site.city}, ${site.country.en}`],
+			['Main area', site.area.en],
+			['Secondary areas', 'To be defined by the Scientific Programme Committee'],
+			['Submissions', 'EasyChair (planned), for submissions and reviews'],
+			['Languages', 'Portuguese/English policy under discussion'],
 		],
-		cityMore: 'Venue, travel and accommodation',
+		timeline: 'Timeline',
+		timelineMore: 'All dates',
+		orgTitle: 'Organised by students',
+		orgText: [
+			'ISCCT2026 is organised by the student committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course.',
+			'Executive organisation is in the hands of the students. The lecturer provides scientific and pedagogical advice.',
+		],
+		orgMore: 'Committees',
+		keynotes: 'Keynote speakers',
+		programMore: 'Programme',
+		venueTitle: 'In the ISLA Gaia auditorium',
+		venueText: `The conference runs on a single day, ${day}, in ${site.city}, on the south bank of the Douro, facing Porto.`,
+		venueMore: 'Venue',
 		news: 'News',
-		pub: 'Accepted full and short papers are published in proceedings with ISBN and DOI. The best are invited to special issues of international journals.',
-		pubLink: 'How and where we publish',
-		ctaTitle: submitting ? `Submissions open until ${nextDay}` : `Author registration closes ${nextDay}`,
-		ctaText: submitting
-			? 'Full papers, short papers, posters and practice reports, in Portuguese or English.'
-			: 'At least one author of each accepted paper must register for the paper to be included in the programme.',
+		ctaTitle: 'Call for papers',
+		ctaText: 'Scientific papers in Computing and Technology. Deadlines and submission guidelines will be announced.',
 	},
 }[lang];
 
 const isKey = (k?: string): k is RouteKey => !!k && k in routes;
-const city = photos.bragaVista;
+const venuePhoto = photos.serraDoPilar;
 
-// schema.org Event para resultados de pesquisa
+// schema.org Event para resultados de pesquisa (só factos confirmados)
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'Event',
-	name: `${site.name}: ${site.fullName[lang]}`,
+	name: `${site.fullName[lang]} (${site.name})`,
 	startDate: site.start,
 	endDate: site.end,
 	eventStatus: 'https://schema.org/EventScheduled',
-	eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
-	location: { '@type': 'Place', name: site.venue.name, address: site.venue.address },
+	location: {
+		'@type': 'Place',
+		name: site.venue.name[lang],
+		address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'PT' },
+	},
 	description: pageMeta.home.description[lang],
-	inLanguage: ['pt-PT', 'en'],
 	url: new URL(localizePath('home', lang), Astro.site).href,
 	image: new URL(site.ogImage, Astro.site).href,
-	organizer: { '@type': 'Organization', name: site.organizer[lang], email: site.email },
+	organizer: { '@type': 'Organization', name: site.organizer[lang] },
 };
 ---
 
@@ -112,60 +117,62 @@ const jsonLd = {
 
 	<section class="container hero">
 		<div class="hero-text">
-			<h1>
-				<span class="visually-hidden">{site.name}: </span>{copy.title}
-			</h1>
+			<h1><span class="acronym">{site.name}</span> {site.fullName[lang]}</h1>
 			<p class="when">{copy.when}</p>
 			<p class="intro muted">{copy.intro}</p>
 			<div class="cluster actions">
-				<a class="btn btn--primary" href={primary.href} rel="noopener">{primary.label}</a>
-				<a class="btn btn--secondary" href={secondary.href}>{secondary.label}</a>
+				<a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+				<a class="btn btn--secondary" href={localizePath('about', lang)}>{copy.about}</a>
 			</div>
 		</div>
 		<div class="hero-media">
-			<Carousel lang={lang} label={copy.carousel} items={['auditorio', 'bomJesusEscadorio', 'salaDeLeitura', 'arcoPortaNova']} />
+			<Carousel lang={lang} label={copy.carousel} items={['sessaoApresentacao', 'gaiaMargem', 'programacao', 'ponteLuisI']} />
 		</div>
 	</section>
 
-	<section class="band" aria-labelledby="tl-title">
+	<section class="band band--tint" aria-labelledby="facts-title">
 		<div class="container">
-			<div class="section-head">
-				<h2 id="tl-title">{copy.timeline}</h2>
-				<a href={localizePath('dates', lang)}>{copy.timelineMore}</a>
-			</div>
-			<Timeline lang={lang} />
-		</div>
-	</section>
-
-	<section class="band band--tint" aria-labelledby="topics-title">
-		<div class="container">
-			<div class="section-head">
-				<div>
-					<h2 id="topics-title">{copy.topics}</h2>
-					<p class="muted head-intro">{copy.topicsIntro}</p>
-				</div>
-				<a href={localizePath('topics', lang)}>{copy.topicsMore}</a>
-			</div>
-			<div class="topics">
+			<h2 id="facts-title">{copy.factsTitle}</h2>
+			<dl class="facts">
 				{
-					topics.map((topic) => (
-						<div class="topic">
-							<h3>{topic.data.dimension[lang]}</h3>
-							<ul>
-								{topic.data.items.map((item) => (
-									<li>{item[lang]}</li>
-								))}
-							</ul>
+					copy.facts.map(([k, v]) => (
+						<div>
+							<dt>{k}</dt>
+							<dd>{v}</dd>
 						</div>
 					))
 				}
+			</dl>
+		</div>
+	</section>
+
+	{
+		dates.length >= 3 && (
+			<section class="band" aria-labelledby="tl-title">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="tl-title">{copy.timeline}</h2>
+						<a href={localizePath('dates', lang)}>{copy.timelineMore}</a>
+					</div>
+					<Timeline lang={lang} />
+				</div>
+			</section>
+		)
+	}
+
+	<section class="band band--ink" aria-labelledby="org-title">
+		<div class="container org">
+			<h2 id="org-title">{copy.orgTitle}</h2>
+			<div class="org-text">
+				{copy.orgText.map((p) => <p>{p}</p>)}
+				<p><a href={localizePath('committees', lang)}>{copy.orgMore}</a></p>
 			</div>
 		</div>
 	</section>
 
 	{
 		keynotes.length > 0 && (
-			<section class="band band--ink" aria-labelledby="keynotes-title">
+			<section class="band" aria-labelledby="keynotes-title">
 				<div class="container">
 					<div class="section-head">
 						<h2 id="keynotes-title">{copy.keynotes}</h2>
@@ -177,7 +184,7 @@ const jsonLd = {
 								{s.data.talk && <p class="talk">{s.data.talk[lang]}</p>}
 								<p class="speaker">
 									<strong>{s.data.name}</strong>
-									<span>{s.data.affiliation}</span>
+									<span class="muted">{s.data.affiliation}</span>
 								</p>
 							</li>
 						))}
@@ -187,12 +194,12 @@ const jsonLd = {
 		)
 	}
 
-	<section class="band" aria-labelledby="city-title">
+	<section class="band" aria-labelledby="venue-title">
 		<div class="container city">
-			<figure class="city-photo">
+			<figure class="city-photo photo-outline">
 				<Picture
-					src={city.src}
-					alt={city.alt[lang]}
+					src={venuePhoto.src}
+					alt={venuePhoto.alt[lang]}
 					formats={['avif', 'webp']}
 					width={1200}
 					height={900}
@@ -200,27 +207,27 @@ const jsonLd = {
 					sizes="(min-width: 64rem) 55vw, 100vw"
 				/>
 				<figcaption>
-					{city.caption[lang]}. <a href={city.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {city.author}</a>
+					{venuePhoto.caption[lang]}. <a href={venuePhoto.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {venuePhoto.author}</a>
 				</figcaption>
 			</figure>
 			<div class="city-text">
-				<h2 id="city-title">{copy.cityTitle}</h2>
-				{copy.cityText.map((p) => <p>{p}</p>)}
-				<p><a class="btn btn--secondary" href={localizePath('venue', lang)}>{copy.cityMore}</a></p>
+				<h2 id="venue-title">{copy.venueTitle}</h2>
+				<p>{copy.venueText}</p>
+				<p><a class="btn btn--secondary" href={localizePath('venue', lang)}>{copy.venueMore}</a></p>
 			</div>
 		</div>
 	</section>
 
-	<section class="band band--tint" aria-labelledby="news-title">
-		<div class="container news-grid">
-			<div>
-				<div class="section-head">
-					<h2 id="news-title">{copy.news}</h2>
-					<a href={localizePath('news', lang)}>{tr('news.all')}</a>
-				</div>
-				<ul class="news" role="list">
-					{
-						news.map((n) => (
+	{
+		news.length > 0 && (
+			<section class="band band--tint" aria-labelledby="news-title">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="news-title">{copy.news}</h2>
+						<a href={localizePath('news', lang)}>{tr('news.all')}</a>
+					</div>
+					<ul class="news" role="list">
+						{news.map((n) => (
 							<li>
 								<time datetime={n.data.date.toISOString().slice(0, 10)} class="muted">
 									{n.data.date.getUTCDate()} {formatDate(n.data.date, lang, { month: 'short' }).replace('.', '')}
@@ -232,19 +239,12 @@ const jsonLd = {
 									</div>
 								</div>
 							</li>
-						))
-					}
-				</ul>
-			</div>
-
-			<aside class="pub" aria-labelledby="pub-title">
-				<h2 id="pub-title" class="pub-title">{tr('home.publications')}</h2>
-				<p>{copy.pub}</p>
-				<p><a href={localizePath('publications', lang)}>{copy.pubLink}</a></p>
-				<p><a href={site.links.template} download>{tr('home.template')}</a></p>
-			</aside>
-		</div>
-	</section>
+						))}
+					</ul>
+				</div>
+			</section>
+		)
+	}
 
 	<section class="band band--crimson" aria-labelledby="cta-title">
 		<div class="container cta">
@@ -252,12 +252,20 @@ const jsonLd = {
 				<h2 id="cta-title">{copy.ctaTitle}</h2>
 				<p>{copy.ctaText}</p>
 			</div>
-			<a class="btn btn--inverse" href={primary.href} rel="noopener">{primary.label}</a>
+			<a class="btn btn--inverse" href={primary.href}>{primary.label}</a>
 		</div>
 	</section>
 </BaseLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	/* ---------- Hero ---------- */
 	.hero {
 		display: grid;
@@ -271,12 +279,21 @@ const jsonLd = {
 	}
 
 	h1 {
-		font-size: clamp(2.75rem, 1.4rem + 5vw, 5.75rem);
+		font-size: clamp(2.125rem, 1.3rem + 2.6vw, 3.5rem);
 		font-weight: 800;
-		line-height: 0.95;
-		letter-spacing: -0.045em;
-		max-width: 11ch;
-		margin-block-end: var(--s-5);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+		max-width: 17ch;
+		margin-block-end: var(--s-4);
+	}
+
+	/* O acrónimo é a primeira linha do título, num segundo tamanho */
+	.acronym {
+		display: block;
+		margin-block-end: var(--s-2);
+		font-size: 0.5em;
+		letter-spacing: -0.01em;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.when {
@@ -290,7 +307,7 @@ const jsonLd = {
 	.intro {
 		font-size: var(--fs-1);
 		line-height: 1.5;
-		max-width: 38ch;
+		max-width: 40ch;
 	}
 
 	.actions {
@@ -311,58 +328,70 @@ const jsonLd = {
 	}
 
 	.band--ink {
-		background: var(--c-text);
-		color: #f1f5f9;
+		background: var(--c-ink);
+		color: var(--c-on-ink);
 	}
 
 	.band--ink a {
-		color: #fda4af; /* 8.9:1 sobre a tinta */
+		color: var(--c-on-ink-link);
 	}
 
 	.band--crimson {
 		background: var(--c-primary);
-		color: #fff;
+		color: var(--c-on-brand);
 	}
 
-	.head-intro {
-		margin-block-start: var(--s-2);
-		max-width: 46ch;
-	}
-
-	/* ---------- Temas ---------- */
-	.topics {
+	/* ---------- Em resumo ---------- */
+	.facts {
 		display: grid;
-		gap: var(--s-5);
-		grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+		gap: 0 var(--s-7);
+		grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+		margin-block-start: var(--s-6);
 	}
 
-	.topic {
-		background: var(--c-bg);
-		border-radius: var(--radius);
-		padding: var(--s-5);
+	.facts div {
+		display: grid;
+		gap: var(--s-1);
+		padding-block: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
 	}
 
-	.topic h3 {
-		padding-block-end: var(--s-3);
-		border-block-end: 2px solid var(--c-primary);
+	.facts dt {
+		color: var(--c-text-muted);
 	}
 
-	.topic ul {
-		list-style: none;
-		padding: 0;
+	.facts dd {
+		margin: 0;
+		font-size: var(--fs-1);
+		font-weight: 600;
+		line-height: var(--lh-snug);
 	}
 
-	.topic li {
-		padding-block: var(--s-2);
-		border-block-end: 1px solid var(--c-border);
+	/* ---------- Organização ---------- */
+	.org {
+		display: grid;
+		gap: var(--s-5) var(--s-8);
 	}
 
-	.topic li:last-child {
-		border: 0;
-		padding-block-end: 0;
+	.org h2 {
+		max-width: 12ch;
 	}
 
-	/* ---------- Keynotes ---------- */
+	.org-text > * + * {
+		margin-block-start: var(--s-4);
+	}
+
+	.org-text p {
+		max-width: 52ch;
+		font-size: var(--fs-1);
+		line-height: 1.5;
+	}
+
+	.org-text p:last-child {
+		font-size: var(--fs-0);
+	}
+
+	/* ---------- Keynotes (quando houver) ---------- */
 	.keynotes {
 		list-style: none;
 		padding: 0;
@@ -373,29 +402,23 @@ const jsonLd = {
 
 	.keynotes li {
 		padding-block-start: var(--s-5);
-		border-block-start: 1px solid rgb(255 255 255 / 0.25);
+		border-block-start: 2px solid var(--c-text);
 	}
 
 	.talk {
-		font-size: var(--fs-3);
+		font-size: var(--fs-2);
 		font-weight: 700;
-		line-height: 1.12;
-		letter-spacing: -0.025em;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
 		text-wrap: balance;
 	}
 
 	.speaker {
 		display: grid;
-		margin-block-start: var(--s-4);
-		color: #cbd5e1; /* 12:1 */
+		margin-block-start: var(--s-3);
 	}
 
-	.speaker strong {
-		color: #fff;
-		font-size: var(--fs-1);
-	}
-
-	/* ---------- Braga ---------- */
+	/* ---------- Local ---------- */
 	.city {
 		display: grid;
 		gap: var(--s-6) var(--s-8);
@@ -425,7 +448,7 @@ const jsonLd = {
 	}
 
 	.city-text h2 {
-		max-width: 16ch;
+		max-width: 14ch;
 		margin-block-end: var(--s-5);
 	}
 
@@ -433,12 +456,7 @@ const jsonLd = {
 		max-width: 46ch;
 	}
 
-	/* ---------- Notícias ---------- */
-	.news-grid {
-		display: grid;
-		gap: var(--s-7);
-	}
-
+	/* ---------- Notícias (quando houver) ---------- */
 	.news {
 		list-style: none;
 		padding: 0;
@@ -446,7 +464,7 @@ const jsonLd = {
 
 	.news li {
 		display: grid;
-		grid-template-columns: 5.5rem 1fr;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
 		gap: var(--s-4);
 		padding-block: var(--s-4);
 		border-block-start: 1px solid var(--c-border);
@@ -466,22 +484,6 @@ const jsonLd = {
 		max-width: var(--measure);
 	}
 
-	.pub {
-		align-self: start;
-		background: var(--c-bg);
-		border-radius: var(--radius);
-		padding: var(--s-5);
-		border-block-start: 4px solid var(--c-primary);
-	}
-
-	.pub > * + * {
-		margin-block-start: var(--s-3);
-	}
-
-	.band .pub-title {
-		font-size: var(--fs-1);
-	}
-
 	/* ---------- CTA final ---------- */
 	.cta {
 		display: flex;
@@ -498,11 +500,11 @@ const jsonLd = {
 	.cta p {
 		margin-block-start: var(--s-3);
 		max-width: 52ch;
-		color: rgb(255 255 255 / 0.9);
+		color: var(--c-on-brand-muted);
 	}
 
 	.btn--inverse {
-		background: #fff;
+		background: var(--c-on-brand);
 		color: var(--c-primary);
 		min-height: 3.25rem;
 		padding-inline: var(--s-6);
@@ -511,32 +513,27 @@ const jsonLd = {
 
 	@media (hover: hover) and (pointer: fine) {
 		.btn--inverse:hover {
-			background: #fde8ec;
+			background: var(--c-primary-soft);
 		}
 	}
 
 	.band--crimson :focus-visible,
 	.band--ink :focus-visible {
-		outline-color: #fff;
+		outline-color: var(--c-on-ink-focus);
 	}
 
 	@media (min-width: 64rem) {
 		.hero {
-			grid-template-columns: 1fr 1.05fr;
-			padding-block-start: var(--s-8);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			padding-block-start: var(--s-7);
+		}
+
+		.org {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
 		}
 
 		.city {
-			grid-template-columns: 1.2fr 1fr;
-		}
-
-		.news-grid {
-			grid-template-columns: minmax(0, 1fr) 22rem;
-			align-items: start;
-		}
-
-		.pub {
-			margin-block-start: calc(var(--fs-3) + var(--s-6) + var(--s-2));
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 		}
 	}
 </style>

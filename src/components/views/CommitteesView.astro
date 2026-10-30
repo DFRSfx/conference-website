@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { defaultLang, type Lang } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
+import { site } from '../../config/site';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
@@ -13,8 +14,8 @@ const groupLabels = {
 	'advisory-board': { pt: 'Conselho consultivo', en: 'Advisory board' },
 	'organization-chair': { pt: 'Presidência da organização', en: 'Organization chair' },
 	'publications-chair': { pt: 'Publicações', en: 'Publications chair' },
-	organization: { pt: 'Comissão organizadora', en: 'Organizing committee' },
-	scientific: { pt: 'Comissão científica', en: 'Scientific committee' },
+	organization: { pt: 'Comissão organizadora', en: 'Organising committee' },
+	scientific: { pt: 'Comité de Programa Científico', en: 'Scientific Programme Committee' },
 } as const;
 
 const surname = (name: string) => name.split(/\s+/).at(-1) ?? name;
@@ -22,8 +23,18 @@ const collator = new Intl.Collator(lang === 'pt' ? 'pt-PT' : 'en');
 const byGroup = (g: keyof typeof groupLabels) =>
 	members.filter((m) => m.data.group === g).sort((a, b) => collator.compare(surname(a.data.name), surname(b.data.name)));
 
+const copy = {
+	pt: {
+		advice: 'O docente da unidade curricular presta aconselhamento científico e pedagógico; a organização executiva cabe aos estudantes.',
+		scientificTba: 'A composição do Comité de Programa Científico será anunciada.',
+	},
+	en: {
+		advice: 'The course lecturer provides scientific and pedagogical advice; executive organisation is in the hands of the students.',
+		scientificTba: 'The Scientific Programme Committee membership will be announced.',
+	},
+}[lang];
+
 const leadership = (['general-chair', 'organization-chair', 'publications-chair'] as const).flatMap(byGroup);
-const smallGroups = (['advisory-board', 'organization'] as const).map((g) => ({ g, people: byGroup(g) }));
 
 // Comissão científica agrupada pela inicial do apelido, com índice A–Z
 const scientific = byGroup('scientific');
@@ -32,31 +43,30 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 ---
 
 <PageLayout routeKey="committees">
-	<section aria-labelledby="lead-h" class="block">
-		<h2 id="lead-h" class="visually-hidden">{groupLabels['general-chair'][lang]}</h2>
-		<dl class="leaders">
-			{
-				leadership.map((m) => (
-					<div class="person">
-						<dt class="muted">{m.data.position?.[lang] ?? groupLabels[m.data.group][lang]}</dt>
-						<dd>
+	<section aria-labelledby="org-h" class="block">
+		<h2 id="org-h">{groupLabels.organization[lang]}</h2>
+		<p class="fact">{site.organizer[lang]}.</p>
+		<p class="muted note">{copy.advice}</p>
+		{
+			[...leadership, ...byGroup('organization')].length > 0 && (
+				<ul class="people" role="list">
+					{[...leadership, ...byGroup('organization')].map((m) => (
+						<li>
 							<span class="name">{m.data.name}</span>
-							<span class="muted">
-								{m.data.affiliation}, {m.data.country}
-							</span>
-						</dd>
-					</div>
-				))
-			}
-		</dl>
+							<span class="muted">{m.data.position?.[lang] ?? m.data.affiliation}</span>
+						</li>
+					))}
+				</ul>
+			)
+		}
 	</section>
 
 	{
-		smallGroups.map(({ g, people }) => (
-			<section aria-labelledby={`${g}-h`} class="block">
-				<h2 id={`${g}-h`}>{groupLabels[g][lang]}</h2>
+		byGroup('advisory-board').length > 0 && (
+			<section aria-labelledby="advisory-h" class="block">
+				<h2 id="advisory-h">{groupLabels['advisory-board'][lang]}</h2>
 				<ul class="people" role="list">
-					{people.map((m) => (
+					{byGroup('advisory-board').map((m) => (
 						<li>
 							<span class="name">{m.data.name}</span>
 							<span class="muted">
@@ -66,45 +76,59 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 					))}
 				</ul>
 			</section>
-		))
+		)
 	}
 
 	<section aria-labelledby="scientific-h" class="block">
-		<h2 id="scientific-h">{groupLabels.scientific[lang]} <span class="count muted">({scientific.length})</span></h2>
-		<nav aria-label={tr('committees.index')} class="az">
-			<ul role="list">
-				{
-					letters.map((l) => (
-						<li>
-							<a href={`#letra-${l}`}>{l}</a>
-						</li>
-					))
-				}
-			</ul>
-		</nav>
+		<h2 id="scientific-h">{groupLabels.scientific[lang]}</h2>
 		{
-			letters.map((l) => (
-				<div class="letter-group" id={`letra-${l}`}>
-					<h3 class="letter">{l}</h3>
-					<ul class="people" role="list">
-						{scientific
-							.filter((m) => letter(m.data.name) === l)
-							.map((m) => (
+			scientific.length === 0 ? (
+				<p class="fact">
+					{copy.scientificTba} <span class="badge">{tr('tba')}</span>
+				</p>
+			) : (
+				<>
+					<nav aria-label={tr('committees.index')} class="az">
+						<ul role="list">
+							{letters.map((l) => (
 								<li>
-									<span class="name">{m.data.name}</span>
-									<span class="muted">
-										{m.data.affiliation}, {m.data.country}
-									</span>
+									<a href={`#letra-${l}`}>{l}</a>
 								</li>
 							))}
-					</ul>
-				</div>
-			))
+						</ul>
+					</nav>
+					{letters.map((l) => (
+						<div class="letter-group" id={`letra-${l}`}>
+							<h3 class="letter">{l}</h3>
+							<ul class="people" role="list">
+								{scientific
+									.filter((m) => letter(m.data.name) === l)
+									.map((m) => (
+										<li>
+											<span class="name">{m.data.name}</span>
+											<span class="muted">
+												{m.data.affiliation}, {m.data.country}
+											</span>
+										</li>
+									))}
+							</ul>
+						</div>
+					))}
+				</>
+			)
 		}
 	</section>
 </PageLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	.block + .block {
 		margin-block-start: var(--s-8);
 	}
@@ -112,6 +136,17 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 	h2 {
 		font-size: var(--fs-2);
 		margin-block-end: var(--s-4);
+	}
+
+	.fact {
+		font-size: var(--fs-1);
+		line-height: var(--lh-snug);
+		max-width: var(--measure);
+	}
+
+	.note {
+		margin-block: var(--s-3) var(--s-5);
+		max-width: var(--measure);
 	}
 
 	.count {
@@ -176,8 +211,8 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 	.az a {
 		display: grid;
 		place-items: center;
-		min-width: 2.5rem;
-		min-height: 2.5rem;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
 		border-radius: var(--radius-sm);
 		background: var(--c-surface);
 		color: var(--c-text);

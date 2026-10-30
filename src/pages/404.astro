@@ -19,6 +19,14 @@ import { ui } from '../i18n/ui';
 </BaseLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	.wrap {
 		padding-block: var(--s-8);
 		max-width: 40rem;

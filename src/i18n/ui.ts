@@ -7,107 +7,65 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 	home: {
 		title: { pt: 'Início', en: 'Home' },
 		description: {
-			pt: 'Conferência Internacional de Metodologias de Investigação 2026: chamada de artigos, programa, inscrição e local.',
-			en: 'International Conference on Research Methodologies 2026: call for papers, programme, registration and venue.',
+			pt: 'ISCCT2026, conferência académica de estudantes sobre Computação e Tecnologia. 2 de dezembro de 2026, Auditório do ISLA Gaia, Vila Nova de Gaia.',
+			en: 'ISCCT2026, a student academic conference on Computing and Technology. 2 December 2026, ISLA Gaia auditorium, Vila Nova de Gaia.',
 		},
 	},
 	about: {
 		title: { pt: 'Sobre a conferência', en: 'About the conference' },
-		description: {
-			pt: 'Boas-vindas, missão e objetivos da Conferência MI 2026.',
-			en: 'Welcome, mission and goals of the MI 2026 Conference.',
-		},
+		description: { pt: 'O que é a ISCCT2026 e quem a organiza.', en: 'What ISCCT2026 is and who organises it.' },
 	},
 	topics: {
 		title: { pt: 'Temas', en: 'Topics' },
-		description: {
-			pt: 'Temas recomendados para submissão, organizados em três dimensões.',
-			en: 'Recommended submission topics, organised in three dimensions.',
-		},
+		description: { pt: 'Área científica da ISCCT2026: Informática, Computação e Tecnologia.', en: 'ISCCT2026 scientific area: Computer Science, Computing and Technology.' },
 	},
 	committees: {
 		title: { pt: 'Comissões', en: 'Committees' },
-		description: {
-			pt: 'Comissão organizadora, conselho consultivo e comissão científica.',
-			en: 'Organising committee, advisory board and scientific committee.',
-		},
+		description: { pt: 'Comissão organizadora e Comité de Programa Científico da ISCCT2026.', en: 'ISCCT2026 organising committee and Scientific Programme Committee.' },
 	},
 	partners: {
 		title: { pt: 'Parceiros', en: 'Partners' },
-		description: {
-			pt: 'Entidades de apoio, editoras e conferências associadas.',
-			en: 'Supporting organisations, publishers and co-located conferences.',
-		},
+		description: { pt: 'Instituições ligadas à ISCCT2026.', en: 'Institutions involved in ISCCT2026.' },
 	},
 	news: {
 		title: { pt: 'Notícias', en: 'News' },
-		description: {
-			pt: 'Últimas novidades sobre a Conferência MI 2026.',
-			en: 'Latest updates about the MI 2026 Conference.',
-		},
+		description: { pt: 'Novidades sobre a ISCCT2026.', en: 'Updates about ISCCT2026.' },
 	},
 	cfp: {
 		title: { pt: 'Call for Papers', en: 'Call for Papers' },
-		description: {
-			pt: 'Chamada de artigos: tipos de submissão, procedimento e prazos.',
-			en: 'Call for papers: submission types, procedure and deadlines.',
-		},
+		description: { pt: 'Chamada de trabalhos da ISCCT2026: área, submissão e o que falta anunciar.', en: 'ISCCT2026 call for papers: area, submission and what is still to be announced.' },
 	},
 	submission: {
 		title: { pt: 'Normas de submissão', en: 'Submission guidelines' },
-		description: {
-			pt: 'Tipos de artigo, formato, limite de páginas e template.',
-			en: 'Paper types, format, page limits and template.',
-		},
+		description: { pt: 'Plataforma e normas de submissão da ISCCT2026.', en: 'ISCCT2026 submission platform and guidelines.' },
 	},
 	publications: {
 		title: { pt: 'Publicações', en: 'Publications' },
-		description: {
-			pt: 'Onde são publicados os artigos aceites: atas e revistas.',
-			en: 'Where accepted papers are published: proceedings and journals.',
-		},
+		description: { pt: 'Publicação dos trabalhos aceites na ISCCT2026.', en: 'Publication of accepted ISCCT2026 papers.' },
 	},
 	dates: {
 		title: { pt: 'Datas importantes', en: 'Important dates' },
-		description: {
-			pt: 'Prazos de submissão, notificação, versão final e datas da conferência.',
-			en: 'Submission, notification and camera-ready deadlines, and conference dates.',
-		},
+		description: { pt: 'Data da ISCCT2026 e prazos de submissão.', en: 'ISCCT2026 date and submission deadlines.' },
 	},
 	registration: {
 		title: { pt: 'Inscrição', en: 'Registration' },
-		description: {
-			pt: 'Preços de inscrição presencial e online, prazos e condições.',
-			en: 'On-site and online registration fees, deadlines and conditions.',
-		},
+		description: { pt: 'Inscrição na ISCCT2026.', en: 'Registering for ISCCT2026.' },
 	},
 	program: {
 		title: { pt: 'Programa', en: 'Programme' },
-		description: {
-			pt: 'Programa da conferência por dia: sessões, oradores e salas.',
-			en: 'Conference programme by day: sessions, speakers and rooms.',
-		},
+		description: { pt: 'Programa da ISCCT2026.', en: 'ISCCT2026 programme.' },
 	},
 	presentation: {
 		title: { pt: 'Normas de apresentação', en: 'Presentation guidelines' },
-		description: {
-			pt: 'Duração, formato e recomendações para apresentações orais e posters.',
-			en: 'Duration, format and recommendations for oral and poster presentations.',
-		},
+		description: { pt: 'Como são apresentados os trabalhos aceites na ISCCT2026.', en: 'How accepted ISCCT2026 papers are presented.' },
 	},
 	venue: {
-		title: { pt: 'Local e viagem', en: 'Venue & travel' },
-		description: {
-			pt: 'Local da conferência, como chegar e alojamento.',
-			en: 'Conference venue, getting there and accommodation.',
-		},
+		title: { pt: 'Local', en: 'Venue' },
+		description: { pt: 'Auditório do ISLA Gaia, Vila Nova de Gaia.', en: 'ISLA Gaia auditorium, Vila Nova de Gaia.' },
 	},
 	contact: {
 		title: { pt: 'Contactos', en: 'Contact' },
-		description: {
-			pt: 'Contactos do secretariado da Conferência MI 2026.',
-			en: 'Contact the MI 2026 Conference secretariat.',
-		},
+		description: { pt: 'Contactos da organização da ISCCT2026.', en: 'Contacting the ISCCT2026 organisers.' },
 	},
 };
 
@@ -118,7 +76,7 @@ export const ui = {
 	'nav.submissions': { pt: 'Submissões', en: 'Submissions' },
 	'nav.program': { pt: 'Programa', en: 'Programme' },
 	'cta.submit': { pt: 'Submeter artigo', en: 'Submit paper' },
-	'cta.register': { pt: 'Inscrever', en: 'Register' },
+	'cta.cfp': { pt: 'Ler a chamada de trabalhos', en: 'Read the call for papers' },
 	'skip': { pt: 'Saltar para o conteúdo', en: 'Skip to content' },
 	'lang.switch': { pt: 'Read in English', en: 'Ler em português' },
 	'breadcrumb': { pt: 'Localização', en: 'Breadcrumb' },
@@ -127,7 +85,7 @@ export const ui = {
 	'pager.next': { pt: 'Seguinte', en: 'Next' },
 	'footer.contact': { pt: 'Contacto', en: 'Contact' },
 	'footer.links': { pt: 'Ligações rápidas', en: 'Quick links' },
-	'footer.reviewers': { pt: 'Acesso revisores', en: 'Reviewers login' },
+	'tba': { pt: 'A anunciar', en: 'To be announced' },
 	'external': { pt: '(abre site externo)', en: '(opens external site)' },
 	'dates.done': { pt: 'Concluído', en: 'Done' },
 	'dates.next': { pt: 'Próximo prazo', en: 'Next deadline' },
@@ -138,11 +96,9 @@ export const ui = {
 	'home.when': { pt: 'Quando', en: 'When' },
 	'home.where': { pt: 'Onde', en: 'Where' },
 	'home.publications': { pt: 'Publicação', en: 'Publication' },
-	'home.template': { pt: 'Descarregar template', en: 'Download template' },
-	'home.readcfp': { pt: 'Ler a chamada de artigos', en: 'Read the call for papers' },
 	'program.empty': {
-		pt: 'O programa detalhado será publicado em outubro de 2026.',
-		en: 'The detailed programme will be published in October 2026.',
+		pt: 'O programa será publicado quando estiver definido.',
+		en: 'The programme will be published once it is set.',
 	},
 	'program.time': { pt: 'Hora', en: 'Time' },
 	'program.session': { pt: 'Sessão', en: 'Session' },
@@ -157,11 +113,7 @@ export const ui = {
 	'committees.index': { pt: 'Índice alfabético', en: 'Alphabetical index' },
 	'venue.map': { pt: 'Ver no OpenStreetMap', en: 'View on OpenStreetMap' },
 	'venue.address': { pt: 'Morada', en: 'Address' },
-	'contact.secretariat': { pt: 'Secretariado', en: 'Secretariat' },
-	'contact.reply': {
-		pt: 'Respondemos normalmente em 2 dias úteis.',
-		en: 'We usually reply within 2 working days.',
-	},
+	'contact.secretariat': { pt: 'Organização', en: 'Organisers' },
 	'404.title': { pt: 'Página não encontrada', en: 'Page not found' },
 	'404.text': {
 		pt: 'O endereço pode ter mudado. Experimenta começar pela página inicial.',

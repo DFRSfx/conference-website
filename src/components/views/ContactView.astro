@@ -8,27 +8,36 @@ const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const copy = {
 	pt: {
-		lead: 'Antes de escrever, vê se a resposta está numa destas páginas.',
-		faq: 'Perguntas frequentes',
+		lead: 'O email e o telefone da organização ainda não foram definidos e serão publicados aqui.',
+		faq: 'Informação disponível',
+		email: 'Email',
+		phone: 'Telefone',
 	},
 	en: {
-		lead: 'Before writing, check whether the answer is on one of these pages.',
-		faq: 'Frequently asked',
+		lead: "The organisers' email and phone have not been set yet and will be posted here.",
+		faq: 'What is available',
+		email: 'Email',
+		phone: 'Phone',
 	},
 }[lang];
-const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
+const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
 ---
 
 <PageLayout routeKey="contact" lead={copy.lead}>
 	<div class="grid" style="--grid-min: 18rem">
 		<section class="col stack" aria-labelledby="sec-h">
 			<h2 id="sec-h">{tr('contact.secretariat')}</h2>
-			<p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-			<p class="muted">{tr('contact.reply')}</p>
-			<address>
-				{site.organizer[lang]}<br />
-				{site.venue.address}
-			</address>
+			<p class="org">{site.organizer[lang]}.</p>
+			<dl class="channels">
+				<div>
+					<dt>{copy.email}</dt>
+					<dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="badge">{tr('tba')}</span>}</dd>
+				</div>
+				<div>
+					<dt>{copy.phone}</dt>
+					<dd>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : <span class="badge">{tr('tba')}</span>}</dd>
+				</div>
+			</dl>
 		</section>
 
 		<nav class="col stack" aria-labelledby="faq-h">
@@ -47,6 +56,14 @@ const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
 </PageLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	.col {
 		padding-block-start: var(--s-4);
 		border-block-start: 2px solid var(--c-text);
@@ -54,6 +71,30 @@ const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
 
 	h2 {
 		font-size: var(--fs-1);
+	}
+
+	.org {
+		max-width: var(--measure);
+	}
+
+	.channels {
+		display: grid;
+		gap: var(--s-3);
+	}
+
+	.channels div {
+		display: flex;
+		gap: var(--s-4);
+		align-items: baseline;
+	}
+
+	.channels dt {
+		min-width: 5rem;
+		color: var(--c-text-muted);
+	}
+
+	.channels dd {
+		margin: 0;
 	}
 
 	.email {

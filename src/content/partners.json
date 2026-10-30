@@ -1,28 +1,12 @@
 [
 	{
-		"id": "university",
-		"name": "Universidade Exemplo",
-		"url": "https://university.example",
+		"id": "isla-gaia",
+		"name": "ISLA Gaia",
+		"url": "https://www.islagaia.pt",
 		"kind": "supporting",
-		"description": { "pt": "Instituição anfitriã.", "en": "Host institution." }
-	},
-	{
-		"id": "association",
-		"name": "Associação para a Promoção da Investigação (placeholder)",
-		"url": "https://association.example",
-		"kind": "supporting"
-	},
-	{
-		"id": "publisher",
-		"name": "Editora Científica Exemplo",
-		"url": "https://publisher.example",
-		"kind": "publisher",
-		"description": { "pt": "Publicação das atas.", "en": "Proceedings publisher." }
-	},
-	{
-		"id": "colocated-ds",
-		"name": "Workshop em Ciência de Dados (placeholder)",
-		"url": "https://workshop.example",
-		"kind": "co-located"
+		"description": {
+			"pt": "Instituição onde decorre a conferência e onde funciona o Mestrado em Engenharia Informática.",
+			"en": "The institution hosting the conference and home of the MSc in Computer Engineering."
+		}
 	}
 ]

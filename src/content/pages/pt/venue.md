@@ -1,16 +1,10 @@
 ---
-lead: A conferência decorre no centro de Braga, a 5 minutos a pé da estação de comboios.
+lead: A conferência decorre no Auditório do ISLA Gaia, em Vila Nova de Gaia.
 ---
-## Como chegar
+## O local
 
-- **Avião**: Aeroporto do Porto (OPO), a 50 km. Autocarro direto para Braga a cada hora (cerca de 50 min).
-- **Comboio**: estação de Braga, com ligações frequentes ao Porto (Campanhã) e a Lisboa.
-- **Carro**: A3 (Porto–Valença), saída Braga. Estacionamento público junto ao local.
+A ISCCT2026 realiza-se a 2 de dezembro de 2026 no Auditório do ISLA Gaia, em Vila Nova de Gaia, Portugal.
 
-## Alojamento
+## Por anunciar
 
-Recomendamos reservar cedo, porque novembro é época de congressos. Há várias opções a menos de 10 minutos a pé do local. *(Placeholder: acrescentar hotéis com código de desconto.)*
-
-## Acessibilidade
-
-O edifício tem acesso sem degraus, elevador e casas de banho adaptadas. Se precisares de apoio específico, escreve para o secretariado.
+Indicações sobre como chegar, estacionamento e acessibilidade do auditório serão publicadas aqui.

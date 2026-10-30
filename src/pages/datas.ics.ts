@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
 			`DTSTAMP:${stamp}`,
 			`DTSTART;VALUE=DATE:${ymd(d.data.date)}`,
 			`DTEND;VALUE=DATE:${ymd(nextDay(d.data.end ?? d.data.date))}`,
-			`SUMMARY:${escape(`${site.shortName}: ${d.data.label.pt} / ${d.data.label.en}`)}`,
+			`SUMMARY:${escape(`${site.name}: ${d.data.label.pt} / ${d.data.label.en}`)}`,
 			...(d.data.note ? [`DESCRIPTION:${escape(d.data.note.pt)}`] : []),
 			'END:VEVENT',
 		].join('\r\n'),

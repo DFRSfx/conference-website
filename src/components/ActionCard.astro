@@ -1,65 +1,64 @@
 ---
-// Painel lateral: próximo prazo e a ação que lhe corresponde
+// Painel lateral: próxima data conhecida e a submissão (quando a plataforma abrir)
 import { site } from '../config/site';
 import { defaultLang, localizePath, type Lang } from '../i18n/routes';
 import { formatDate, t } from '../i18n/ui';
 import { getDates } from '../lib/content';
 
-interface Props {
-	showTemplate?: boolean;
-}
-
-const { showTemplate = true } = Astro.props;
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const next = (await getDates()).find((d) => d.status === 'next');
-const submitting = next?.id.startsWith('submission') ?? false;
+const copy = {
+	pt: { platform: 'Submissões no EasyChair (previsto). A ligação é publicada quando abrir.' },
+	en: { platform: 'Submissions on EasyChair (planned). The link is posted once it opens.' },
+}[lang];
 ---
 
 <div class="panel">
 	{
 		next && (
 			<p class="next">
-				<span class="badge badge--now">{tr('dates.next')}</span>
-				<time class="deadline" datetime={next.data.date.toISOString().slice(0, 10)}>
-					{formatDate(next.data.date, lang, { day: 'numeric', month: 'long' })}
-				</time>
 				<span class="muted">{next.data.label[lang]}</span>
+				<time class="deadline" datetime={next.data.date.toISOString().slice(0, 10)}>
+					{formatDate(next.data.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
 			</p>
 		)
 	}
-	<div class="buttons">
-		{
-			submitting ? (
-				<a class="btn btn--primary" href={site.links.submit} rel="noopener">{tr('cta.submit')}</a>
-			) : (
-				<a class="btn btn--primary" href={site.links.register} rel="noopener">{tr('cta.register')}</a>
-			)
-		}
-		{showTemplate && <a class="btn btn--secondary" href={site.links.template} download>{tr('home.template')}</a>}
-	</div>
+	{
+		site.links.submit ? (
+			<a class="btn btn--primary submit" href={site.links.submit} rel="noopener">{tr('cta.submit')}</a>
+		) : (
+			<p class="platform">{copy.platform}</p>
+		)
+	}
 	<p class="more"><a href={localizePath('dates', lang)}>{tr('dates.all')}</a></p>
 </div>
 
 <style>
 	.next {
 		display: grid;
-		justify-items: start;
 		gap: var(--s-1);
 	}
 
 	.deadline {
-		margin-block-start: var(--s-2);
 		font-size: var(--fs-2);
 		font-weight: 750;
 		letter-spacing: -0.02em;
 		line-height: var(--lh-tight);
+		font-variant-numeric: tabular-nums;
 	}
 
-	.buttons {
-		display: grid;
-		gap: var(--s-2);
+	.submit {
+		width: 100%;
 		margin-block-start: var(--s-5);
+	}
+
+	.platform {
+		margin-block-start: var(--s-4);
+		padding-block-start: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
+		color: var(--c-text-muted);
 	}
 
 	.more {

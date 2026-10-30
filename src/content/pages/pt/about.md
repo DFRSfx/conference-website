@@ -1,19 +1,16 @@
 ---
-lead: Um encontro para discutir como se faz investigação, e como se pode fazer melhor.
+lead: Uma conferência académica organizada por estudantes, sobre Computação e Tecnologia.
 ---
-## Boas-vindas
+## A conferência
 
-É com gosto que convidamos investigadores, docentes, estudantes de doutoramento e profissionais a participar na **Conferência MI 2026**, que decorre em Braga, de 25 a 27 de novembro de 2026.
+A **International Student Conference on Computing and Technology (ISCCT2026)** é uma conferência académica com submissão e revisão de trabalhos científicos e apresentação em sessões. Realiza-se a 2 de dezembro de 2026, no Auditório do ISLA Gaia, em Vila Nova de Gaia.
 
-Durante três dias, vamos partilhar experiências, discutir problemas metodológicos e apresentar os desenvolvimentos mais recentes no desenho, execução e comunicação da investigação científica. *(Texto placeholder.)*
+A área científica principal é a Informática, com foco em Computação e Tecnologia. As áreas secundárias serão definidas pelo Comité de Programa Científico.
 
-## Missão
+## Quem organiza
 
-A conferência aborda as metodologias de investigação de forma abrangente, das perspetivas técnica, organizacional e social, e promove a ligação entre academia e prática.
+A organização executiva cabe à comissão de estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação. O docente da unidade curricular presta aconselhamento científico e pedagógico.
 
-## Objetivos
+## Línguas
 
-- Reunir investigadores de diferentes áreas em torno de problemas metodológicos comuns.
-- Divulgar boas práticas de rigor, ética e ciência aberta.
-- Apoiar investigadores em início de carreira com feedback de revisores experientes.
-- Promover a publicação de trabalhos de qualidade em atas e revistas indexadas.
+A política de línguas da conferência (português e inglês) ainda está em discussão e será anunciada aqui.

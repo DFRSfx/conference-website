@@ -1,12 +1,4 @@
 ---
-lead: Where accepted work is published.
+lead: How accepted papers will be published is not yet defined.
 ---
-## Conference proceedings
-
-Accepted and presented full and short papers are published in the conference proceedings by our partner publisher, with ISBN and per-paper DOI. *(Placeholder: state publisher and indexing.)*
-
-Posters and practice reports are published in a book of abstracts, with ISBN.
-
-## Journals
-
-Authors of the best papers will be invited to submit extended versions to special issues of international journals. The list of journals will be announced soon.
+Once the organisers decide, this page will explain where and how accepted ISCCT2026 papers are published.

@@ -1,3 +1,10 @@
+/* Hallmark · checked: 2026-10-30 · genre: editorial (inferred: academic conference)
+ * floor: 0 FAIL · fixed: 8 (7a, 7b, 19, 20, 34, 38iii, 48, 50) · structural: 2 printed (8, 42)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 26b · the site has no form and no disabled control · ISCCT2026 pages only link out; nothing here can be disabled */
+/* Hallmark · dismissed F4 · the second hero action is btn--secondary, an outlined button · only the call for papers is filled */
+/* Hallmark · dismissed F2 · the matches are JavaScript spread operators in CommitteesView · no prose on the ISCCT2026 pages uses three periods */
+/* Hallmark · dismissed 74 · the slate greys are taken from the ISLA Gaia campus site the user named as reference · they pair with the ISLA crimson */
 @import './tokens.css';
 
 /* ---------- Reset mínimo ---------- */
@@ -12,9 +19,11 @@
 }
 
 html {
-	-webkit-text-size-adjust: none;
-	text-size-adjust: none;
+	-webkit-text-size-adjust: 100%; /* sem inflação de texto em landscape, sem bloquear o zoom do utilizador */
+	text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent; /* sem flash cinzento ao tocar; o feedback é o :active de cada controlo */
 	scroll-padding-top: calc(var(--header-h) + var(--s-4));
+	overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -24,6 +33,7 @@ html {
 }
 
 body {
+	overflow-x: clip;
 	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
@@ -61,6 +71,8 @@ h3,
 h4 {
 	line-height: var(--lh-tight);
 	text-wrap: balance;
+	overflow-wrap: break-word;
+	min-width: 0;
 	font-weight: 750;
 	letter-spacing: -0.02em;
 }
@@ -186,7 +198,30 @@ table {
 }
 
 .btn:active {
-	transform: scale(0.97);
+	transform: scale(0.96);
+}
+
+/* Controlos no toque: clique imediato (sem atraso de double-tap) e sem selecionar o rótulo num toque longo.
+   Só em controlos; o texto de conteúdo continua selecionável. */
+a,
+button,
+summary,
+.btn {
+	touch-action: manipulation;
+}
+
+button,
+summary,
+.btn {
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+/* Contorno subtil nas fotografias: profundidade consistente sobre qualquer fundo */
+.photo-outline img {
+	outline: 1px solid var(--c-image-outline);
+	outline-offset: -1px;
 }
 
 .btn--primary {

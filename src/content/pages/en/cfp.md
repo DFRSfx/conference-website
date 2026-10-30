@@ -1,19 +1,19 @@
 ---
-lead: We invite original contributions on research methodologies from any scientific field.
+lead: ISCCT2026 accepts scientific papers in Computer Science, focused on Computing and Technology.
 ---
-## Submission types
+## What to submit
 
-- **Full paper**: up to 10 pages, completed research.
-- **Short paper**: up to 6 pages, research in progress.
-- **Poster**: up to 4 pages, preliminary results.
-- **Practice report**: up to 6 pages, teaching or applied experience.
+Scientific papers in Computing and Technology. Papers are reviewed, and accepted papers are presented in sessions on the conference day, 2 December 2026.
 
-## Procedure
+Specific topics and secondary areas will be defined by the Scientific Programme Committee.
 
-1. Prepare your paper with the official template (see [submission guidelines](../submission-guidelines/)).
-2. Remove all author-identifying information, as review is double-blind.
-3. Submit through the submission system by the deadline in [important dates](../dates/).
+## How to submit
 
-Only original contributions, not published or under review elsewhere, will be accepted.
+Submissions and reviews are planned to run on **EasyChair**. The link will be posted here once the platform opens.
 
-> Accepted and presented papers are published in the conference proceedings. See [publications](../publications/).
+## Still to be announced
+
+- Submission, notification and camera-ready deadlines.
+- Paper types, format and page limits.
+- Submission language (the Portuguese/English policy is under discussion).
+- How accepted papers will be published.

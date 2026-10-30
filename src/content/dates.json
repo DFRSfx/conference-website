@@ -1,34 +1,7 @@
 [
 	{
-		"id": "submission",
-		"date": "2026-09-15",
-		"label": { "pt": "Submissão de artigos (1.ª chamada)", "en": "Paper submission (1st call)" }
-	},
-	{
-		"id": "submission-ext",
-		"date": "2026-09-30",
-		"label": { "pt": "Submissão de artigos (prazo alargado)", "en": "Paper submission (extended)" },
-		"note": { "pt": "Prazo final, não haverá novo alargamento.", "en": "Final deadline, no further extensions." }
-	},
-	{
-		"id": "notification",
-		"date": "2026-10-20",
-		"label": { "pt": "Notificação de aceitação", "en": "Notification of acceptance" }
-	},
-	{
-		"id": "camera-ready",
-		"date": "2026-11-05",
-		"label": { "pt": "Versão final e inscrição do autor", "en": "Camera-ready and author registration" },
-		"note": {
-			"pt": "Pelo menos um autor por artigo tem de estar inscrito para o artigo constar no programa.",
-			"en": "At least one author per paper must be registered for the paper to be included in the programme."
-		},
-		"highlight": true
-	},
-	{
 		"id": "conference",
-		"date": "2026-11-25",
-		"end": "2026-11-27",
+		"date": "2026-12-02",
 		"label": { "pt": "Conferência", "en": "Conference" },
 		"highlight": true
 	}

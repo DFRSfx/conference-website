@@ -1,19 +1,19 @@
 ---
-lead: Convidamos à submissão de trabalhos originais sobre metodologias de investigação, de qualquer área científica.
+lead: A ISCCT2026 aceita trabalhos científicos em Informática, com foco em Computação e Tecnologia.
 ---
-## Tipos de submissão
+## O que se submete
 
-- **Artigo completo**: até 10 páginas, investigação concluída.
-- **Artigo curto**: até 6 páginas, investigação em curso.
-- **Poster**: até 4 páginas, resultados preliminares.
-- **Relato de prática**: até 6 páginas, experiências de ensino ou aplicação.
+Trabalhos científicos na área de Computação e Tecnologia. Os trabalhos são revistos e os aceites são apresentados em sessões no dia da conferência, 2 de dezembro de 2026.
 
-## Procedimento
+Os tópicos específicos e as áreas secundárias serão definidos pelo Comité de Programa Científico.
 
-1. Prepara o artigo com o template oficial (ver [normas de submissão](../normas-submissao/)).
-2. Remove todos os dados que identifiquem os autores, porque a revisão é *double-blind*.
-3. Submete no sistema de submissão até ao prazo indicado em [datas importantes](../datas/).
+## Como se submete
 
-Só são aceites contribuições originais, não publicadas nem em revisão noutro local.
+Está prevista a utilização do **EasyChair** para gerir submissões e revisões. A ligação será publicada aqui quando a plataforma estiver aberta.
 
-> Os artigos aceites e apresentados são publicados nas atas da conferência. Ver [publicações](../publicacoes/).
+## Ainda por anunciar
+
+- Prazos de submissão, notificação e versão final.
+- Tipos de trabalho, formato e limite de páginas.
+- Língua das submissões (a política português/inglês está em discussão).
+- Forma de publicação dos trabalhos aceites.

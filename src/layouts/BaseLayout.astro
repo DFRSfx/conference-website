@@ -25,9 +25,9 @@ const tr = t(lang);
 <html lang={htmlLang[lang]}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 		<meta name="color-scheme" content="light" />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#fffcfc" />
 		<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
 		<style is:inline>
 			/* Sem salto de layout enquanto a fonte carrega */
@@ -49,6 +49,14 @@ const tr = t(lang);
 		<Footer lang={lang} routeKey={routeKey} />
 	</body>
 </html>
+
+<style is:global>
+	/* Sem scroll horizontal acidental em mobile (clip, não hidden: não cria contexto de scroll) */
+	html,
+	body {
+		overflow-x: clip;
+	}
+</style>
 
 <style>
 	.skip-link {

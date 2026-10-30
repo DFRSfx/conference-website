@@ -36,8 +36,8 @@ const typeLabel: Record<string, { pt: string; en: string }> = {
 };
 const dayLabel = (d: Date) => formatDate(d, lang, { weekday: 'long', day: 'numeric', month: 'long' });
 const lead = {
-	pt: 'Horários em hora de Lisboa (WET). O programa pode sofrer ajustes até ao início da conferência.',
-	en: 'Times in Lisbon time (WET). The programme may be adjusted until the conference starts.',
+	pt: 'A ISCCT2026 decorre a 2 de dezembro de 2026, com os trabalhos aceites apresentados em sessões.',
+	en: 'ISCCT2026 takes place on 2 December 2026, with accepted papers presented in sessions.',
 }[lang];
 ---
 
@@ -76,7 +76,7 @@ const lead = {
 								{d.sessions.map((s) => (
 									<tr class:list={['row', s.data.type]}>
 										<td class="time">
-											<time datetime={`${d.iso}T${s.data.start}`}>{s.data.start}</time>–<time datetime={`${d.iso}T${s.data.end}`}>{s.data.end}</time>
+											<time datetime={`${d.iso}T${s.data.start}`}>{s.data.start}</time> <span class="to">{lang === 'pt' ? 'a' : 'to'}</span> <time datetime={`${d.iso}T${s.data.end}`}>{s.data.end}</time>
 										</td>
 										<td class="what">
 											{!['break', 'social'].includes(s.data.type) && <span class="type">{typeLabel[s.data.type][lang]}</span>}
@@ -129,6 +129,14 @@ const lead = {
 </PageLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	.day-nav {
 		position: sticky;
 		top: var(--header-h);
@@ -201,6 +209,11 @@ const lead = {
 		font-variant-numeric: tabular-nums;
 		font-weight: 650;
 		width: 8.5rem;
+	}
+
+	.to {
+		font-weight: 400;
+		color: var(--c-text-muted);
 	}
 
 	.type {

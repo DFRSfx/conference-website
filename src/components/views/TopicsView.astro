@@ -2,34 +2,58 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ActionCard from '../ActionCard.astro';
+import { site } from '../../config/site';
 import { defaultLang, type Lang } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+// Tópicos detalhados entram em src/content/topics.json quando o Comité os definir
 const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
-const lead = {
-	pt: 'Procuramos contribuições originais e relevantes em três dimensões. A lista é indicativa: outros temas metodológicos são bem-vindos.',
-	en: 'We welcome original and relevant contributions in three dimensions. The list is indicative: other methodological topics are welcome.',
+const copy = {
+	pt: {
+		main: 'Área principal',
+		secondary: 'Áreas secundárias',
+		secondaryText: 'Por definir pelo Comité de Programa Científico.',
+	},
+	en: {
+		main: 'Main area',
+		secondary: 'Secondary areas',
+		secondaryText: 'To be defined by the Scientific Programme Committee.',
+	},
 }[lang];
 ---
 
-<PageLayout routeKey="topics" lead={lead}>
+<PageLayout routeKey="topics">
 	<div class="layout">
 		<div class="dimensions">
-			{
-				topics.map((topic) => (
-					<section class="dimension" aria-labelledby={`t-${topic.id}`}>
-						<div class="head">
-							<h2 id={`t-${topic.id}`}>{topic.data.dimension[lang]}</h2>
-							{topic.data.intro && <p class="muted">{topic.data.intro[lang]}</p>}
-						</div>
-						<ul>
-							{topic.data.items.map((item) => (
-								<li>{item[lang]}</li>
+			<section class="dimension" aria-labelledby="t-main">
+				<h2 id="t-main">{copy.main}</h2>
+				<p class="area">{site.area[lang]}</p>
+			</section>
+			<section class="dimension" aria-labelledby="t-secondary">
+				<h2 id="t-secondary">{copy.secondary}</h2>
+				{
+					topics.length > 0 ? (
+						<div>
+							{topics.map((topic) => (
+								<div class="topic">
+									<h3>{topic.data.dimension[lang]}</h3>
+									<ul>
+										{topic.data.items.map((item) => (
+											<li>{item[lang]}</li>
+										))}
+									</ul>
+								</div>
 							))}
-						</ul>
-					</section>
-				))
-			}
+						</div>
+					) : (
+						<p class="area">
+							{copy.secondaryText} <span class="badge">{tr('tba')}</span>
+						</p>
+					)
+				}
+			</section>
 		</div>
 		<aside><ActionCard /></aside>
 	</div>
@@ -52,13 +76,19 @@ const lead = {
 		font-size: var(--fs-2);
 	}
 
-	.head p {
-		margin-block-start: var(--s-2);
+	.area {
+		font-size: var(--fs-1);
+		line-height: var(--lh-snug);
+	}
+
+	.topic + .topic {
+		margin-block-start: var(--s-5);
 	}
 
 	ul {
 		list-style: none;
 		padding: 0;
+		margin-block-start: var(--s-2);
 	}
 
 	li {
@@ -66,13 +96,9 @@ const lead = {
 		border-block-end: 1px solid var(--c-border);
 	}
 
-	li:last-child {
-		border: 0;
-	}
-
 	@media (min-width: 48rem) {
 		.dimension {
-			grid-template-columns: 15rem 1fr;
+			grid-template-columns: 15rem minmax(0, 1fr);
 		}
 	}
 

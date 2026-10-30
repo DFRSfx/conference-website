@@ -1,33 +1,33 @@
-// Dados globais da conferência. Conteúdo placeholder: substituir pelos valores reais.
+// Dados globais da conferência. Só factos confirmados pela organização;
+// o que ainda não existe é null e o site mostra "a anunciar".
 export const site = {
-	name: 'Conferência MI 2026',
-	shortName: 'MI 2026',
+	name: 'ISCCT2026',
 	fullName: {
-		pt: 'Conferência Internacional de Metodologias de Investigação',
-		en: 'International Conference on Research Methodologies',
+		pt: 'International Student Conference on Computing and Technology',
+		en: 'International Student Conference on Computing and Technology',
 	},
-	edition: 1,
-	start: '2026-11-25',
-	end: '2026-11-27',
-	city: 'Braga',
+	start: '2026-12-02',
+	end: '2026-12-02',
+	city: 'Vila Nova de Gaia',
 	country: { pt: 'Portugal', en: 'Portugal' },
 	venue: {
-		name: 'Centro de Congressos (placeholder)',
-		address: 'Rua Exemplo, 123, 4700-000 Braga, Portugal',
-		lat: 41.5518,
-		lon: -8.4229,
+		name: { pt: 'Auditório do ISLA Gaia', en: 'ISLA Gaia auditorium' },
+		mapQuery: 'ISLA Gaia, Vila Nova de Gaia',
 	},
-	email: 'secretariado@conferencia-mi.example',
+	area: {
+		pt: 'Informática: Computação e Tecnologia',
+		en: 'Computer Science: Computing and Technology',
+	},
 	organizer: {
-		pt: 'Unidade curricular de Metodologias de Investigação',
-		en: 'Research Methodologies course',
+		pt: 'Comissão organizadora de estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação',
+		en: 'Student organising committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course',
 	},
+	host: { name: 'ISLA Gaia', url: 'https://www.islagaia.pt' },
+	// A definir pela organização
+	email: null as string | null,
+	phone: null as string | null,
 	links: {
-		// Sistemas externos — substituir pelos URLs reais
-		submit: 'https://submissions.example/mi2026',
-		register: 'https://registration.example/mi2026',
-		reviewers: 'https://submissions.example/mi2026/review',
-		template: '/downloads/template-mi2026.txt', // TODO: substituir pelo template real (.docx/.zip)
+		submit: null as string | null, // EasyChair (previsto)
 	},
 	ogImage: '/og/default.png',
 } as const;

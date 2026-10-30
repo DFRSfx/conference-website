@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const tr = t(lang);
-const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', 'contact'];
+const quick: RouteKey[] = ['about', 'cfp', 'dates', 'program', 'venue', 'contact'];
 ---
 
 <footer class="site-footer">
@@ -19,7 +19,7 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 			<p class="name">{site.name}</p>
 			<p class="muted">{site.fullName[lang]}</p>
 			<p>
-				{formatRange(new Date(site.start), new Date(site.end), lang)}, {site.city}
+				{formatRange(new Date(site.start), new Date(site.end), lang)}, {site.venue.name[lang]}, {site.city}
 			</p>
 		</div>
 
@@ -33,13 +33,12 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 						</li>
 					))
 				}
-				<li><a href={site.links.reviewers} rel="noopener">{tr('footer.reviewers')}</a></li>
 			</ul>
 		</nav>
 
 		<div>
 			<h2 class="f-heading">{tr('footer.contact')}</h2>
-			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+			{site.email ? <p><a href={`mailto:${site.email}`}>{site.email}</a></p> : <p>{tr('tba')}</p>}
 			<p class="muted small">{site.organizer[lang]}</p>
 		</div>
 	</div>
@@ -50,17 +49,17 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 
 <style>
 	.site-footer {
-		padding-block: var(--s-8) var(--s-5);
-		background: var(--c-text);
-		color: #f1f5f9;
+		padding-block: var(--s-8) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
+		background: var(--c-ink);
+		color: var(--c-on-ink);
 	}
 
 	.site-footer .muted {
-		color: #cbd5e1; /* 12:1 sobre a tinta */
+		color: var(--c-on-ink-muted);
 	}
 
 	.site-footer :focus-visible {
-		outline-color: #fff;
+		outline-color: var(--c-on-ink-focus);
 	}
 
 	.grid-footer {
@@ -95,13 +94,13 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 	}
 
 	a {
-		color: #fff;
-		text-decoration-color: rgb(255 255 255 / 0.4);
+		color: var(--c-on-ink);
+		text-decoration-color: var(--c-on-ink-rule);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		a:hover {
-			text-decoration-color: #fff;
+			text-decoration-color: var(--c-on-ink);
 		}
 	}
 
@@ -113,6 +112,6 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 	.legal {
 		margin-block-start: var(--s-7);
 		padding-block-start: var(--s-4);
-		border-block-start: 1px solid rgb(255 255 255 / 0.15);
+		border-block-start: 1px solid var(--c-on-ink-rule);
 	}
 </style>

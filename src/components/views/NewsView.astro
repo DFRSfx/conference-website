@@ -10,6 +10,7 @@ const isKey = (k?: string): k is RouteKey => !!k && k in routes;
 ---
 
 <PageLayout routeKey="news">
+	{news.length === 0 && <p class="empty">{lang === 'pt' ? 'Ainda não há notícias. As novidades da ISCCT2026 serão publicadas aqui.' : 'No news yet. ISCCT2026 updates will be posted here.'}</p>}
 	<ol class="news" role="list">
 		{
 			news.map((n) => (
@@ -61,5 +62,11 @@ const isKey = (k?: string): k is RouteKey => !!k && k in routes;
 
 	.more {
 		margin-block-start: var(--s-3);
+	}
+
+	.empty {
+		font-size: var(--fs-1);
+		max-width: var(--measure);
+		color: var(--c-text-muted);
 	}
 </style>

@@ -43,7 +43,7 @@ const photo = photoKey && photos[photoKey];
 			</div>
 			{
 				photo && (
-					<figure class="head-photo">
+					<figure class="head-photo photo-outline">
 						<Picture
 							src={photo.src}
 							alt={photo.alt[lang]}
@@ -91,6 +91,14 @@ const photo = photoKey && photos[photoKey];
 </BaseLayout>
 
 <style>
+	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
+	h1,
+	h2 {
+		overflow-wrap: break-word;
+		min-width: 0;
+		text-wrap: balance;
+	}
+
 	.page-head {
 		padding-block: var(--s-7) var(--s-6);
 	}
@@ -127,7 +135,7 @@ const photo = photoKey && photos[photoKey];
 
 	@media (min-width: 64rem) {
 		.has-photo .head-grid {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		}
 	}
 

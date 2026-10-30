@@ -1,2 +1,0 @@
-Template placeholder da Conferência MI 2026.
-Substituir por template-mi2026.docx (Word) e .zip (LaTeX).
