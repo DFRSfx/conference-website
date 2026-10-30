@@ -1,38 +1,37 @@
 ---
+// Lista detalhada das datas (com notas). O resumo visual é o componente Timeline.
 import { getDates } from '../lib/content';
 import type { Lang } from '../i18n/routes';
 import { formatDate, formatRange, t } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
-	compact?: boolean;
 }
 
-const { lang, compact = false } = Astro.props;
+const { lang } = Astro.props;
 const tr = t(lang);
 const dates = await getDates();
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<ol class:list={['timeline', { compact }]} role="list">
+<ol class="dates" role="list">
 	{
 		dates.map((d) => (
-			<li class:list={['item', d.status, { highlight: d.data.highlight }]}>
-				<span class="dot" aria-hidden="true" />
+			<li class:list={['item', d.status]}>
+				<p class="when">
+					{d.data.end ? (
+						<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>{formatRange(d.data.date, d.data.end, lang)}</time>
+					) : (
+						<time datetime={iso(d.data.date)}>{formatDate(d.data.date, lang)}</time>
+					)}
+				</p>
 				<div class="body">
-					<p class="when">
-						{d.data.end ? (
-							<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>{formatRange(d.data.date, d.data.end, lang)}</time>
-						) : (
-							<time datetime={iso(d.data.date)}>{formatDate(d.data.date, lang)}</time>
-						)}
-						{d.status === 'next' && <span class="badge badge-next">{tr('dates.next')}</span>}
-						{d.status === 'done' && <span class="badge badge-done">{tr('dates.done')}</span>}
-					</p>
 					<p class="label">
-						{d.status === 'done' ? <s>{d.data.label[lang]}</s> : d.data.label[lang]}
+						{d.data.label[lang]}
+						{d.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
+						{d.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
 					</p>
-					{!compact && d.data.note && <p class="note muted">{d.data.note[lang]}</p>}
+					{d.data.note && <p class="note muted">{d.data.note[lang]}</p>}
 				</div>
 			</li>
 		))
@@ -40,79 +39,37 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 </ol>
 
 <style>
-	.timeline {
+	.dates {
 		list-style: none;
 		padding: 0;
-		position: relative;
-	}
-
-	.timeline::before {
-		content: '';
-		position: absolute;
-		inset-block: 0.6rem;
-		inset-inline-start: 0.55rem;
-		width: 2px;
-		background: var(--c-border);
+		border-block-end: 1px solid var(--c-border);
 	}
 
 	.item {
-		position: relative;
-		display: flex;
-		gap: var(--s-4);
-		padding-block: var(--s-3);
+		display: grid;
+		gap: var(--s-1) var(--s-6);
+		padding-block: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
 	}
 
-	.dot {
-		flex: none;
-		width: 1.15rem;
-		height: 1.15rem;
-		margin-block-start: 0.25rem;
-		border-radius: 50%;
-		background: var(--c-bg);
-		border: 3px solid var(--c-border);
-		z-index: 1;
-	}
-
-	.done .dot {
-		background: var(--c-border);
-	}
-
-	.next .dot {
-		border-color: var(--c-accent);
-		box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-accent), transparent 80%);
-	}
-
-	.highlight:not(.done) .dot {
-		border-color: var(--c-primary);
-	}
-
-	.next.highlight .dot {
-		border-color: var(--c-accent);
+	.next {
+		border-block-start: 2px solid var(--c-text);
 	}
 
 	.when {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--s-2);
-		font-weight: 700;
+		font-weight: 750;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.label {
 		font-size: var(--fs-1);
-	}
-
-	.done .label,
-	.done .when {
-		color: var(--c-text-muted);
-	}
-
-	.done .label {
-		font-size: var(--fs-0);
-	}
-
-	.next .label {
 		font-weight: 600;
+		line-height: var(--lh-snug);
+	}
+
+	.label .badge {
+		margin-inline-start: var(--s-2);
+		vertical-align: 0.15em;
 	}
 
 	.note {
@@ -120,16 +77,15 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 		max-width: var(--measure);
 	}
 
-	.badge-next {
-		background: var(--c-accent);
-		color: var(--c-on-accent);
+	.done .when,
+	.done .label {
+		color: var(--c-text-muted);
+		font-weight: 500;
 	}
 
-	.compact .label {
-		font-size: var(--fs-0);
-	}
-
-	.compact .item {
-		padding-block: var(--s-2);
+	@media (min-width: 40rem) {
+		.item {
+			grid-template-columns: 14rem 1fr;
+		}
 	}
 </style>

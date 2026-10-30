@@ -71,13 +71,13 @@ const copy = {
 			</div>
 		</div>
 
-		<aside class="card stack">
+		<aside class="panel stack">
 			<h2 class="h-side">{copy.includes}</h2>
 			<ul class="checks">
 				{copy.includesList.map((i) => <li>{i}</li>)}
 			</ul>
 			<a class="btn btn--primary" href={site.links.register} rel="noopener">{tr('cta.register')}</a>
-			<p><a href={localizePath('dates', lang)}>{pageMeta.dates.title[lang]} →</a></p>
+			<p><a href={localizePath('dates', lang)}>{pageMeta.dates.title[lang]}</a></p>
 		</aside>
 	</div>
 </PageLayout>
@@ -125,15 +125,25 @@ const copy = {
 		gap: var(--s-2);
 	}
 
+	.checks li {
+		padding-inline-start: 1.5rem;
+		position: relative;
+	}
+
 	.checks li::before {
-		content: '✓';
-		color: var(--c-success);
-		font-weight: 700;
-		margin-inline-end: var(--s-2);
+		content: '';
+		position: absolute;
+		inset-inline-start: 0.1rem;
+		inset-block-start: 0.45em;
+		width: 0.7rem;
+		height: 0.4rem;
+		border-inline-start: 2px solid var(--c-primary);
+		border-block-end: 2px solid var(--c-primary);
+		rotate: -45deg;
 	}
 
 	aside .btn {
-		justify-content: center;
+		width: 100%;
 	}
 
 	@media (min-width: 60rem) {

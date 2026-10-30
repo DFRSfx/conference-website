@@ -2,7 +2,6 @@
 import { site } from '../config/site';
 import { localizePath, type Lang, type RouteKey } from '../i18n/routes';
 import { formatRange, pageMeta, t } from '../i18n/ui';
-import Logo from './Logo.astro';
 
 interface Props {
 	lang: Lang;
@@ -16,11 +15,11 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 
 <footer class="site-footer">
 	<div class="container grid-footer">
-		<div class="stack about">
-			<p class="brand"><Logo /> {site.name}</p>
+		<div class="about">
+			<p class="name">{site.name}</p>
 			<p class="muted">{site.fullName[lang]}</p>
 			<p>
-				{formatRange(new Date(site.start), new Date(site.end), lang)} · {site.city}, {site.country[lang]}
+				{formatRange(new Date(site.start), new Date(site.end), lang)}, {site.city}
 			</p>
 		</div>
 
@@ -51,10 +50,17 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 
 <style>
 	.site-footer {
-		margin-block-start: var(--s-8);
-		padding-block: var(--s-7) var(--s-5);
-		background: var(--c-surface);
-		border-block-start: 1px solid var(--c-border);
+		padding-block: var(--s-8) var(--s-5);
+		background: var(--c-text);
+		color: #f1f5f9;
+	}
+
+	.site-footer .muted {
+		color: #cbd5e1; /* 12:1 sobre a tinta */
+	}
+
+	.site-footer :focus-visible {
+		outline-color: #fff;
 	}
 
 	.grid-footer {
@@ -63,19 +69,21 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 	}
 
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: var(--s-2);
-		font-weight: 700;
-		font-size: var(--fs-1);
+	.about > * + * {
+		margin-block-start: var(--s-2);
+	}
+
+	.name {
+		font-weight: 750;
+		font-size: var(--fs-2);
+		letter-spacing: -0.02em;
+		line-height: var(--lh-tight);
 	}
 
 	.f-heading {
-		font-size: var(--fs--1);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--c-text-muted);
+		font-size: var(--fs-0);
+		font-weight: 700;
+		letter-spacing: 0;
 		margin-block-end: var(--s-3);
 	}
 
@@ -87,7 +95,14 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 	}
 
 	a {
-		color: var(--c-text);
+		color: #fff;
+		text-decoration-color: rgb(255 255 255 / 0.4);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			text-decoration-color: #fff;
+		}
 	}
 
 	.small {
@@ -96,8 +111,8 @@ const quick: RouteKey[] = ['cfp', 'dates', 'registration', 'program', 'venue', '
 	}
 
 	.legal {
-		margin-block-start: var(--s-6);
+		margin-block-start: var(--s-7);
 		padding-block-start: var(--s-4);
-		border-block-start: 1px solid var(--c-border);
+		border-block-start: 1px solid rgb(255 255 255 / 0.15);
 	}
 </style>

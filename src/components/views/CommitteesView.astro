@@ -34,19 +34,21 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 <PageLayout routeKey="committees">
 	<section aria-labelledby="lead-h" class="block">
 		<h2 id="lead-h" class="visually-hidden">{groupLabels['general-chair'][lang]}</h2>
-		<div class="grid" style="--grid-min: 16rem">
+		<dl class="leaders">
 			{
 				leadership.map((m) => (
-					<div class="card person">
-						<p class="eyebrow">{m.data.position?.[lang] ?? groupLabels[m.data.group][lang]}</p>
-						<p class="name">{m.data.name}</p>
-						<p class="muted">
-							{m.data.affiliation}, {m.data.country}
-						</p>
+					<div class="person">
+						<dt class="muted">{m.data.position?.[lang] ?? groupLabels[m.data.group][lang]}</dt>
+						<dd>
+							<span class="name">{m.data.name}</span>
+							<span class="muted">
+								{m.data.affiliation}, {m.data.country}
+							</span>
+						</dd>
 					</div>
 				))
 			}
-		</div>
+		</dl>
 	</section>
 
 	{
@@ -117,10 +119,29 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 		font-weight: 400;
 	}
 
+	.leaders {
+		display: grid;
+		gap: var(--s-5) var(--s-7);
+		grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	}
+
+	.person {
+		padding-block-start: var(--s-3);
+		border-block-start: 2px solid var(--c-text);
+	}
+
+	.person dt {
+		font-size: var(--fs--1);
+	}
+
+	.person dd {
+		display: grid;
+		margin: var(--s-1) 0 0;
+	}
+
 	.person .name {
 		font-size: var(--fs-1);
 		font-weight: 700;
-		margin-block: var(--s-1);
 	}
 
 	.people {
@@ -157,24 +178,35 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 		place-items: center;
 		min-width: 2.5rem;
 		min-height: 2.5rem;
-		border: 1px solid var(--c-border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-sm);
+		background: var(--c-surface);
+		color: var(--c-text);
 		font-weight: 700;
 		text-decoration: none;
+		transition: background-color 150ms ease;
 	}
 
-	.az a:hover {
-		background: var(--c-primary-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.az a:hover {
+			background: var(--c-primary-soft);
+		}
 	}
 
 	.letter-group {
+		display: grid;
+		gap: var(--s-3) var(--s-5);
 		padding-block: var(--s-4);
 		border-block-start: 1px solid var(--c-border);
 	}
 
 	.letter {
 		font-size: var(--fs-2);
-		color: var(--c-primary);
-		margin-block-end: var(--s-3);
+		margin: 0;
+	}
+
+	@media (min-width: 48rem) {
+		.letter-group {
+			grid-template-columns: 3rem 1fr;
+		}
 	}
 </style>

@@ -21,7 +21,7 @@ const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
 
 <PageLayout routeKey="contact" lead={copy.lead}>
 	<div class="grid" style="--grid-min: 18rem">
-		<section class="card stack" aria-labelledby="sec-h">
+		<section class="col stack" aria-labelledby="sec-h">
 			<h2 id="sec-h">{tr('contact.secretariat')}</h2>
 			<p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
 			<p class="muted">{tr('contact.reply')}</p>
@@ -31,7 +31,7 @@ const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
 			</address>
 		</section>
 
-		<nav class="card stack" aria-labelledby="faq-h">
+		<nav class="col stack" aria-labelledby="faq-h">
 			<h2 id="faq-h">{copy.faq}</h2>
 			<ul role="list">
 				{
@@ -47,13 +47,20 @@ const shortcuts: RouteKey[] = ['dates', 'submission', 'registration', 'venue'];
 </PageLayout>
 
 <style>
+	.col {
+		padding-block-start: var(--s-4);
+		border-block-start: 2px solid var(--c-text);
+	}
+
 	h2 {
 		font-size: var(--fs-1);
 	}
 
 	.email {
-		font-size: var(--fs-1);
-		font-weight: 600;
+		font-size: var(--fs-2);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
 		overflow-wrap: anywhere;
 	}
 

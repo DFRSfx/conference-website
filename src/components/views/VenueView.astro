@@ -12,8 +12,8 @@ const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat
 ---
 
 <MarkdownView routeKey="venue">
-	<div slot="aside" class="card stack">
-		<p class="eyebrow">{tr('venue.address')}</p>
+	<div slot="aside" class="panel stack">
+		<h2 class="h-side">{tr('venue.address')}</h2>
 		<address>
 			<strong>{site.venue.name}</strong><br />
 			{site.venue.address}
@@ -29,7 +29,11 @@ const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat
 		font-style: normal;
 	}
 
+	.h-side {
+		font-size: var(--fs-1);
+	}
+
 	.btn {
-		justify-content: center;
+		width: 100%;
 	}
 </style>

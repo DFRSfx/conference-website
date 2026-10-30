@@ -24,7 +24,7 @@ const kinds = {
 						<h2 id={`${kind}-h`}>{kinds[kind][lang]}</h2>
 						<ul class="grid" role="list" style="--grid-min: 16rem">
 							{list.map((p) => (
-								<li class="card">
+								<li class="partner">
 									<a href={p.data.url} rel="noopener" class="name">
 										{p.data.name}
 										<span class="visually-hidden">{tr('external')}</span>
@@ -60,7 +60,12 @@ const kinds = {
 		font-size: var(--fs-1);
 	}
 
-	.card p {
+	.partner {
+		padding-block-start: var(--s-3);
+		border-block-start: 2px solid var(--c-text);
+	}
+
+	.partner p {
 		margin-block-start: var(--s-2);
 	}
 </style>

@@ -5,7 +5,7 @@ import ActionCard from '../ActionCard.astro';
 import { defaultLang, type Lang } from '../../i18n/routes';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
-const topics = await getCollection('topics');
+const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 const lead = {
 	pt: 'Procuramos contribuições originais e relevantes em três dimensões. A lista é indicativa: outros temas metodológicos são bem-vindos.',
 	en: 'We welcome original and relevant contributions in three dimensions. The list is indicative: other methodological topics are welcome.',
@@ -14,22 +14,23 @@ const lead = {
 
 <PageLayout routeKey="topics" lead={lead}>
 	<div class="layout">
-		<ol class="dimensions" role="list">
+		<div class="dimensions">
 			{
-				topics.map((topic, i) => (
-					<li class="card">
-						<p class="eyebrow">{String(i + 1).padStart(2, '0')}</p>
-						<h2>{topic.data.dimension[lang]}</h2>
-						{topic.data.intro && <p class="muted">{topic.data.intro[lang]}</p>}
+				topics.map((topic) => (
+					<section class="dimension" aria-labelledby={`t-${topic.id}`}>
+						<div class="head">
+							<h2 id={`t-${topic.id}`}>{topic.data.dimension[lang]}</h2>
+							{topic.data.intro && <p class="muted">{topic.data.intro[lang]}</p>}
+						</div>
 						<ul>
 							{topic.data.items.map((item) => (
 								<li>{item[lang]}</li>
 							))}
 						</ul>
-					</li>
+					</section>
 				))
 			}
-		</ol>
+		</div>
 		<aside><ActionCard /></aside>
 	</div>
 </PageLayout>
@@ -40,31 +41,42 @@ const lead = {
 		gap: var(--s-7);
 	}
 
-	.dimensions {
-		list-style: none;
-		padding: 0;
+	.dimension {
 		display: grid;
-		gap: var(--s-5);
+		gap: var(--s-3) var(--s-6);
+		padding-block: var(--s-5) var(--s-6);
+		border-block-start: 2px solid var(--c-text);
 	}
 
 	h2 {
 		font-size: var(--fs-2);
-		margin-block: var(--s-1) var(--s-2);
+	}
+
+	.head p {
+		margin-block-start: var(--s-2);
 	}
 
 	ul {
-		margin-block-start: var(--s-4);
-		padding-inline-start: 1.1em;
-		columns: 2 18rem;
-		column-gap: var(--s-6);
+		list-style: none;
+		padding: 0;
 	}
 
-	ul li {
-		break-inside: avoid;
-		margin-block-end: var(--s-2);
+	li {
+		padding-block: var(--s-2);
+		border-block-end: 1px solid var(--c-border);
 	}
 
-	@media (min-width: 60rem) {
+	li:last-child {
+		border: 0;
+	}
+
+	@media (min-width: 48rem) {
+		.dimension {
+			grid-template-columns: 15rem 1fr;
+		}
+	}
+
+	@media (min-width: 64rem) {
 		.layout {
 			grid-template-columns: minmax(0, 1fr) 20rem;
 		}

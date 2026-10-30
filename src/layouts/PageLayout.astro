@@ -2,14 +2,15 @@
 import BaseLayout from './BaseLayout.astro';
 import { defaultLang, groupOf, localizePath, siblings, type Lang, type RouteKey } from '../i18n/routes';
 import { pageMeta, t } from '../i18n/ui';
+import { Picture } from 'astro:assets';
+import { pagePhotos, photos } from '../config/photos';
 
 interface Props {
 	routeKey: RouteKey;
 	lead?: string;
-	wide?: boolean;
 }
 
-const { routeKey, lead, wide = false } = Astro.props;
+const { routeKey, lead } = Astro.props;
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const title = pageMeta[routeKey].title[lang];
@@ -21,25 +22,49 @@ const items = siblings(routeKey);
 const i = items.indexOf(routeKey);
 const prev = i > 0 ? items[i - 1] : undefined;
 const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
+const photoKey = pagePhotos[routeKey];
+const photo = photoKey && photos[photoKey];
 ---
 
 <BaseLayout routeKey={routeKey}>
 	<slot name="head" slot="head" />
-	<div class="page-head">
-		<div class="container">
-			<nav aria-label={tr('breadcrumb')}>
-				<ol class="crumbs" role="list">
-					<li><a href={localizePath('home', lang)}>{pageMeta.home.title[lang]}</a></li>
-					{groupLabel && <li>{groupLabel}</li>}
-					<li><span aria-current="page">{title}</span></li>
-				</ol>
-			</nav>
-			<h1>{title}</h1>
-			{lead && <p class="lead">{lead}</p>}
+	<div class:list={['page-head', { 'has-photo': photo }]}>
+		<div class="container head-grid">
+			<div>
+				<nav aria-label={tr('breadcrumb')}>
+					<ol class="crumbs" role="list">
+						<li><a href={localizePath('home', lang)}>{pageMeta.home.title[lang]}</a></li>
+						{groupLabel && <li>{groupLabel}</li>}
+						<li><span aria-current="page">{title}</span></li>
+					</ol>
+				</nav>
+				<h1>{title}</h1>
+				{lead && <p class="lead">{lead}</p>}
+			</div>
+			{
+				photo && (
+					<figure class="head-photo">
+						<Picture
+							src={photo.src}
+							alt={photo.alt[lang]}
+							formats={['avif', 'webp']}
+							width={960}
+							height={640}
+							fit="cover"
+							sizes="(min-width: 64rem) 40vw, 100vw"
+							loading="eager"
+							fetchpriority="high"
+						/>
+						<figcaption>
+							<a href={photo.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {photo.author}</a>
+						</figcaption>
+					</figure>
+				)
+			}
 		</div>
 	</div>
 
-	<div class:list={['container', 'page-body', { wide }]}>
+	<div class="container page-body">
 		<slot />
 	</div>
 
@@ -48,16 +73,16 @@ const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
 			<nav class="container page-pager" aria-label={tr('pager.label')}>
 				{prev ? (
 					<a class="pager-link" href={localizePath(prev, lang)} rel="prev">
-						<span class="muted">← {tr('pager.prev')}</span>
-						<span>{pageMeta[prev].title[lang]}</span>
+						<span class="muted">{tr('pager.prev')}</span>
+						<span class="pager-title">{pageMeta[prev].title[lang]}</span>
 					</a>
 				) : (
 					<span />
 				)}
 				{next && (
 					<a class="pager-link next" href={localizePath(next, lang)} rel="next">
-						<span class="muted">{tr('pager.next')} →</span>
-						<span>{pageMeta[next].title[lang]}</span>
+						<span class="muted">{tr('pager.next')}</span>
+						<span class="pager-title">{pageMeta[next].title[lang]}</span>
 					</a>
 				)}
 			</nav>
@@ -67,9 +92,43 @@ const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
 
 <style>
 	.page-head {
-		padding-block: var(--s-6) var(--s-6);
-		background: linear-gradient(180deg, var(--c-primary-soft), var(--c-bg));
-		border-block-end: 1px solid var(--c-border);
+		padding-block: var(--s-7) var(--s-6);
+	}
+
+	/* Páginas com foto: cabeçalho tingido, texto à esquerda e foto à direita */
+	.has-photo {
+		background: var(--c-surface);
+		padding-block: var(--s-7);
+		margin-block-end: var(--s-6);
+	}
+
+	.head-grid {
+		display: grid;
+		gap: var(--s-6) var(--s-8);
+		align-items: center;
+	}
+
+	.head-photo :global(img) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--radius);
+	}
+
+	.head-photo figcaption {
+		margin-block-start: var(--s-2);
+		font-size: var(--fs--1);
+	}
+
+	.head-photo figcaption a {
+		color: var(--c-text-muted);
+	}
+
+	@media (min-width: 64rem) {
+		.has-photo .head-grid {
+			grid-template-columns: 1fr 1fr;
+		}
 	}
 
 	.crumbs {
@@ -80,56 +139,68 @@ const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
 		list-style: none;
 		font-size: var(--fs--1);
 		color: var(--c-text-muted);
-		margin-block-end: var(--s-4);
+		margin-block-end: var(--s-5);
 	}
 
 	.crumbs li + li::before {
 		content: '/';
 		margin-inline-end: var(--s-2);
-		color: var(--c-border);
+		color: var(--c-rule-strong);
 	}
 
 	.crumbs a {
 		color: var(--c-text-muted);
 	}
 
+	h1 {
+		max-width: 18ch;
+	}
+
 	.lead {
-		margin-block-start: var(--s-4);
-		max-width: var(--measure);
+		margin-block-start: var(--s-5);
+		max-width: 52ch;
 		font-size: var(--fs-1);
+		line-height: 1.5;
 		color: var(--c-text-muted);
 	}
 
 	.page-body {
-		padding-block: var(--s-7) var(--s-6);
+		padding-block: var(--s-5) var(--s-8);
 	}
 
 	.page-pager {
 		display: flex;
 		justify-content: space-between;
 		gap: var(--s-4);
-		padding-block-start: var(--s-5);
+		padding-block: var(--s-5) var(--s-8);
 		border-block-start: 1px solid var(--c-border);
 	}
 
 	.pager-link {
 		display: grid;
 		gap: var(--s-1);
-		padding: var(--s-3) var(--s-4);
-		border: 1px solid var(--c-border);
-		border-radius: var(--radius-lg);
+		padding-block: var(--s-2);
 		text-decoration: none;
-		font-weight: 600;
-		min-width: min(16rem, 45%);
-	}
-
-	.pager-link:hover {
-		border-color: var(--c-primary);
 	}
 
 	.pager-link .muted {
 		font-size: var(--fs--1);
-		font-weight: 500;
+	}
+
+	.pager-title {
+		font-size: var(--fs-1);
+		font-weight: 700;
+		color: var(--c-text);
+		text-decoration: underline;
+		text-decoration-color: var(--c-border);
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color 150ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.pager-link:hover .pager-title {
+			text-decoration-color: var(--c-primary);
+		}
 	}
 
 	.next {

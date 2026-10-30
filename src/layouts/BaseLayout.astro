@@ -26,9 +26,13 @@ const tr = t(lang);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" content="#1d3a8a" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#0e131d" media="(prefers-color-scheme: dark)" />
+		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+		<style is:inline>
+			/* Sem salto de layout enquanto a fonte carrega */
+			@font-face { font-family: 'Atkinson fallback'; src: local('Segoe UI'), local('Arial'); size-adjust: 104%; }
+		</style>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="sitemap" href="/sitemap.xml" />

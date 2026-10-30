@@ -24,7 +24,7 @@ const isKey = (k?: string): k is RouteKey => !!k && k in routes;
 						</div>
 						{isKey(n.data.link) && (
 							<p class="more">
-								<a href={localizePath(n.data.link, lang)}>{pageMeta[n.data.link].title[lang]} →</a>
+								<a href={localizePath(n.data.link, lang)}>{pageMeta[n.data.link].title[lang]}</a>
 							</p>
 						)}
 					</article>

@@ -97,6 +97,7 @@ const topics = defineCollection({
 	loader: file('src/content/topics.json'),
 	schema: z.object({
 		dimension: localized,
+		order: z.number().int().default(100),
 		intro: localized.optional(),
 		items: z.array(localized),
 	}),

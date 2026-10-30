@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import DateList from '../DateList.astro';
-import ActionCard from '../ActionCard.astro';
+import Timeline from '../Timeline.astro';
 import { defaultLang, type Lang } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 
@@ -14,32 +14,22 @@ const lead = {
 ---
 
 <PageLayout routeKey="dates" lead={lead}>
-	<div class="layout">
-		<div class="stack">
-			<DateList lang={lang} />
-			<p>
-				<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>
-			</p>
-		</div>
-		<aside><ActionCard showTemplate={false} /></aside>
+	<Timeline lang={lang} />
+	<div class="detail">
+		<DateList lang={lang} />
+		<p class="ics">
+			<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>
+		</p>
 	</div>
 </PageLayout>
 
 <style>
-	.layout {
-		display: grid;
-		gap: var(--s-7);
+	.detail {
+		margin-block-start: var(--s-8);
+		max-width: 52rem;
 	}
 
-	@media (min-width: 60rem) {
-		.layout {
-			grid-template-columns: minmax(0, 1fr) 20rem;
-		}
-
-		aside {
-			position: sticky;
-			top: calc(var(--header-h) + var(--s-5));
-			align-self: start;
-		}
+	.ics {
+		margin-block-start: var(--s-5);
 	}
 </style>

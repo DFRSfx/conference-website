@@ -1,0 +1,221 @@
+---
+// Carrossel de fotografias. Sem JS é uma faixa com scroll-snap (deslizar / setas do teclado).
+// Com JS ganha botões, indicador e avanço automático com pausa (WCAG 2.2.2).
+import { Picture } from 'astro:assets';
+import { photos, type PhotoKey } from '../config/photos';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+	lang: Lang;
+	items: PhotoKey[];
+	label: string;
+}
+
+const { lang, items, label } = Astro.props;
+const slides = items.map((k) => photos[k]);
+const t = {
+	pt: { prev: 'Fotografia anterior', next: 'Fotografia seguinte', pause: 'Pausar', play: 'Retomar', photo: 'Fotografia', of: 'de' },
+	en: { prev: 'Previous photo', next: 'Next photo', pause: 'Pause', play: 'Play', photo: 'Photo', of: 'of' },
+}[lang];
+---
+
+<section class="carousel" aria-roledescription={lang === 'pt' ? 'carrossel' : 'carousel'} aria-label={label} data-carousel>
+	<ul class="track" role="list" tabindex="0" aria-label={label}>
+		{
+			slides.map((p, i) => (
+				<li class="slide" aria-roledescription={lang === 'pt' ? 'diapositivo' : 'slide'} aria-label={`${i + 1} ${t.of} ${slides.length}`}>
+					<figure>
+						<Picture
+							src={p.src}
+							alt={p.alt[lang]}
+							formats={['avif', 'webp']}
+							width={1200}
+							height={900}
+							fit="cover"
+							sizes="(min-width: 64rem) 46vw, 100vw"
+							loading={i === 0 ? 'eager' : 'lazy'}
+							fetchpriority={i === 0 ? 'high' : 'auto'}
+						/>
+						<figcaption>
+							<span>{p.caption[lang]}</span>
+							<a class="credit" href={p.url} rel="noopener">
+								{lang === 'pt' ? 'Foto' : 'Photo'}: {p.author}
+							</a>
+						</figcaption>
+					</figure>
+				</li>
+			))
+		}
+	</ul>
+
+	<div class="controls" hidden>
+		<button type="button" class="ctl" data-prev aria-label={t.prev}>
+			<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		</button>
+		<p class="count" aria-live="polite"><span data-current>1</span> / {slides.length}</p>
+		<button type="button" class="ctl" data-next aria-label={t.next}>
+			<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		</button>
+		<button type="button" class="ctl" data-toggle aria-label={t.pause} data-label-pause={t.pause} data-label-play={t.play}>
+			<svg class="i-pause" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4v10M11.5 4v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+			<svg class="i-play" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4l8 5-8 5z" fill="currentColor" /></svg>
+		</button>
+	</div>
+</section>
+
+<script is:inline>
+	// Justificação (CLAUDE.md): ~1 KB para botões, contador e avanço automático com pausa.
+	// Sem este script o carrossel continua utilizável por scroll.
+	document.querySelectorAll('[data-carousel]').forEach((root) => {
+		const track = root.querySelector('.track');
+		const slides = [...track.children];
+		const controls = root.querySelector('.controls');
+		const out = root.querySelector('[data-current]');
+		const toggle = root.querySelector('[data-toggle]');
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let i = 0, playing = !reduce, hover = false, timer;
+		controls.hidden = false;
+
+		const go = (n) => {
+			i = (n + slides.length) % slides.length;
+			track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+		};
+		const tick = () => { clearTimeout(timer); if (playing && !hover && !document.hidden) timer = setTimeout(() => { go(i + 1); tick(); }, 6000); };
+		const setPlaying = (p) => {
+			playing = p;
+			root.toggleAttribute('data-paused', !p);
+			toggle.setAttribute('aria-label', p ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
+			tick();
+		};
+
+		const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+			if (e.isIntersecting) { i = slides.indexOf(e.target); out.textContent = i + 1; }
+		}), { root: track, threshold: 0.6 });
+		slides.forEach((s) => io.observe(s));
+
+		root.querySelector('[data-prev]').onclick = () => { go(i - 1); tick(); };
+		root.querySelector('[data-next]').onclick = () => { go(i + 1); tick(); };
+		toggle.onclick = () => setPlaying(!playing);
+		root.addEventListener('pointerenter', () => { hover = true; tick(); });
+		root.addEventListener('pointerleave', () => { hover = false; tick(); });
+		root.addEventListener('focusin', () => setPlaying(false));
+		document.addEventListener('visibilitychange', tick);
+		setPlaying(playing);
+	});
+</script>
+
+<style>
+	.carousel {
+		position: relative;
+	}
+
+	.track {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		border-radius: var(--radius);
+		list-style: none;
+		padding: 0;
+		background: var(--c-surface);
+	}
+
+	.track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.slide {
+		flex: 0 0 100%;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+	}
+
+	figure {
+		position: relative;
+	}
+
+	figure :global(img) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	/* Legenda sobre um degradê escuro só na base da foto, para manter contraste AA */
+	figcaption {
+		position: absolute;
+		inset: auto 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: end;
+		gap: var(--s-1) var(--s-4);
+		padding: var(--s-7) var(--s-5) var(--s-4);
+		background: linear-gradient(to top, rgb(15 23 42 / 0.85), rgb(15 23 42 / 0));
+		color: #fff;
+		font-weight: 600;
+	}
+
+	.credit {
+		color: rgb(255 255 255 / 0.85);
+		font-size: var(--fs--1);
+		font-weight: 400;
+	}
+
+	.controls {
+		display: flex;
+		align-items: center;
+		gap: var(--s-2);
+		margin-block-start: var(--s-3);
+	}
+
+	.controls[hidden] {
+		display: none;
+	}
+
+	.ctl {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1.5px solid var(--c-border);
+		border-radius: 50%;
+		background: var(--c-bg);
+		color: var(--c-text);
+		cursor: pointer;
+		transition:
+			border-color 150ms ease,
+			transform 160ms var(--ease-out);
+	}
+
+	.ctl:active {
+		transform: scale(0.94);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.ctl:hover {
+			border-color: var(--c-text);
+		}
+	}
+
+	[data-toggle] {
+		margin-inline-start: auto;
+	}
+
+	.i-play,
+	[data-paused] .i-pause {
+		display: none;
+	}
+
+	[data-paused] .i-play {
+		display: block;
+	}
+
+	.count {
+		min-width: 3.5rem;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+		font-weight: 650;
+		color: var(--c-text-muted);
+	}
+</style>

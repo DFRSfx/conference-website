@@ -3,7 +3,6 @@ import { getCollection, getEntries } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { defaultLang, type Lang } from '../../i18n/routes';
 import { formatDate, t } from '../../i18n/ui';
-import { initials } from '../../lib/content';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
@@ -45,7 +44,7 @@ const lead = {
 <PageLayout routeKey="program" lead={lead}>
 	{
 		days.length === 0 ? (
-			<p class="card">{tr('program.empty')}</p>
+			<p class="panel">{tr('program.empty')}</p>
 		) : (
 			<>
 				<nav class="day-nav" aria-label={tr('program.days')}>
@@ -54,7 +53,7 @@ const lead = {
 							<li>
 								<a href={`#${d.id}`}>
 									<span class="muted">{lang === 'pt' ? `Dia ${i + 1}` : `Day ${i + 1}`}</span>
-									<span>{formatDate(d.date, lang, { day: 'numeric', month: 'short' })}</span>
+									<span>{d.date.getUTCDate()} {formatDate(d.date, lang, { month: 'short' }).replace('.', '')}</span>
 								</a>
 							</li>
 						))}
@@ -80,7 +79,7 @@ const lead = {
 											<time datetime={`${d.iso}T${s.data.start}`}>{s.data.start}</time>–<time datetime={`${d.iso}T${s.data.end}`}>{s.data.end}</time>
 										</td>
 										<td class="what">
-											<span class="badge type">{typeLabel[s.data.type][lang]}</span>
+											{!['break', 'social'].includes(s.data.type) && <span class="type">{typeLabel[s.data.type][lang]}</span>}
 											<p class="title">{s.data.title[lang]}</p>
 											{s.people.length > 0 && (
 												<p class="people">{s.people.map((p) => `${p.data.name} (${p.data.affiliation})`).join(', ')}</p>
@@ -102,17 +101,23 @@ const lead = {
 		speakers.length > 0 && (
 			<section class="speakers" aria-labelledby="speakers-h">
 				<h2 id="speakers-h">{tr('program.speakers')}</h2>
-				<div class="grid" style="--grid-min: 20rem">
+				<div class="speaker-list">
 					{speakers.map((s) => (
-						<article class="card speaker" id={s.id}>
-							<span class="avatar" aria-hidden="true">{initials(s.data.name)}</span>
-							<div class="stack" style="--stack-space: var(--s-2)">
+						<article class="speaker" id={s.id}>
+							<div>
 								<h3>{s.data.name}</h3>
 								<p class="muted">{s.data.affiliation}</p>
-								{s.data.talk && <p class="talk">“{s.data.talk[lang]}”</p>}
+							</div>
+							<div class="stack" style="--stack-space: var(--s-2)">
+								{s.data.talk && <p class="talk">{s.data.talk[lang]}</p>}
 								<p>{s.data.bio[lang]}</p>
 								{s.data.links.website && (
-									<p><a href={s.data.links.website} rel="noopener">{lang === 'pt' ? 'Página pessoal' : 'Website'}<span class="visually-hidden"> — {s.data.name}</span></a></p>
+									<p>
+										<a href={s.data.links.website} rel="noopener">
+											{lang === 'pt' ? 'Página pessoal' : 'Website'}
+											<span class="visually-hidden">: {s.data.name}</span>
+										</a>
+									</p>
 								)}
 							</div>
 						</article>
@@ -129,13 +134,14 @@ const lead = {
 		top: var(--header-h);
 		z-index: 5;
 		margin-block-end: var(--s-6);
-		padding-block: var(--s-2);
+		padding-block: var(--s-3);
 		background: var(--c-bg);
+		border-block-end: 1px solid var(--c-border);
 	}
 
 	.day-nav ul {
 		display: flex;
-		gap: var(--s-2);
+		gap: var(--s-6);
 		list-style: none;
 		padding: 0;
 		overflow-x: auto;
@@ -143,17 +149,18 @@ const lead = {
 
 	.day-nav a {
 		display: grid;
-		padding: var(--s-2) var(--s-5);
-		border: 1px solid var(--c-border);
-		border-radius: var(--radius-lg);
+		color: var(--c-text);
 		text-decoration: none;
 		font-weight: 700;
 		white-space: nowrap;
 		line-height: 1.3;
 	}
 
-	.day-nav a:hover {
-		border-color: var(--c-primary);
+	@media (hover: hover) and (pointer: fine) {
+		.day-nav a:hover span:last-child {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
 	}
 
 	.day-nav .muted {
@@ -174,13 +181,9 @@ const lead = {
 		text-transform: uppercase;
 	}
 
-	.day:target h2 {
-		color: var(--c-primary);
-	}
-
 	.schedule th,
 	.schedule td {
-		padding: var(--s-3) var(--s-4);
+		padding: var(--s-3) var(--s-4) var(--s-3) 0;
 		text-align: start;
 		vertical-align: top;
 		border-block-end: 1px solid var(--c-border);
@@ -188,21 +191,27 @@ const lead = {
 
 	.schedule thead th {
 		font-size: var(--fs--1);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-weight: 650;
 		color: var(--c-text-muted);
+		border-block-end-color: var(--c-rule-strong);
 	}
 
 	.time {
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
-		font-weight: 600;
-		width: 8rem;
+		font-weight: 650;
+		width: 8.5rem;
+	}
+
+	.type {
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
 	}
 
 	.title {
-		font-weight: 600;
-		margin-block-start: var(--s-1);
+		font-weight: 650;
+		font-size: var(--fs-1);
+		line-height: var(--lh-snug);
 	}
 
 	.people {
@@ -211,6 +220,7 @@ const lead = {
 
 	.chair {
 		font-size: var(--fs--1);
+		margin-block-start: var(--s-1);
 	}
 
 	.room {
@@ -218,53 +228,71 @@ const lead = {
 		color: var(--c-text-muted);
 	}
 
-	.break,
-	.social {
-		background: var(--c-surface);
+	/* Pausas recuam: texto discreto, sem destaque */
+	.break .title,
+	.social .title {
+		font-weight: 500;
+		font-size: var(--fs-0);
+		color: var(--c-text-muted);
 	}
 
-	.break .title {
+	.break .time,
+	.social .time {
 		font-weight: 500;
 		color: var(--c-text-muted);
 	}
 
+	/* Keynotes e painéis: a sessão que toda a gente vê */
 	.keynote .type,
 	.panel .type {
-		background: var(--c-primary);
-		color: var(--c-on-primary);
+		color: var(--c-primary);
+		font-weight: 700;
+	}
+
+	.keynote .title,
+	.panel .title {
+		font-size: var(--fs-2);
+		letter-spacing: -0.02em;
 	}
 
 	.speakers {
-		margin-block-start: var(--s-8);
+		margin-block-start: var(--s-9);
 	}
 
 	.speakers h2 {
+		font-size: var(--fs-2);
 		margin-block-end: var(--s-5);
 	}
 
 	.speaker {
-		display: flex;
-		gap: var(--s-4);
-		align-items: flex-start;
+		display: grid;
+		gap: var(--s-3) var(--s-6);
+		padding-block: var(--s-5);
+		border-block-start: 2px solid var(--c-text);
 	}
 
-	.avatar {
-		flex: none;
-		display: grid;
-		place-items: center;
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 50%;
-		background: var(--c-primary);
-		color: var(--c-on-primary);
-		font-weight: 700;
+	.speaker + .speaker {
+		border-block-start-width: 1px;
+		border-block-start-color: var(--c-border);
 	}
 
 	.talk {
-		font-style: italic;
+		font-size: var(--fs-1);
+		font-weight: 650;
+		line-height: var(--lh-snug);
 	}
 
-	/* Mobile: tabela vira lista de cartões */
+	.speaker > .stack {
+		max-width: var(--measure);
+	}
+
+	@media (min-width: 48rem) {
+		.speaker {
+			grid-template-columns: 16rem 1fr;
+		}
+	}
+
+	/* Mobile: tabela vira lista */
 	@media (max-width: 40rem) {
 		.schedule thead {
 			display: none;
@@ -279,13 +307,13 @@ const lead = {
 		}
 
 		.schedule tr {
-			padding: var(--s-3) 0;
+			padding-block: var(--s-3);
 			border-block-end: 1px solid var(--c-border);
 		}
 
 		.schedule td {
 			border: 0;
-			padding: 0 var(--s-3);
+			padding: 0;
 		}
 
 		.room:not(:empty) {

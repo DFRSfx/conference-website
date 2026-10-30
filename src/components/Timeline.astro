@@ -1,0 +1,390 @@
+---
+// Cronograma da conferência num eixo temporal à escala (como um diagrama de Gantt de um plano de investigação).
+// Horizontal em ecrãs largos, vertical em mobile: a mesma marcação, posição via --pos.
+// "Hoje" é a data do build — publicar diariamente para o marcador avançar.
+import type { Lang } from '../i18n/routes';
+import { formatDate, t } from '../i18n/ui';
+import { getDates } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const dates = await getDates();
+const now = new Date();
+
+const first = dates[0].data.date;
+const last = dates.at(-1)!.data.end ?? dates.at(-1)!.data.date;
+const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
+const end = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 1);
+const pos = (d: Date | number) => Math.min(100, Math.max(0, ((+d - start) / (end - start)) * 100));
+
+const months: { pos: number; label: string }[] = [];
+for (let m = new Date(start); +m < end; m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1))) {
+	months.push({ pos: pos(m), label: formatDate(m, lang, { month: 'long' }) });
+}
+
+const today = pos(now);
+// "15 set" em vez de "15/09": o Intl junta dia+mês curto em formato numérico
+const short = (d: Date) => `${d.getUTCDate()} ${formatDate(d, lang, { month: 'short' }).replace('.', '')}`;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
+---
+
+<div class="tl" style={`--today: ${today}%`}>
+	<div class="axis" aria-hidden="true">
+		<span class="axis-done"></span>
+		{months.map((m) => <span class="tick" style={`--pos: ${m.pos}%`}><span>{m.label}</span></span>)}
+	</div>
+
+	{
+		today > 0 && today < 100 && (
+			<p class="today" style={`--pos: ${today}%`}>
+				<span class="badge badge--now">
+					{nowLabel}, <time datetime={iso(now)}>{short(now)}</time>
+				</span>
+			</p>
+		)
+	}
+
+	<ol class="events" role="list">
+		{
+			dates.map((d, i) => {
+				const p = pos(d.data.date);
+				const range = d.data.end ? pos(new Date(+d.data.end + 86_400_000)) - p : 0;
+				return (
+					<li
+						class:list={['event', d.status, { range: !!range, flip: i % 2 === 1, end: p > 78 }]}
+						style={`--pos: ${p}%; --len: ${range}%; --i: ${i}`}
+					>
+						<span class="mark" aria-hidden="true" />
+						<span class="label">
+							<span class="when">
+								{d.data.end ? (
+									<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>
+										{formatDate(d.data.date, lang, { day: 'numeric' })}–{short(d.data.end)}
+									</time>
+								) : (
+									<time datetime={iso(d.data.date)}>{short(d.data.date)}</time>
+								)}
+								{d.status === 'next' && <span class="visually-hidden">({tr('dates.next')})</span>}
+								{d.status === 'done' && <span class="visually-hidden">({tr('dates.done')})</span>}
+							</span>
+							<span class="what">{d.data.label[lang]}</span>
+						</span>
+					</li>
+				);
+			})
+		}
+	</ol>
+</div>
+
+<style>
+	/* ---------- Comum ---------- */
+	.tl {
+		position: relative;
+		--axis-w: 2px;
+	}
+
+	.events {
+		list-style: none;
+		padding: 0;
+	}
+
+	.axis {
+		position: absolute;
+		background: var(--c-rule-strong);
+		transform-origin: 0 0;
+	}
+
+	.axis-done {
+		position: absolute;
+		background: var(--c-text);
+	}
+
+	.tick {
+		position: absolute;
+		color: var(--c-text-muted);
+		font-size: var(--fs--1);
+	}
+
+	.tick span::first-letter {
+		text-transform: uppercase;
+	}
+
+	.event {
+		position: absolute;
+		z-index: 2;
+	}
+
+	.mark {
+		position: absolute;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		background: var(--c-bg);
+		border: 2px solid var(--c-text);
+	}
+
+	.done .mark {
+		background: var(--c-text);
+	}
+
+	.next .mark {
+		background: var(--c-marker);
+		border-color: var(--c-text);
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	/* A conferência é um intervalo, não um ponto */
+	.range .mark {
+		border-radius: 3px;
+		background: var(--c-primary);
+		border-color: var(--c-primary);
+	}
+
+	.label {
+		position: absolute;
+		display: grid;
+		gap: 0.15rem;
+		width: 11.5rem;
+		line-height: var(--lh-snug);
+		background: var(--c-bg); /* a linha "hoje" passa por trás do texto */
+	}
+
+	.when {
+		font-weight: 750;
+		font-size: var(--fs-1);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.01em;
+	}
+
+	.what {
+		color: var(--c-text-muted);
+	}
+
+	.next .what {
+		color: var(--c-text);
+		font-weight: 600;
+	}
+
+	.done .when,
+	.done .what {
+		color: var(--c-text-muted);
+	}
+
+	.done .when {
+		font-weight: 600;
+	}
+
+	.today {
+		position: absolute;
+		z-index: 1;
+	}
+
+	.today::before {
+		content: '';
+		position: absolute;
+		background: var(--c-marker);
+	}
+
+	.today .badge {
+		position: relative;
+		white-space: nowrap;
+	}
+
+	/* ---------- Animação de entrada: o eixo desenha-se, depois os marcos ---------- */
+	@media (prefers-reduced-motion: no-preference) {
+		.axis {
+			animation: draw 900ms var(--ease-in-out) both;
+		}
+
+		.event,
+		.today {
+			animation: appear 400ms var(--ease-out) both;
+			animation-delay: calc(500ms + var(--i, 5) * 60ms);
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+			translate: 0 6px;
+		}
+	}
+
+	/* ---------- Vertical (mobile) ---------- */
+	.tl {
+		height: 42rem;
+		margin-inline-start: 0.5rem;
+	}
+
+	.axis {
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: var(--axis-w);
+	}
+
+	.axis-done {
+		inset-inline: 0;
+		inset-block-start: 0;
+		height: var(--today);
+	}
+
+	.tick {
+		display: none;
+	}
+
+	.event {
+		inset-block-start: var(--pos);
+		inset-inline: 0;
+	}
+
+	.mark {
+		inset-inline-start: 1px;
+		translate: -50% -50%;
+	}
+
+	.event.range {
+		block-size: var(--len);
+	}
+
+	.range .mark {
+		inset-block-start: 0;
+		width: 0.625rem;
+		height: 100%;
+		translate: -50% 0;
+	}
+
+	.label {
+		inset-inline-start: 1.5rem;
+		inset-block-start: -0.85rem;
+		width: auto;
+		max-width: 20rem;
+	}
+
+	.today {
+		inset-block-start: var(--pos);
+		inset-inline-end: 0;
+		translate: 0 -50%;
+	}
+
+	.today::before {
+		inset-inline-end: 100%;
+		inset-block-start: 50%;
+		width: 3rem;
+		height: 2px;
+	}
+
+	@keyframes draw {
+		from {
+			scale: 1 0;
+		}
+	}
+
+	/* ---------- Horizontal ---------- */
+	@media (min-width: 52rem) {
+		.tl {
+			height: 17rem;
+			margin-inline-start: 0;
+		}
+
+		.axis {
+			inset-block: 50% auto;
+			inset-inline: 0;
+			width: auto;
+			height: var(--axis-w);
+		}
+
+		.axis-done {
+			inset-block: 0;
+			inset-inline-start: 0;
+			height: auto;
+			width: var(--today);
+		}
+
+		.tick {
+			display: block;
+			inset-inline-start: var(--pos);
+			inset-block-start: 0;
+			height: 0.5rem;
+			border-inline-start: 1.5px solid var(--c-rule-strong);
+		}
+
+		.tick span {
+			position: absolute;
+			inset-block-start: 7.75rem;
+			inset-inline-start: 0.375rem;
+		}
+
+		.event {
+			inset-block-start: 50%;
+			inset-inline: var(--pos) auto;
+		}
+
+		.mark {
+			inset-inline-start: 0;
+			inset-block-start: 1px;
+			translate: -50% -50%;
+		}
+
+		.event.range {
+			block-size: auto;
+			inline-size: var(--len);
+		}
+
+		.range .mark {
+			width: 100%;
+			height: 0.625rem;
+			translate: 0 -50%;
+		}
+
+		.label {
+			inset-inline-start: -0.4rem;
+			inset-block: auto 1.25rem;
+			width: 11.5rem;
+			max-width: none;
+			padding-inline-start: 0.4rem;
+			border-inline-start: 1.5px solid var(--c-border);
+			padding-block-end: 0.25rem;
+		}
+
+		.flip .label {
+			inset-block: 1.25rem auto;
+			padding-block: 0.25rem 0;
+		}
+
+		.end .label {
+			inset-inline: auto -0.4rem;
+			text-align: end;
+			border-inline-start: 0;
+			border-inline-end: 1.5px solid var(--c-border);
+			padding-inline: 0 0.4rem;
+		}
+
+		.today {
+			inset-inline-start: var(--pos);
+			inset-block-start: 0;
+			inset-inline-end: auto;
+			translate: -50% 0;
+		}
+
+		.today::before {
+			inset-inline-start: 50%;
+			inset-inline-end: auto;
+			inset-block-start: 100%;
+			width: 2px;
+			height: 7.1rem;
+			translate: -50% 0;
+		}
+
+		@keyframes draw {
+			from {
+				scale: 0 1;
+			}
+		}
+	}
+</style>
