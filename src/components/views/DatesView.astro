@@ -9,7 +9,7 @@ import { getDates } from '../../lib/content';
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 // O cronograma só faz sentido com vários marcos; até lá, a lista basta
-const showTimeline = (await getDates()).length >= 3;
+const showTimeline = (await getDates()).length >= 2;
 const copy = {
 	pt: {
 		lead: 'A conferência realiza-se num só dia. Os prazos de submissão, notificação e versão final serão anunciados aqui.',

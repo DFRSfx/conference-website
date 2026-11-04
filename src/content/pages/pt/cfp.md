@@ -11,7 +11,7 @@ Os tópicos específicos e as áreas secundárias serão definidos pelo Comité 
 
 Está prevista a utilização do **EasyChair** para gerir submissões e revisões. A ligação será publicada aqui quando a plataforma estiver aberta.
 
-## Ainda por anunciar
+## A anunciar
 
 - Prazos de submissão, notificação e versão final.
 - Tipos de trabalho, formato e limite de páginas.

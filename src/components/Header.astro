@@ -77,14 +77,19 @@ const cta = site.links.submit
 
 		<!-- Mobile: um único <details> com os grupos expandidos -->
 		<details class="nav-mobile">
-			<summary aria-label={tr('nav.menu')}>
+			<summary>
 				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
 					<path class="open" d="M3 6h14M3 14h14"></path>
 					<path class="close" d="M5 5l10 10M15 5L5 15"></path>
 				</svg>
-				<span>{tr('nav.menu')}</span>
+				<span class="open">{tr('nav.menu')}</span>
+				<span class="close">{tr('nav.close')}</span>
 			</summary>
 			<nav aria-label={tr('nav.label')}>
+				<!-- A ação principal fica no topo do painel, ao alcance sem scroll -->
+				<div class="m-actions">
+					<a class="btn btn--primary" href={cta.href}>{cta.label}</a>
+				</div>
 				{
 					nav.map((entry) =>
 						typeof entry === 'string' ? (
@@ -107,9 +112,6 @@ const cta = site.links.submit
 						),
 					)
 				}
-				<div class="m-actions">
-					<a class="btn btn--primary" href={cta.href}>{cta.label}</a>
-				</div>
 			</nav>
 		</details>
 	</div>
@@ -366,7 +368,12 @@ const cta = site.links.submit
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--s-3);
-		padding-block-start: var(--s-3);
+		padding-block-end: var(--s-5);
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.m-actions .btn {
+		flex: 1;
 	}
 
 	@media (min-width: 40rem) {
@@ -390,10 +397,4 @@ const cta = site.links.submit
 		}
 	}
 
-	/* Sem espaço para o nome ao lado do menu completo: fica só o logótipo */
-	@media (max-width: 26rem), (min-width: 68rem) and (max-width: 84rem) {
-		.brand-text {
-			display: none;
-		}
-	}
 </style>

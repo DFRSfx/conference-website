@@ -12,12 +12,16 @@ const copy = {
 		faq: 'Informação disponível',
 		email: 'Email',
 		phone: 'Telefone',
+		host: 'Instituição',
+		hostNote: 'Até haver um contacto da organização, as questões gerais sobre o local podem ser dirigidas ao ISLA Gaia através do seu site.',
 	},
 	en: {
 		lead: "The organisers' email and phone have not been set yet and will be posted here.",
 		faq: 'What is available',
 		email: 'Email',
 		phone: 'Phone',
+		host: 'Institution',
+		hostNote: 'Until the organisers publish a contact, general questions about the venue can go to ISLA Gaia through its website.',
 	},
 }[lang];
 const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
@@ -37,7 +41,12 @@ const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
 					<dt>{copy.phone}</dt>
 					<dd>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : <span class="badge">{tr('tba')}</span>}</dd>
 				</div>
+				<div>
+					<dt>{copy.host}</dt>
+					<dd><a href={site.host.url} rel="noopener">{site.host.name}<span class="visually-hidden"> {tr('external')}</span></a></dd>
+				</div>
 			</dl>
+			{!site.email && <p class="muted">{copy.hostNote}</p>}
 		</section>
 
 		<nav class="col stack" aria-labelledby="faq-h">

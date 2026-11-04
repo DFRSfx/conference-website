@@ -38,7 +38,16 @@ const quick: RouteKey[] = ['about', 'cfp', 'dates', 'program', 'venue', 'contact
 
 		<div>
 			<h2 class="f-heading">{tr('footer.contact')}</h2>
-			{site.email ? <p><a href={`mailto:${site.email}`}>{site.email}</a></p> : <p>{tr('tba')}</p>}
+			{
+				site.email ? (
+					<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+				) : (
+					<p>
+						{lang === 'pt' ? 'Contacto da organização a anunciar. Instituição anfitriã:' : 'Organisers’ contact to be announced. Host institution:'}{' '}
+						<a href={site.host.url} rel="noopener">{site.host.name}</a>
+					</p>
+				)
+			}
 			<p class="muted small">{site.organizer[lang]}</p>
 		</div>
 	</div>

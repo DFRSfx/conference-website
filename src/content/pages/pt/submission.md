@@ -5,7 +5,7 @@ lead: As normas de submissão serão publicadas aqui pela organização.
 
 Está prevista a utilização do **EasyChair** para submissões e revisões.
 
-## Por anunciar
+## A anunciar
 
 - Formato e template dos trabalhos.
 - Tipos de submissão e limites de páginas.

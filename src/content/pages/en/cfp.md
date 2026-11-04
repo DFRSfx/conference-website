@@ -11,7 +11,7 @@ Specific topics and secondary areas will be defined by the Scientific Programme 
 
 Submissions and reviews are planned to run on **EasyChair**. The link will be posted here once the platform opens.
 
-## Still to be announced
+## To be announced
 
 - Submission, notification and camera-ready deadlines.
 - Paper types, format and page limits.

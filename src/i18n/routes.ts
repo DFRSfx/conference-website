@@ -29,17 +29,17 @@ export function localizePath(key: RouteKey, lang: Lang): string {
 	return slug ? `${prefix}/${slug}/` : `${prefix}/`;
 }
 
-export type NavGroup = { label: 'conference' | 'submissions' | 'program'; items: RouteKey[] };
+export type NavGroup = { label: 'conference' | 'submissions' | 'participate'; items: RouteKey[] };
 export type NavEntry = RouteKey | NavGroup;
 
-// Menu principal. Grupos abrem com <details>; páginas soltas são links diretos.
+// Menu principal: quatro entradas de topo. Grupos abrem com <details>; páginas soltas são links diretos.
+// Publicações, Normas de apresentação e Notícias ficam fora do menu até terem conteúdo
+// (as páginas existem e estão no sitemap; basta voltar a pô-las aqui).
 export const nav: NavEntry[] = [
-	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners', 'news'] },
-	{ label: 'submissions', items: ['cfp', 'submission', 'publications', 'dates'] },
-	{ label: 'program', items: ['program', 'presentation'] },
-	'registration',
-	'venue',
-	'contact',
+	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
+	{ label: 'submissions', items: ['cfp', 'submission', 'dates'] },
+	'program',
+	{ label: 'participate', items: ['registration', 'venue', 'contact'] },
 ];
 
 // Ordem para navegação anterior/seguinte dentro do mesmo grupo
