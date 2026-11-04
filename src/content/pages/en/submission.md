@@ -11,3 +11,4 @@ Submissions and reviews are planned to run on **EasyChair**.
 - Submission types and page limits.
 - Submission language.
 - Review process and criteria.
+- AI-use declaration.

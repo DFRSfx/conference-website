@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T20:10:00Z",
+  "title": "Design System: ISCCT2026",
+  "extensions": {
+    "colorMeta": {
+      "isla-crimson": { "role": "primary", "displayName": "ISLA Crimson", "canonical": "#a50624", "tonalRamp": ["#3d020d", "#5c0314", "#7d041b", "#a50624", "#c9374f", "#e07a8b", "#f2b8c2", "#fde8ec"] },
+      "crimson-blush": { "role": "primary", "displayName": "Crimson Blush", "canonical": "#fde8ec", "tonalRamp": ["#7d041b", "#a50624", "#c9374f", "#e07a8b", "#f2b8c2", "#f8d3da", "#fde8ec", "#fff7f8"] },
+      "crimson-tinted-white": { "role": "neutral", "displayName": "Crimson-Tinted White", "canonical": "#fff7f8", "tonalRamp": ["#a50624", "#e07a8b", "#f2b8c2", "#f8d3da", "#fde8ec", "#fff0f2", "#fff7f8", "#fffcfc"] },
+      "rosy-paper": { "role": "neutral", "displayName": "Rosy Paper", "canonical": "#fffcfc", "tonalRamp": ["#0f172a", "#334155", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#fff7f8", "#fffcfc"] },
+      "slate-mist": { "role": "neutral", "displayName": "Slate Mist", "canonical": "#f1f5f9", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9"] },
+      "slate-hairline": { "role": "neutral", "displayName": "Slate Hairline", "canonical": "#e2e8f0", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"] },
+      "slate-axis": { "role": "neutral", "displayName": "Slate Axis", "canonical": "#64748b", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "slate-graphite": { "role": "neutral", "displayName": "Slate Graphite", "canonical": "#475569", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "ink-navy": { "role": "neutral", "displayName": "Ink Navy", "canonical": "#0f172a", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"] },
+      "ink-link-rose": { "role": "primary", "displayName": "Ink Link Rose", "canonical": "#fda4af", "tonalRamp": ["#9f1239", "#be123c", "#e11d48", "#f43f5e", "#fb7185", "#fda4af", "#fecdd3", "#fff1f2"] },
+      "ink-quiet": { "role": "neutral", "displayName": "Ink Quiet", "canonical": "#cbd5e1", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero title only; acronym as a first line at half size." },
+      "headline": { "displayName": "Headline", "purpose": "Band and section titles; steps up on the organisers band and down on the facts band." },
+      "title": { "displayName": "Title", "purpose": "Team, topic and session titles; timeline dates." },
+      "body": { "displayName": "Body", "purpose": "Running text, held to 66ch." },
+      "label": { "displayName": "Label", "purpose": "Badges, captions, nav group headings; sentence case, untracked." }
+    },
+    "shadows": [
+      { "name": "floating-menu", "value": "0 12px 32px -12px rgb(15 23 42 / 0.22)", "purpose": "Desktop navigation dropdown panels only; the rest of the system is flat." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Press feedback (0.96 scale, 160ms) and menu entrances." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Timeline axis drawing in on scroll." },
+      { "name": "press", "value": "transform 160ms cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All buttons and carousel controls." }
+    ],
+    "breakpoints": [
+      { "name": "cta", "value": "40rem" },
+      { "name": "two-col-rows", "value": "48rem" },
+      { "name": "timeline-horizontal", "value": "52rem" },
+      { "name": "two-col-layout", "value": "60rem" },
+      { "name": "desktop-nav", "value": "68rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action per region: call for papers, or submit once EasyChair opens.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Chamada de trabalhos</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border-radius: 6px; background: var(--c-primary, #a50624); color: var(--c-on-primary, #fff7f8); font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); font-weight: 650; text-decoration: none; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, #a50624, #0f172a 22%); } .ds-btn-primary:focus-visible { outline: 3px solid #a50624; outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined companion action, e.g. About the conference, Venue.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Sobre a conferência</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border-radius: 6px; border: 1.5px solid var(--c-rule-strong, #64748b); background: transparent; color: var(--c-text, #0f172a); font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); font-weight: 650; text-decoration: none; transition: border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-secondary:hover { border-color: #0f172a; } .ds-btn-secondary:focus-visible { outline: 3px solid #a50624; outline-offset: 3px; } .ds-btn-secondary:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Only on the crimson band: save the date / add to calendar.",
+      "html": "<div class=\"ds-crimson\"><a class=\"ds-btn-inverse\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"3.5\" width=\"13\" height=\"12\" rx=\"2\"></rect><path d=\"M2.5 7.5h13M6 2v3M12 2v3\"></path></svg>Adicionar ao calendário</a></div>",
+      "css": ".ds-crimson { background: #a50624; padding: 24px; } .ds-btn-inverse { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 32px; border-radius: 6px; background: var(--c-on-brand, #fff7f8); color: var(--c-primary, #a50624); font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); font-size: 1.25rem; font-weight: 650; text-decoration: none; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-inverse:hover { background: #fde8ec; } .ds-btn-inverse:focus-visible { outline: 3px solid #f1f5f9; outline-offset: 3px; } .ds-btn-inverse:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-now",
+      "description": "Now (filled crimson), proposed (outlined), to be announced (neutral).",
+      "html": "<span class=\"ds-badge ds-badge-now\">Próxima data</span> <span class=\"ds-badge ds-badge-tentative\">Proposta</span> <span class=\"ds-badge\">A anunciar</span>",
+      "css": ".ds-badge { display: inline-block; padding: 1px 9px; border-radius: 6px; font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); font-size: 0.875rem; font-weight: 650; background: #f1f5f9; color: #0f172a; } .ds-badge-now { background: #a50624; color: #fff7f8; } .ds-badge-tentative { background: transparent; box-shadow: inset 0 0 0 1px #64748b; color: #475569; }"
+    },
+    {
+      "name": "Fact Row",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Confirmed fact opened by a 2px ink rule: label in graphite, value in weight.",
+      "html": "<dl class=\"ds-fact\"><div><dt>Data</dt><dd>2 de dezembro de 2026</dd></div><div><dt>Local</dt><dd>Auditório do ISLA Gaia, Vila Nova de Gaia</dd></div></dl>",
+      "css": ".ds-fact { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 32px; margin: 0; font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); } .ds-fact div { display: grid; gap: 4px; padding-block: 16px; border-top: 2px solid #0f172a; } .ds-fact dt { color: #475569; } .ds-fact dd { margin: 0; color: #0f172a; font-size: 1.25rem; font-weight: 650; line-height: 1.3; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Top-level desktop nav item; current page underlined in crimson.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Conferência</a><a href=\"#\" aria-current=\"page\">Programa</a><a href=\"#\">Participar</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); } .ds-nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #0f172a; font-weight: 550; text-decoration: none; } .ds-nav a:hover { color: #a50624; } .ds-nav a:focus-visible { outline: 3px solid #a50624; outline-offset: 3px; } .ds-nav a[aria-current='page']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: #a50624; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Caderno de Bordo (The Logbook)",
+    "overview": "The site is the logbook of a conference being built by students in real time. Every page reads like a well-kept log entry: what is confirmed is stated plainly and set with weight; what is still pending is written down as pending, in its own quieter voice, never hidden and never dressed up. The system's honesty is its aesthetic. A proposed date looks proposed, an empty section disappears, and the crimson is spent only on the one thing that matters now.\n\nIt borrows its institutional colours from ISLA Gaia, the host: crimson on white, with slate greys for structure, so the conference reads as part of the school. Density is low and the rhythm is calm: bands of white, slate mist, deep ink and one crimson band take turns, so each section has its own ground without any decoration. Components are restrained and precise: flat, small corners, no shadows at rest, structure carried by rules (hairlines and thick 2px ink lines) rather than by boxes.\n\nTypography does the heavy lifting. A single humanist face built for legibility, Atkinson Hyperlegible Next, carries everything from the 800-weight headline to the 14px labels; hierarchy comes from size and weight steps, never from a second family or decorative caps.",
+    "keyCharacteristics": [
+      "Confirmed facts in weight, pending facts in a marked, quieter voice.",
+      "One accent (ISLA crimson) reserved for the primary action and \"now\".",
+      "Flat surfaces; depth only from band colour and a single floating-menu shadow.",
+      "Rules, not boxes: 2px ink lines open sections, hairlines divide rows.",
+      "One typeface, many weights; sentence case everywhere."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Crimson marks only the primary action and what is happening now. If two crimson things compete on one screen, one of them is wrong.", "section": "colors" },
+      { "name": "The Tinted White Rule", "body": "No pure #ffffff past the token block: text on crimson or ink uses the tinted whites.", "section": "colors" },
+      { "name": "The Proposed Is Not Confirmed Rule", "body": "A tentative fact is outlined (transparent badge with a Slate Axis ring, or \"(proposta)\" in graphite), never filled. Fill is for what is certain or current.", "section": "colors" },
+      { "name": "The No Eyebrow Rule", "body": "No small label above a heading, no tracked capitals. The heading carries its own weight.", "section": "typography" },
+      { "name": "The Balanced Heading Rule", "body": "Headings use text-wrap: balance and overflow-wrap: break-word; body uses text-wrap: pretty.", "section": "typography" },
+      { "name": "The Flat Page Rule", "body": "Nothing on the page casts a shadow. If a card seems to need one, use a band colour or a rule instead.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do state confirmed facts in Ink Navy at title or body weight, and mark everything else as \"A anunciar / To be announced\" or \"Proposta\".",
+      "Do keep crimson (#a50624) to the primary action and the \"now\" markers.",
+      "Do open content blocks with a 2px Ink Navy rule and divide rows with 1px Slate Hairline.",
+      "Do keep every interactive element at 44px minimum, with a visible 3px focus outline.",
+      "Do gate hover styles behind (hover: hover) and (pointer: fine) and give every pressable element a 0.96 press scale.",
+      "Do label illustrative photos as illustrative and credit every photographer."
+    ],
+    "donts": [
+      "Don't add an eyebrow or tracked-capitals label above a heading.",
+      "Don't use pure #ffffff past the token block, or literal colours outside tokens.css.",
+      "Don't add shadows to cards, photos or buttons; the dropdown is the only floating surface.",
+      "Don't add a dark mode; the site is light-only, like ISLA Gaia.",
+      "Don't invent figures, testimonials, speakers or logos to fill a section; hide the section until it has content.",
+      "Don't use em or en dashes in copy, arrows glued to link text, or middle-dot-joined meta strings."
+    ]
+  }
+}

@@ -21,6 +21,9 @@ const quick: RouteKey[] = ['about', 'cfp', 'dates', 'program', 'venue', 'contact
 			<p>
 				{formatRange(new Date(site.start), new Date(site.end), lang)}, {site.venue.name[lang]}, {site.city}
 			</p>
+			<a class="host-logo" href={site.host.url} rel="noopener">
+				<img src="/logos/isla-gaia.svg" alt={`${site.host.name} ${tr('external')}`} width="140" height="63" loading="lazy" decoding="async" />
+			</a>
 		</div>
 
 		<nav aria-labelledby="footer-links">
@@ -116,6 +119,21 @@ const quick: RouteKey[] = ['about', 'cfp', 'dates', 'program', 'venue', 'contact
 	.small {
 		font-size: var(--fs--1);
 		margin-block-start: var(--s-2);
+	}
+
+	/* O logótipo do ISLA tem texto escuro: vai numa placa clara para ler bem sobre a tinta */
+	.host-logo {
+		display: inline-block;
+		margin-block-start: var(--s-4);
+		padding: var(--s-2) var(--s-3);
+		background: var(--c-on-ink);
+		border-radius: var(--radius-sm);
+		line-height: 0;
+	}
+
+	.host-logo img {
+		width: 140px;
+		height: auto;
 	}
 
 	.legal {

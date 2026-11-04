@@ -18,7 +18,9 @@ const now = new Date();
 const first = dates[0].data.date;
 const last = dates.at(-1)!.data.end ?? dates.at(-1)!.data.date;
 const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
-const end = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 1);
+// O eixo acaba pouco depois da última data (não no fim do mês), para os marcos ocuparem a largura
+const lastDay = +last + 86_400_000;
+const end = lastDay + Math.max(3 * 86_400_000, (lastDay - start) * 0.08);
 const pos = (d: Date | number) => Math.min(100, Math.max(0, ((+d - start) / (end - start)) * 100));
 
 const months: { pos: number; label: string }[] = [];
@@ -72,7 +74,10 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 								{d.status === 'next' && <span class="visually-hidden">({tr('dates.next')})</span>}
 								{d.status === 'done' && <span class="visually-hidden">({tr('dates.done')})</span>}
 							</span>
-							<span class="what">{d.data.label[lang]}</span>
+							<span class="what">
+								{d.data.label[lang]}{' '}
+								{d.data.tentative && <span class="tentative">({tr('dates.tentative').toLowerCase()})</span>}
+							</span>
 						</span>
 					</li>
 				);
@@ -163,6 +168,12 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 	}
 
 	.what {
+		color: var(--c-text-muted);
+	}
+
+	.tentative {
+		font-size: var(--fs--1);
+		font-weight: 400;
 		color: var(--c-text-muted);
 	}
 

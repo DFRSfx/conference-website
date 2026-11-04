@@ -18,7 +18,10 @@ const copy = {
 	{
 		next && (
 			<p class="next">
-				<span class="muted">{next.data.label[lang]}</span>
+				<span class="muted">
+					{next.data.label[lang]}{' '}
+					{next.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
+				</span>
 				<time class="deadline" datetime={next.data.date.toISOString().slice(0, 10)}>
 					{formatDate(next.data.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}
 				</time>

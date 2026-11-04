@@ -30,6 +30,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 						{d.data.label[lang]}
 						{d.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
 						{d.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
+						{d.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
 					</p>
 					{d.data.note && <p class="note muted">{d.data.note[lang]}</p>}
 				</div>

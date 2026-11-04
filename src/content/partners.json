@@ -4,6 +4,7 @@
 		"name": "ISLA Gaia",
 		"url": "https://www.islagaia.pt",
 		"kind": "supporting",
+		"logo": "/logos/isla-gaia.svg",
 		"description": {
 			"pt": "Instituição onde decorre a conferência e onde funciona o Mestrado em Engenharia Informática.",
 			"en": "The institution hosting the conference and home of the MSc in Computer Engineering."

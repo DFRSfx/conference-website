@@ -8,6 +8,7 @@ import { site } from '../../config/site';
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const members = await getCollection('committee');
+const teams = (await getCollection('teams')).sort((a, b) => a.data.order - b.data.order);
 
 const groupLabels = {
 	'general-chair': { pt: 'Presidência', en: 'General chair' },
@@ -47,6 +48,23 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 		<h2 id="org-h">{groupLabels.organization[lang]}</h2>
 		<p class="fact">{site.organizer[lang]}.</p>
 		<p class="muted note">{copy.advice}</p>
+		{
+			teams.length > 0 && (
+				<div class="teams">
+					{teams.map((team) => (
+						<section class="team" aria-labelledby={`team-${team.id}`}>
+							<h3 id={`team-${team.id}`}>{team.data.name[lang]}</h3>
+							<p class="muted role">{team.data.role[lang]}</p>
+							<ul role="list">
+								{team.data.members.map((name) => (
+									<li>{name}</li>
+								))}
+							</ul>
+						</section>
+					))}
+				</div>
+			)
+		}
 		{
 			[...leadership, ...byGroup('organization')].length > 0 && (
 				<ul class="people" role="list">
@@ -145,8 +163,40 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 	}
 
 	.note {
-		margin-block: var(--s-3) var(--s-5);
+		margin-block: var(--s-3) var(--s-6);
 		max-width: var(--measure);
+	}
+
+	/* Equipas: uma coluna por equipa, nomes em lista simples */
+	.teams {
+		display: grid;
+		gap: var(--s-6) var(--s-7);
+		grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	}
+
+	.team {
+		padding-block-start: var(--s-3);
+		border-block-start: 2px solid var(--c-text);
+	}
+
+	.team h3 {
+		font-size: var(--fs-1);
+	}
+
+	.team .role {
+		margin-block: var(--s-1) var(--s-3);
+		font-size: var(--fs--1);
+	}
+
+	.team ul {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-1);
+	}
+
+	.team li {
+		font-weight: 600;
 	}
 
 	.count {

@@ -91,6 +91,7 @@ export const ui = {
 	'external': { pt: '(abre site externo)', en: '(opens external site)' },
 	'dates.done': { pt: 'Concluído', en: 'Done' },
 	'dates.next': { pt: 'Próxima data', en: 'Next date' },
+	'dates.tentative': { pt: 'Proposta', en: 'Proposed' },
 	'dates.ics': { pt: 'Adicionar ao calendário (.ics)', en: 'Add to calendar (.ics)' },
 	'dates.all': { pt: 'Todas as datas', en: 'All dates' },
 	'news.all': { pt: 'Todas as notícias', en: 'All news' },

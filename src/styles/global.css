@@ -4,6 +4,7 @@
 /* Hallmark · waive 26b · the site has no form and no disabled control · ISCCT2026 pages only link out; nothing here can be disabled */
 /* Hallmark · dismissed F4 · the second hero action is btn--secondary, an outlined button · only the call for papers is filled */
 /* Hallmark · dismissed F2 · the matches are JavaScript spread operators in CommitteesView · no prose on the ISCCT2026 pages uses three periods */
+/* Hallmark · dismissed 28a · the flagged image is the ISLA Gaia logo in the footer, below every page's content · the LCP on each page is the hero photo or the heading */
 /* Hallmark · dismissed 74 · the slate greys are taken from the ISLA Gaia campus site the user named as reference · they pair with the ISLA crimson */
 @import './tokens.css';
 
@@ -264,6 +265,13 @@ summary,
 .badge--now {
 	background: var(--c-marker);
 	color: var(--c-on-marker);
+}
+
+/* Data proposta: contorno em vez de preenchimento, lê-se como provisória */
+.badge--tentative {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--c-rule-strong);
+	color: var(--c-text-muted);
 }
 
 /* Título de secção: título à esquerda, ligação à direita na mesma linha */

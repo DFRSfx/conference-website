@@ -25,6 +25,9 @@ const kinds = {
 						<ul class="grid" role="list" style="--grid-min: 16rem">
 							{list.map((p) => (
 								<li class="partner">
+									{p.data.logo && (
+										<img class="logo" src={p.data.logo} alt="" width="180" height="81" decoding="async" />
+									)}
 									<a href={p.data.url} rel="noopener" class="name">
 										{p.data.name}
 										<span class="visually-hidden">{tr('external')}</span>
@@ -63,6 +66,13 @@ const kinds = {
 	.partner {
 		padding-block-start: var(--s-3);
 		border-block-start: 2px solid var(--c-text);
+	}
+
+	/* Logótipo decorativo (alt vazio): o nome logo abaixo é o link e o texto acessível */
+	.logo {
+		width: 180px;
+		height: auto;
+		margin-block-end: var(--s-4);
 	}
 
 	.partner p {

@@ -12,12 +12,12 @@ const tr = t(lang);
 const showTimeline = (await getDates()).length >= 2;
 const copy = {
 	pt: {
-		lead: 'A conferência realiza-se num só dia. Os prazos de submissão, notificação e versão final serão anunciados aqui.',
-		pending: 'Prazos de submissão, notificação e versão final',
+		lead: 'A conferência realiza-se a 2 de dezembro de 2026. As datas até lá são uma proposta da organização e podem mudar; esta página é atualizada quando forem confirmadas.',
+		pending: 'Datas marcadas como proposta ainda não estão confirmadas.',
 	},
 	en: {
-		lead: 'The conference runs on a single day. Submission, notification and camera-ready deadlines will be announced here.',
-		pending: 'Submission, notification and camera-ready deadlines',
+		lead: 'The conference takes place on 2 December 2026. The dates before it are a proposal by the organisers and may change; this page is updated once they are confirmed.',
+		pending: 'Dates marked as proposed are not yet confirmed.',
 	},
 }[lang];
 ---
@@ -27,8 +27,8 @@ const copy = {
 	<div class:list={['detail', { spaced: showTimeline }]}>
 		<DateList lang={lang} />
 		<p class="pending">
+			<span class="badge badge--tentative">{tr('dates.tentative')}</span>
 			<span>{copy.pending}</span>
-			<span class="badge">{tr('tba')}</span>
 		</p>
 		<p class="ics">
 			<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>

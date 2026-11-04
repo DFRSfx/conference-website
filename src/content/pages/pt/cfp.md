@@ -7,13 +7,20 @@ Trabalhos científicos na área de Computação e Tecnologia. Os trabalhos são 
 
 Os tópicos específicos e as áreas secundárias serão definidos pelo Comité de Programa Científico.
 
+## Quem pode submeter
+
+Os estudantes da turma de Metodologias de Investigação do Mestrado em Engenharia Informática do ISLA Gaia.
+
 ## Como se submete
 
 Está prevista a utilização do **EasyChair** para gerir submissões e revisões. A ligação será publicada aqui quando a plataforma estiver aberta.
 
+## Calendário proposto
+
+A organização propõe: abertura da chamada a 5 de novembro, submissões até 12 de novembro, pareceres e decisões a 19 de novembro e versões finais a 26 de novembro. Estas datas ainda podem mudar; a versão em vigor está sempre em [datas importantes](../datas/).
+
 ## A anunciar
 
-- Prazos de submissão, notificação e versão final.
 - Tipos de trabalho, formato e limite de páginas.
 - Língua das submissões (a política português/inglês está em discussão).
 - Forma de publicação dos trabalhos aceites.

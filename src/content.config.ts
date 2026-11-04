@@ -49,6 +49,8 @@ const dates = defineCollection({
 		label: localized,
 		note: localized.optional(),
 		highlight: z.boolean().default(false),
+		// Data do calendário proposto pela organização, ainda sujeita a confirmação
+		tentative: z.boolean().default(false),
 	}),
 });
 
@@ -60,6 +62,17 @@ const committee = defineCollection({
 		country: z.string(),
 		group: z.enum(['general-chair', 'advisory-board', 'organization-chair', 'publications-chair', 'organization', 'scientific']),
 		position: localized.optional(),
+	}),
+});
+
+// Equipas da comissão organizadora (um estudante pode estar em mais do que uma)
+const teams = defineCollection({
+	loader: file('src/content/teams.json'),
+	schema: z.object({
+		name: localized,
+		role: localized,
+		members: z.array(z.string()).min(1),
+		order: z.number().int().default(100),
 	}),
 });
 
@@ -90,6 +103,8 @@ const partners = defineCollection({
 		url: z.url(),
 		kind: z.enum(['supporting', 'publisher', 'co-located']),
 		description: localized.optional(),
+		// Caminho em public/ (ex.: /logos/isla-gaia.svg); usado com <img> porque é SVG vetorial
+		logo: z.string().optional(),
 	}),
 });
 
@@ -111,4 +126,4 @@ const pages = defineCollection({
 	}),
 });
 
-export const collections = { speakers, program, dates, committee, news, fees, partners, topics, pages };
+export const collections = { speakers, program, dates, committee, teams, news, fees, partners, topics, pages };

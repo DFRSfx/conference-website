@@ -11,3 +11,4 @@ Está prevista a utilização do **EasyChair** para submissões e revisões.
 - Tipos de submissão e limites de páginas.
 - Língua das submissões.
 - Processo e critérios de revisão.
+- Declaração de uso de IA.

@@ -1,0 +1,62 @@
+[
+	{
+		"id": "scientific-programme",
+		"order": 1,
+		"name": { "pt": "Programa Científico", "en": "Scientific Programme" },
+		"role": {
+			"pt": "Âmbito e áreas temáticas, chamada de trabalhos e regras de revisão",
+			"en": "Scope and topic areas, call for papers and review rules"
+		},
+		"members": ["Messaoudi Amira", "Savani Bhagavati"]
+	},
+	{
+		"id": "publication-quality",
+		"order": 2,
+		"name": { "pt": "Publicação e Qualidade", "en": "Publication and Quality" },
+		"role": {
+			"pt": "Modelo de submissão, formatação, referências e declaração de uso de IA",
+			"en": "Submission template, formatting, references and AI-use declaration"
+		},
+		"members": ["Cristiano Onofrei", "Daniel Cunha"]
+	},
+	{
+		"id": "scientific-sessions",
+		"order": 3,
+		"name": { "pt": "Sessões Científicas", "en": "Scientific Sessions" },
+		"role": {
+			"pt": "Grelha de sessões, tempos de apresentação, moderação e relatoria",
+			"en": "Session grid, presentation times, moderation and reporting"
+		},
+		"members": ["Abdulai Mendes"]
+	},
+	{
+		"id": "technology-website",
+		"order": 4,
+		"name": { "pt": "Tecnologia e Website", "en": "Technology and Website" },
+		"role": {
+			"pt": "Website da conferência e ligação ao EasyChair",
+			"en": "Conference website and EasyChair link"
+		},
+		"members": ["Andrei Pliukhaev", "Dário Santos", "Nuno Camacho", "Gustavo Silva", "Rui Machado", "Martim Santos"]
+	},
+	{
+		"id": "communication-design",
+		"order": 5,
+		"name": { "pt": "Comunicação e Design", "en": "Communication and Design" },
+		"role": {
+			"pt": "Identidade visual, logótipo, anúncio e cartaz",
+			"en": "Visual identity, logo, announcement and poster"
+		},
+		"members": ["Tomás Castro"]
+	},
+	{
+		"id": "organisation-logistics",
+		"order": 6,
+		"name": { "pt": "Organização e Logística", "en": "Organisation and Logistics" },
+		"role": {
+			"pt": "Sala, equipamentos, inscrições, presenças e acolhimento",
+			"en": "Room, equipment, registration, attendance and reception"
+		},
+		"members": ["Guilherme Rosa", "Nuno Camacho", "Rafael Silva", "Luís Pinto", "Tiago Ribeiro", "Nuno Alexandre", "Nuno Pereira"]
+	}
+]

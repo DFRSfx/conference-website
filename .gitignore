@@ -23,3 +23,13 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .vercel
+
+# Impeccable: keep shared config, ignore runtime output
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
+.impeccable/live/*
+!.impeccable/live/config.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
