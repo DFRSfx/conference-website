@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: substituir pelo domínio final (usado em canonical, Open Graph e sitemap)
-	site: 'https://conferencia-mi.example',
+	site: 'https://iscct.islagaia.pt',
 	trailingSlash: 'always',
 	i18n: {
 		defaultLocale: 'pt',
