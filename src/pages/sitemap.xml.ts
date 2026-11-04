@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { languages, localizePath, routes, type Lang, type RouteKey } from '../i18n/routes';
+import { hiddenRoutes, languages, localizePath, routes, type Lang, type RouteKey } from '../i18n/routes';
 import { htmlLang } from '../i18n/ui';
 
 // Sitemap sem dependências, com alternativas hreflang por página
@@ -7,7 +7,8 @@ export const GET: APIRoute = ({ site }) => {
 	const langs = Object.keys(languages) as Lang[];
 	const abs = (path: string) => new URL(path, site).href;
 
-	const urls = (Object.keys(routes) as RouteKey[]).flatMap((key) =>
+	// Páginas ainda sem conteúdo ficam fora do sitemap (e levam noindex)
+	const urls = (Object.keys(routes) as RouteKey[]).filter((key) => !hiddenRoutes.has(key)).flatMap((key) =>
 		langs.map((lang) => {
 			const alternates = langs
 				.map((l) => `<xhtml:link rel="alternate" hreflang="${htmlLang[l]}" href="${abs(localizePath(key, l))}"/>`)

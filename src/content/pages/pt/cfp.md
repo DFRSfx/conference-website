@@ -19,8 +19,6 @@ Está prevista a utilização do **EasyChair** para gerir submissões e revisõe
 
 A organização propõe: abertura da chamada a 5 de novembro, submissões até 12 de novembro, pareceres e decisões a 19 de novembro e versões finais a 26 de novembro. Estas datas ainda podem mudar; a versão em vigor está sempre em [datas importantes](../datas/).
 
-## A anunciar
+## O que ainda falta
 
-- Tipos de trabalho, formato e limite de páginas.
-- Língua das submissões (a política português/inglês está em discussão).
-- Forma de publicação dos trabalhos aceites.
+Formato, limite de páginas, língua, revisão e publicação ainda estão a ser definidos. A lista completa, com a equipa responsável por cada ponto, está nas [normas de submissão](../normas-submissao/).

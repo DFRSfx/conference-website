@@ -6,7 +6,7 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
 import { photos } from '../../config/photos';
-import { defaultLang, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
+import { defaultLang, hiddenRoutes, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
 import { formatDate, pageMeta, t } from '../../i18n/ui';
 import { getDates, getNews } from '../../lib/content';
 
@@ -112,7 +112,8 @@ const jsonLd = {
 	description: pageMeta.home.description[lang],
 	url: new URL(localizePath('home', lang), Astro.site).href,
 	image: new URL(site.ogImage, Astro.site).href,
-	organizer: { '@type': 'Organization', name: site.organizer[lang] },
+	// Sem eventAttendanceMode nem morada: o formato e a morada exata ainda não foram confirmados
+	organizer: { '@type': 'Organization', name: site.organizer[lang], ...(site.email ? { email: site.email } : {}) },
 };
 ---
 
@@ -195,7 +196,7 @@ const jsonLd = {
 				<div class="container">
 					<div class="section-head">
 						<h2 id="keynotes-title">{copy.keynotes}</h2>
-						<a href={localizePath('program', lang)}>{copy.programMore}</a>
+						{!hiddenRoutes.has('program') && <a href={localizePath('program', lang)}>{copy.programMore}</a>}
 					</div>
 					<ul class="keynotes" role="list">
 						{keynotes.map((s) => (
@@ -243,7 +244,7 @@ const jsonLd = {
 				<div class="container">
 					<div class="section-head">
 						<h2 id="news-title">{copy.news}</h2>
-						<a href={localizePath('news', lang)}>{tr('news.all')}</a>
+						{!hiddenRoutes.has('news') && <a href={localizePath('news', lang)}>{tr('news.all')}</a>}
 					</div>
 					<ul class="news" role="list">
 						{news.map((n) => (

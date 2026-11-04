@@ -8,9 +8,11 @@ import { getDates } from '../lib/content';
 
 interface Props {
 	lang: Lang;
+	// true quando a mesma informação já está numa lista acessível na página (evita leitura em dobro)
+	decorative?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, decorative = false } = Astro.props;
 const tr = t(lang);
 const dates = await getDates();
 const now = new Date();
@@ -32,10 +34,11 @@ const today = pos(now);
 // "15 set" em vez de "15/09": o Intl junta dia+mês curto em formato numérico
 const short = (d: Date) => `${d.getUTCDate()} ${formatDate(d, lang, { month: 'short' }).replace('.', '')}`;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
+// A posição é a data do build: "Atualizado a" é sempre verdade; "Hoje" ficaria falso entre builds
+const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 ---
 
-<div class="tl" style={`--today: ${today}%`}>
+<div class="tl" style={`--today: ${today}%`} aria-hidden={decorative ? 'true' : undefined}>
 	<div class="axis" aria-hidden="true">
 		<span class="axis-done"></span>
 		{months.map((m) => <span class="tick" style={`--pos: ${m.pos}%`}><span>{m.label}</span></span>)}
@@ -45,7 +48,7 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 		today > 0 && today < 100 && (
 			<p class="today" style={`--pos: ${today}%`}>
 				<span class="badge badge--now">
-					{nowLabel}, <time datetime={iso(now)}>{short(now)}</time>
+					{nowLabel} <time datetime={iso(now)}>{short(now)}</time>
 				</span>
 			</p>
 		)
@@ -146,7 +149,7 @@ const nowLabel = lang === 'pt' ? 'Hoje' : 'Today';
 
 	/* A conferência é um intervalo, não um ponto */
 	.range .mark {
-		border-radius: 3px;
+		border-radius: var(--radius-sm);
 		background: var(--c-primary);
 		border-color: var(--c-primary);
 	}

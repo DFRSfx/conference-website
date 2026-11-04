@@ -19,8 +19,6 @@ Submissions and reviews are planned to run on **EasyChair**. The link will be po
 
 The organisers propose: call opens on 5 November, submissions by 12 November, reviews and decisions on 19 November and final versions on 26 November. These dates may still change; the current version is always under [important dates](../dates/).
 
-## To be announced
+## Still missing
 
-- Paper types, format and page limits.
-- Submission language (the Portuguese/English policy is under discussion).
-- How accepted papers will be published.
+Format, page limits, language, review and publication are still being defined. The full list, with the team responsible for each point, is in the [submission guidelines](../submission-guidelines/).

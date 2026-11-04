@@ -23,7 +23,7 @@ const copy = {
 ---
 
 <PageLayout routeKey="dates" lead={copy.lead}>
-	{showTimeline && <Timeline lang={lang} />}
+	{showTimeline && <Timeline lang={lang} decorative />}
 	<div class:list={['detail', { spaced: showTimeline }]}>
 		<DateList lang={lang} />
 		<p class="pending">

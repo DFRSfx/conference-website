@@ -1,42 +1,242 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-04T20:10:00Z",
+  "generatedAt": "2026-11-04T20:40:41.613Z",
   "title": "Design System: ISCCT2026",
   "extensions": {
     "colorMeta": {
-      "isla-crimson": { "role": "primary", "displayName": "ISLA Crimson", "canonical": "#a50624", "tonalRamp": ["#3d020d", "#5c0314", "#7d041b", "#a50624", "#c9374f", "#e07a8b", "#f2b8c2", "#fde8ec"] },
-      "crimson-blush": { "role": "primary", "displayName": "Crimson Blush", "canonical": "#fde8ec", "tonalRamp": ["#7d041b", "#a50624", "#c9374f", "#e07a8b", "#f2b8c2", "#f8d3da", "#fde8ec", "#fff7f8"] },
-      "crimson-tinted-white": { "role": "neutral", "displayName": "Crimson-Tinted White", "canonical": "#fff7f8", "tonalRamp": ["#a50624", "#e07a8b", "#f2b8c2", "#f8d3da", "#fde8ec", "#fff0f2", "#fff7f8", "#fffcfc"] },
-      "rosy-paper": { "role": "neutral", "displayName": "Rosy Paper", "canonical": "#fffcfc", "tonalRamp": ["#0f172a", "#334155", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#fff7f8", "#fffcfc"] },
-      "slate-mist": { "role": "neutral", "displayName": "Slate Mist", "canonical": "#f1f5f9", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9"] },
-      "slate-hairline": { "role": "neutral", "displayName": "Slate Hairline", "canonical": "#e2e8f0", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"] },
-      "slate-axis": { "role": "neutral", "displayName": "Slate Axis", "canonical": "#64748b", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
-      "slate-graphite": { "role": "neutral", "displayName": "Slate Graphite", "canonical": "#475569", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
-      "ink-navy": { "role": "neutral", "displayName": "Ink Navy", "canonical": "#0f172a", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"] },
-      "ink-link-rose": { "role": "primary", "displayName": "Ink Link Rose", "canonical": "#fda4af", "tonalRamp": ["#9f1239", "#be123c", "#e11d48", "#f43f5e", "#fb7185", "#fda4af", "#fecdd3", "#fff1f2"] },
-      "ink-quiet": { "role": "neutral", "displayName": "Ink Quiet", "canonical": "#cbd5e1", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] }
+      "isla-crimson": {
+        "role": "primary",
+        "displayName": "ISLA Crimson",
+        "canonical": "#a50624",
+        "tonalRamp": [
+          "#3d020d",
+          "#5c0314",
+          "#7d041b",
+          "#a50624",
+          "#c9374f",
+          "#e07a8b",
+          "#f2b8c2",
+          "#fde8ec"
+        ]
+      },
+      "crimson-blush": {
+        "role": "primary",
+        "displayName": "Crimson Blush",
+        "canonical": "#fde8ec",
+        "tonalRamp": [
+          "#7d041b",
+          "#a50624",
+          "#c9374f",
+          "#e07a8b",
+          "#f2b8c2",
+          "#f8d3da",
+          "#fde8ec",
+          "#fff7f8"
+        ]
+      },
+      "crimson-tinted-white": {
+        "role": "neutral",
+        "displayName": "Crimson-Tinted White",
+        "canonical": "#fff7f8",
+        "tonalRamp": [
+          "#a50624",
+          "#e07a8b",
+          "#f2b8c2",
+          "#f8d3da",
+          "#fde8ec",
+          "#fff0f2",
+          "#fff7f8",
+          "#fffcfc"
+        ]
+      },
+      "rosy-paper": {
+        "role": "neutral",
+        "displayName": "Rosy Paper",
+        "canonical": "#fffcfc",
+        "tonalRamp": [
+          "#0f172a",
+          "#334155",
+          "#64748b",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f1f5f9",
+          "#fff7f8",
+          "#fffcfc"
+        ]
+      },
+      "slate-mist": {
+        "role": "neutral",
+        "displayName": "Slate Mist",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f1f5f9"
+        ]
+      },
+      "slate-hairline": {
+        "role": "neutral",
+        "displayName": "Slate Hairline",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0"
+        ]
+      },
+      "slate-axis": {
+        "role": "neutral",
+        "displayName": "Slate Axis",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "slate-graphite": {
+        "role": "neutral",
+        "displayName": "Slate Graphite",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1"
+        ]
+      },
+      "ink-link-rose": {
+        "role": "primary",
+        "displayName": "Ink Link Rose",
+        "canonical": "#fda4af",
+        "tonalRamp": [
+          "#9f1239",
+          "#be123c",
+          "#e11d48",
+          "#f43f5e",
+          "#fb7185",
+          "#fda4af",
+          "#fecdd3",
+          "#fff1f2"
+        ]
+      },
+      "ink-quiet": {
+        "role": "neutral",
+        "displayName": "Ink Quiet",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Home hero title only; acronym as a first line at half size." },
-      "headline": { "displayName": "Headline", "purpose": "Band and section titles; steps up on the organisers band and down on the facts band." },
-      "title": { "displayName": "Title", "purpose": "Team, topic and session titles; timeline dates." },
-      "body": { "displayName": "Body", "purpose": "Running text, held to 66ch." },
-      "label": { "displayName": "Label", "purpose": "Badges, captions, nav group headings; sentence case, untracked." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero title only; acronym as a first line at half size."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Band and section titles; steps up on the organisers band and down on the facts band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Team, topic and session titles; timeline dates."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, held to 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, captions, nav group headings; sentence case, untracked."
+      }
     },
     "shadows": [
-      { "name": "floating-menu", "value": "0 12px 32px -12px rgb(15 23 42 / 0.22)", "purpose": "Desktop navigation dropdown panels only; the rest of the system is flat." }
+      {
+        "name": "floating-menu",
+        "value": "0 12px 32px -12px rgb(15 23 42 / 0.22)",
+        "purpose": "Desktop navigation dropdown panels only; the rest of the system is flat."
+      }
     ],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Press feedback (0.96 scale, 160ms) and menu entrances." },
-      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Timeline axis drawing in on scroll." },
-      { "name": "press", "value": "transform 160ms cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All buttons and carousel controls." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press feedback (0.96 scale, 160ms) and menu entrances."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Timeline axis drawing in on scroll."
+      },
+      {
+        "name": "press",
+        "value": "transform 160ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "All buttons and carousel controls."
+      }
     ],
     "breakpoints": [
-      { "name": "cta", "value": "40rem" },
-      { "name": "two-col-rows", "value": "48rem" },
-      { "name": "timeline-horizontal", "value": "52rem" },
-      { "name": "two-col-layout", "value": "60rem" },
-      { "name": "desktop-nav", "value": "68rem" }
+      {
+        "name": "cta",
+        "value": "40rem"
+      },
+      {
+        "name": "two-col-rows",
+        "value": "48rem"
+      },
+      {
+        "name": "timeline-horizontal",
+        "value": "52rem"
+      },
+      {
+        "name": "two-col-layout",
+        "value": "60rem"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "68rem"
+      }
     ]
   },
   "components": [
@@ -87,6 +287,14 @@
       "description": "Top-level desktop nav item; current page underlined in crimson.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\">Conferência</a><a href=\"#\" aria-current=\"page\">Programa</a><a href=\"#\">Participar</a></nav>",
       "css": ".ds-nav { display: flex; gap: 4px; font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); } .ds-nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #0f172a; font-weight: 550; text-decoration: none; } .ds-nav a:hover { color: #a50624; } .ds-nav a:focus-visible { outline: 3px solid #a50624; outline-offset: 3px; } .ds-nav a[aria-current='page']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: #a50624; }"
+    },
+    {
+      "name": "Pending Block",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "The logbook \"still to be defined\" entry: dashed outline, graphite text, one row per pending item with the responsible team, contact at the end.",
+      "html": "<section class=\"ds-pending\"><h2>Ainda por definir</h2><ul><li><span>Formato e modelo dos trabalhos</span><span class=\"ds-who\">Equipa Publicação e Qualidade</span></li><li><span>Ligação ao EasyChair</span><span class=\"ds-who\">Equipa Tecnologia e Website</span></li></ul><p>Dúvidas até lá: <a href=\"#\">a22609978@mail.islagaia.pt</a></p></section>",
+      "css": ".ds-pending { padding: 24px; border: 1px dashed var(--c-rule-strong, #64748b); border-radius: 10px; color: var(--c-text-muted, #475569); font-family: var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif); } .ds-pending h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--c-text, #0f172a); } .ds-pending ul { list-style: none; margin: 0; padding: 0; } .ds-pending li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 12px; border-top: 1px solid var(--c-border, #e2e8f0); } .ds-pending li > span:first-child { color: var(--c-text, #0f172a); } .ds-who { font-size: 0.875rem; text-align: end; } .ds-pending a { color: var(--c-primary, #a50624); }"
     }
   ],
   "narrative": {
@@ -100,12 +308,41 @@
       "One typeface, many weights; sentence case everywhere."
     ],
     "rules": [
-      { "name": "The One Signal Rule", "body": "Crimson marks only the primary action and what is happening now. If two crimson things compete on one screen, one of them is wrong.", "section": "colors" },
-      { "name": "The Tinted White Rule", "body": "No pure #ffffff past the token block: text on crimson or ink uses the tinted whites.", "section": "colors" },
-      { "name": "The Proposed Is Not Confirmed Rule", "body": "A tentative fact is outlined (transparent badge with a Slate Axis ring, or \"(proposta)\" in graphite), never filled. Fill is for what is certain or current.", "section": "colors" },
-      { "name": "The No Eyebrow Rule", "body": "No small label above a heading, no tracked capitals. The heading carries its own weight.", "section": "typography" },
-      { "name": "The Balanced Heading Rule", "body": "Headings use text-wrap: balance and overflow-wrap: break-word; body uses text-wrap: pretty.", "section": "typography" },
-      { "name": "The Flat Page Rule", "body": "Nothing on the page casts a shadow. If a card seems to need one, use a band colour or a rule instead.", "section": "elevation" }
+      {
+        "name": "The One Signal Rule",
+        "body": "Crimson marks only the primary action and what is happening now. If two crimson things compete on one screen, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted White Rule",
+        "body": "No pure #ffffff past the token block: text on crimson or ink uses the tinted whites.",
+        "section": "colors"
+      },
+      {
+        "name": "The Proposed Is Not Confirmed Rule",
+        "body": "A tentative fact is outlined (transparent badge with a Slate Axis ring, or \"(proposta)\" in graphite), never filled. Fill is for what is certain or current.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No small label above a heading, no tracked capitals. The heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "Headings use text-wrap: balance and overflow-wrap: break-word; body uses text-wrap: pretty.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing on the page casts a shadow. If a card seems to need one, use a band colour or a rule instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Is Undecided Rule",
+        "body": "The dashed outline is reserved for the Pending block: content that is not yet decided. Nothing confirmed ever gets a dashed edge.",
+        "section": "colors"
+      }
     ],
     "dos": [
       "Do state confirmed facts in Ink Navy at title or body weight, and mark everything else as \"A anunciar / To be announced\" or \"Proposta\".",

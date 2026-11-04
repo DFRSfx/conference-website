@@ -81,7 +81,7 @@ export const ui = {
 	'cta.calendar': { pt: 'Adicionar ao calendário', en: 'Add to calendar' },
 	'skip': { pt: 'Saltar para o conteúdo', en: 'Skip to content' },
 	'lang.switch': { pt: 'Read in English', en: 'Ler em português' },
-	'breadcrumb': { pt: 'Localização', en: 'Breadcrumb' },
+	'breadcrumb': { pt: 'Trilho de navegação', en: 'Breadcrumb' },
 	'pager.label': { pt: 'Nesta secção', en: 'In this section' },
 	'pager.prev': { pt: 'Anterior', en: 'Previous' },
 	'pager.next': { pt: 'Seguinte', en: 'Next' },

@@ -27,11 +27,11 @@ const byGroup = (g: keyof typeof groupLabels) =>
 const copy = {
 	pt: {
 		advice: 'O docente da unidade curricular presta aconselhamento científico e pedagógico; a organização executiva cabe aos estudantes.',
-		scientificTba: 'A composição do Comité de Programa Científico será anunciada.',
+		scientificTba: 'Os revisores que formam o Comité de Programa Científico serão anunciados. Não confundir com a equipa Programa Científico, acima, que organiza a chamada de trabalhos e a revisão.',
 	},
 	en: {
 		advice: 'The course lecturer provides scientific and pedagogical advice; executive organisation is in the hands of the students.',
-		scientificTba: 'The Scientific Programme Committee membership will be announced.',
+		scientificTba: 'The reviewers who form the Scientific Programme Committee will be announced. Not to be confused with the Scientific Programme team above, which runs the call for papers and the review.',
 	},
 }[lang];
 
@@ -197,36 +197,6 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 
 	.team li {
 		font-weight: 600;
-	}
-
-	.count {
-		font-size: var(--fs-1);
-		font-weight: 400;
-	}
-
-	.leaders {
-		display: grid;
-		gap: var(--s-5) var(--s-7);
-		grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-	}
-
-	.person {
-		padding-block-start: var(--s-3);
-		border-block-start: 2px solid var(--c-text);
-	}
-
-	.person dt {
-		font-size: var(--fs--1);
-	}
-
-	.person dd {
-		display: grid;
-		margin: var(--s-1) 0 0;
-	}
-
-	.person .name {
-		font-size: var(--fs-1);
-		font-weight: 700;
 	}
 
 	.people {

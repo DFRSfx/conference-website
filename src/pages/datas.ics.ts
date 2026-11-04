@@ -12,18 +12,31 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
 	const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
 	const dates = await getCollection('dates');
 
-	const events = dates.map((d) =>
-		[
+	// Datas propostas vão como TENTATIVE e com "(proposta)" no título: o ficheiro é descarregado,
+	// não subscrito, por isso não se atualiza sozinho se a data mudar.
+	const events = dates.map((d) => {
+		const tentative = d.data.tentative;
+		const summary = `${site.name}: ${d.data.label.pt} / ${d.data.label.en}${tentative ? ' (proposta / proposed)' : ''}`;
+		const description = [
+			d.data.note?.pt,
+			tentative ? 'Data proposta pela organização, ainda sujeita a confirmação. Proposed date, not yet confirmed.' : undefined,
+			site.links.submit ?? undefined,
+		]
+			.filter(Boolean)
+			.join('\n');
+		return [
 			'BEGIN:VEVENT',
 			`UID:${d.id}@${host}`,
 			`DTSTAMP:${stamp}`,
+			`LAST-MODIFIED:${stamp}`,
 			`DTSTART;VALUE=DATE:${ymd(d.data.date)}`,
 			`DTEND;VALUE=DATE:${ymd(nextDay(d.data.end ?? d.data.date))}`,
-			`SUMMARY:${escape(`${site.name}: ${d.data.label.pt} / ${d.data.label.en}`)}`,
-			...(d.data.note ? [`DESCRIPTION:${escape(d.data.note.pt)}`] : []),
+			`STATUS:${tentative ? 'TENTATIVE' : 'CONFIRMED'}`,
+			`SUMMARY:${escape(summary)}`,
+			...(description ? [`DESCRIPTION:${escape(description)}`] : []),
 			'END:VEVENT',
-		].join('\r\n'),
-	);
+		].join('\r\n');
+	});
 
 	const body = [
 		'BEGIN:VCALENDAR',

@@ -3,7 +3,7 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { defaultLang, type Lang, type RouteKey } from '../i18n/routes';
+import { defaultLang, hiddenRoutes, type Lang, type RouteKey } from '../i18n/routes';
 import { htmlLang, pageMeta, t } from '../i18n/ui';
 
 interface Props {
@@ -15,7 +15,9 @@ interface Props {
 }
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
-const { routeKey, ogImage, noindex } = Astro.props;
+const { routeKey, ogImage } = Astro.props;
+// Páginas escondidas até terem conteúdo não devem aparecer em motores de pesquisa
+const noindex = Astro.props.noindex || (routeKey ? hiddenRoutes.has(routeKey) : false);
 const title = Astro.props.title ?? (routeKey ? pageMeta[routeKey].title[lang] : '');
 const description = Astro.props.description ?? (routeKey ? pageMeta[routeKey].description[lang] : '');
 const tr = t(lang);

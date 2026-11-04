@@ -114,7 +114,7 @@ a {
 :focus-visible {
 	outline: 3px solid var(--c-focus);
 	outline-offset: 3px;
-	border-radius: 2px;
+	border-radius: var(--radius-sm);
 }
 
 main:focus {

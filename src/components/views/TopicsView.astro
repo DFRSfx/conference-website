@@ -4,10 +4,8 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import ActionCard from '../ActionCard.astro';
 import { site } from '../../config/site';
 import { defaultLang, type Lang } from '../../i18n/routes';
-import { t } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
-const tr = t(lang);
 // Tópicos detalhados entram em src/content/topics.json quando o Comité os definir
 const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
 const copy = {
@@ -48,9 +46,7 @@ const copy = {
 							))}
 						</div>
 					) : (
-						<p class="area">
-							{copy.secondaryText} <span class="badge">{tr('tba')}</span>
-						</p>
+						<p class="area pending-text">{copy.secondaryText}</p>
 					)
 				}
 			</section>
@@ -63,6 +59,17 @@ const copy = {
 	.layout {
 		display: grid;
 		gap: var(--s-7);
+	}
+
+	/* O que ainda não está definido fala mais baixo do que o confirmado */
+	.pending-text {
+		color: var(--c-text-muted);
+	}
+
+	@media (max-width: 63.99rem) {
+		aside {
+			order: -1;
+		}
 	}
 
 	.dimension {

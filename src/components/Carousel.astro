@@ -14,13 +14,13 @@ interface Props {
 const { lang, items, label } = Astro.props;
 const slides = items.map((k) => photos[k]);
 const t = {
-	pt: { prev: 'Fotografia anterior', next: 'Fotografia seguinte', pause: 'Pausar', play: 'Retomar', photo: 'Fotografia', of: 'de' },
-	en: { prev: 'Previous photo', next: 'Next photo', pause: 'Pause', play: 'Play', photo: 'Photo', of: 'of' },
+	pt: { prev: 'Fotografia anterior', next: 'Fotografia seguinte', pause: 'Pausar', play: 'Retomar', photo: 'Fotografia', of: 'de', track: 'Faixa de fotografias, desliza para ver mais' },
+	en: { prev: 'Previous photo', next: 'Next photo', pause: 'Pause', play: 'Play', photo: 'Photo', of: 'of', track: 'Photo strip, scroll for more' },
 }[lang];
 ---
 
 <section class="carousel" aria-roledescription={lang === 'pt' ? 'carrossel' : 'carousel'} aria-label={label} data-carousel>
-	<ul class="track" role="list" tabindex="0" aria-label={label}>
+	<ul class="track" role="list" tabindex="0" aria-label={t.track}>
 		{
 			slides.map((p, i) => (
 				<li class="slide" aria-roledescription={lang === 'pt' ? 'diapositivo' : 'slide'} aria-label={`${i + 1} ${t.of} ${slides.length}`}>
@@ -34,7 +34,7 @@ const t = {
 							fit="cover"
 							sizes="(min-width: 64rem) 46vw, 100vw"
 							loading={i === 0 ? 'eager' : 'lazy'}
-							fetchpriority={i === 0 ? 'high' : 'auto'}
+							fetchpriority="auto"
 						/>
 						<figcaption>
 							<span>{p.caption[lang]}</span>
@@ -153,8 +153,10 @@ const t = {
 		justify-content: space-between;
 		align-items: end;
 		gap: var(--s-1) var(--s-4);
-		padding: var(--s-7) var(--s-5) var(--s-4);
-		background: linear-gradient(to top, var(--c-scrim), var(--c-scrim-clear));
+		padding: var(--s-6) var(--s-5) var(--s-4);
+		/* Fundo opaco por baixo de todo o texto (mesmo em duas linhas) e só um fade curto acima:
+		   mantém AA sobre fotos claras */
+		background: linear-gradient(to top, var(--c-scrim) 0, var(--c-scrim) calc(100% - var(--s-6)), var(--c-scrim-clear) 100%);
 		color: var(--c-on-ink);
 		font-weight: 600;
 	}

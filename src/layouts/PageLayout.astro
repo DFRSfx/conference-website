@@ -17,6 +17,8 @@ const title = pageMeta[routeKey].title[lang];
 const group = groupOf(routeKey);
 // Evita "Programa / Programa" quando o grupo tem o mesmo nome da página
 const groupLabel = group && tr(`nav.${group.label}`) !== title ? tr(`nav.${group.label}`) : undefined;
+// O grupo no trilho é um link para a primeira página do grupo
+const groupHref = group ? localizePath(group.items[0], lang) : undefined;
 
 const items = siblings(routeKey);
 const i = items.indexOf(routeKey);
@@ -34,7 +36,7 @@ const photo = photoKey && photos[photoKey];
 				<nav aria-label={tr('breadcrumb')}>
 					<ol class="crumbs" role="list">
 						<li><a href={localizePath('home', lang)}>{pageMeta.home.title[lang]}</a></li>
-						{groupLabel && <li>{groupLabel}</li>}
+						{groupLabel && <li><a href={groupHref}>{groupLabel}</a></li>}
 						<li><span aria-current="page">{title}</span></li>
 					</ol>
 				</nav>
@@ -56,6 +58,7 @@ const photo = photoKey && photos[photoKey];
 							fetchpriority="high"
 						/>
 						<figcaption>
+							{photo.caption[lang]}.{' '}
 							<a href={photo.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {photo.author}</a>
 						</figcaption>
 					</figure>
@@ -124,9 +127,17 @@ const photo = photoKey && photos[photoKey];
 		border-radius: var(--radius);
 	}
 
+	/* Em mobile a foto fica mais baixa, para o conteúdo da página aparecer no primeiro ecrã */
+	@media (max-width: 39.99rem) {
+		.head-photo :global(img) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+
 	.head-photo figcaption {
 		margin-block-start: var(--s-2);
 		font-size: var(--fs--1);
+		color: var(--c-text-muted);
 	}
 
 	.head-photo figcaption a {

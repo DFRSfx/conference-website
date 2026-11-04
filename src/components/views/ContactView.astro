@@ -9,48 +9,65 @@ const tr = t(lang);
 const copy = {
 	pt: {
 		lead: 'Para questões sobre a ISCCT2026, escreve para o email da organização.',
-		faq: 'Informação disponível',
-		email: 'Email',
+		before: 'Antes de escrever',
+		beforeText: 'A resposta pode já estar numa destas páginas.',
 		phone: 'Telefone',
-		host: 'Instituição',
+		host: 'Instituição anfitriã',
 		hostNote: 'Até haver um contacto da organização, as questões gerais sobre o local podem ser dirigidas ao ISLA Gaia através do seu site.',
 	},
 	en: {
 		lead: 'For questions about ISCCT2026, write to the organisers by email.',
-		faq: 'What is available',
-		email: 'Email',
+		before: 'Before you write',
+		beforeText: 'The answer may already be on one of these pages.',
 		phone: 'Phone',
-		host: 'Institution',
+		host: 'Host institution',
 		hostNote: 'Until the organisers publish a contact, general questions about the venue can go to ISLA Gaia through its website.',
 	},
 }[lang];
-const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
+const shortcuts: RouteKey[] = ['cfp', 'submission', 'dates', 'venue'];
 ---
 
 <PageLayout routeKey="contact" lead={copy.lead}>
 	<div class="grid" style="--grid-min: 18rem">
-		<section class="col stack" aria-labelledby="sec-h">
+		<section class="col" aria-labelledby="sec-h">
 			<h2 id="sec-h">{tr('contact.secretariat')}</h2>
-			<p class="org">{site.organizer[lang]}.</p>
+			{
+				site.email ? (
+					<p class="email">
+						<a href={`mailto:${site.email}`}>{site.email}</a>
+					</p>
+				) : (
+					<p class="muted">{copy.hostNote}</p>
+				)
+			}
+			<p class="org muted">{site.organizer[lang]}.</p>
 			<dl class="channels">
-				<div>
-					<dt>{copy.email}</dt>
-					<dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="badge">{tr('tba')}</span>}</dd>
-				</div>
-				<div>
-					<dt>{copy.phone}</dt>
-					<dd>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : <span class="badge">{tr('tba')}</span>}</dd>
-				</div>
+				{/* Sem número confirmado, a linha do telefone não aparece */}
+				{
+					site.phone && (
+						<div>
+							<dt>{copy.phone}</dt>
+							<dd>
+								<a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+							</dd>
+						</div>
+					)
+				}
 				<div>
 					<dt>{copy.host}</dt>
-					<dd><a href={site.host.url} rel="noopener">{site.host.name}<span class="visually-hidden"> {tr('external')}</span></a></dd>
+					<dd>
+						<a href={site.host.url} rel="noopener">
+							{site.host.name}
+							<span class="visually-hidden"> {tr('external')}</span>
+						</a>
+					</dd>
 				</div>
 			</dl>
-			{!site.email && <p class="muted">{copy.hostNote}</p>}
 		</section>
 
-		<nav class="col stack" aria-labelledby="faq-h">
-			<h2 id="faq-h">{copy.faq}</h2>
+		<nav class="col" aria-labelledby="faq-h">
+			<h2 id="faq-h">{copy.before}</h2>
+			<p class="muted">{copy.beforeText}</p>
 			<ul role="list">
 				{
 					shortcuts.map((key) => (
@@ -78,8 +95,21 @@ const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
 		border-block-start: 2px solid var(--c-text);
 	}
 
+	.col > * + * {
+		margin-block-start: var(--s-4);
+	}
+
 	h2 {
 		font-size: var(--fs-1);
+	}
+
+	/* O email é o facto principal da página */
+	.email {
+		font-size: var(--fs-2);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		overflow-wrap: anywhere;
 	}
 
 	.org {
@@ -93,29 +123,20 @@ const shortcuts: RouteKey[] = ['about', 'cfp', 'dates', 'venue'];
 
 	.channels div {
 		display: flex;
-		gap: var(--s-4);
+		flex-wrap: wrap;
+		gap: var(--s-1) var(--s-4);
 		align-items: baseline;
 	}
 
 	.channels dt {
-		min-width: 5rem;
+		min-width: 9rem;
 		color: var(--c-text-muted);
 	}
 
 	.channels dd {
 		margin: 0;
-	}
-
-	.email {
-		font-size: var(--fs-2);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
+		min-width: 0;
 		overflow-wrap: anywhere;
-	}
-
-	address {
-		font-style: normal;
 	}
 
 	ul {

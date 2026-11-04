@@ -36,12 +36,27 @@ const copy = {
 		)
 	}
 	<p class="more"><a href={localizePath('dates', lang)}>{tr('dates.all')}</a></p>
+	{
+		site.email && (
+			<p class="ask">
+				{lang === 'pt' ? 'Dúvidas:' : 'Questions:'} <a href={`mailto:${site.email}`}>{site.email}</a>
+			</p>
+		)
+	}
 </div>
 
 <style>
 	.next {
 		display: grid;
 		gap: var(--s-1);
+	}
+
+	.ask {
+		margin-block-start: var(--s-4);
+		padding-block-start: var(--s-4);
+		border-block-start: 1px solid var(--c-border);
+		font-size: var(--fs--1);
+		overflow-wrap: anywhere;
 	}
 
 	.deadline {

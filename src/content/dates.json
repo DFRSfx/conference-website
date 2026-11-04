@@ -8,7 +8,7 @@
 	{
 		"id": "submission",
 		"date": "2026-11-12",
-		"label": { "pt": "Submissão de trabalhos", "en": "Paper submission" },
+		"label": { "pt": "Prazo de submissão", "en": "Submission deadline" },
 		"tentative": true
 	},
 	{

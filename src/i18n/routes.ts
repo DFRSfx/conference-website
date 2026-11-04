@@ -32,14 +32,16 @@ export function localizePath(key: RouteKey, lang: Lang): string {
 export type NavGroup = { label: 'conference' | 'submissions' | 'participate'; items: RouteKey[] };
 export type NavEntry = RouteKey | NavGroup;
 
-// Menu principal: quatro entradas de topo. Grupos abrem com <details>; páginas soltas são links diretos.
-// Publicações, Normas de apresentação e Notícias ficam fora do menu até terem conteúdo
-// (as páginas existem e estão no sitemap; basta voltar a pô-las aqui).
+// Páginas ainda sem conteúdo confirmado: continuam a ser geradas (o seletor de língua e links diretos
+// funcionam), mas saem do menu e do sitemap e levam noindex. Quando tiverem conteúdo, retirar daqui
+// e voltar a pô-las no `nav`.
+export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>(['registration', 'program', 'news', 'publications', 'presentation']);
+
+// Menu principal: três grupos. Grupos abrem com <details>; páginas soltas são links diretos.
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
 	{ label: 'submissions', items: ['cfp', 'submission', 'dates'] },
-	'program',
-	{ label: 'participate', items: ['registration', 'venue', 'contact'] },
+	{ label: 'participate', items: ['venue', 'contact'] },
 ];
 
 // Ordem para navegação anterior/seguinte dentro do mesmo grupo

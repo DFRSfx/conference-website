@@ -15,9 +15,12 @@ const otherLang: Lang = lang === 'pt' ? 'en' : 'pt';
 const label = (key: RouteKey) => pageMeta[key].title[lang];
 const current = (key: RouteKey) => (key === routeKey ? 'page' : undefined);
 // Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
+// Na própria página da chamada, o botão aponta para o passo seguinte (as normas), não para si mesmo
 const cta = site.links.submit
 	? { href: site.links.submit, label: tr('cta.submit') }
-	: { href: localizePath('cfp', lang), label: pageMeta.cfp.title[lang] };
+	: routeKey === 'cfp'
+		? { href: localizePath('submission', lang), label: pageMeta.submission.title[lang] }
+		: { href: localizePath('cfp', lang), label: pageMeta.cfp.title[lang] };
 ---
 
 <header class="site-header">
@@ -70,7 +73,7 @@ const cta = site.links.submit
 				href={routeKey ? localizePath(routeKey, otherLang) : localizePath('home', otherLang)}
 				hreflang={otherLang}
 				lang={otherLang}
-				aria-label={tr('lang.switch')}>{otherLang.toUpperCase()}</a
+				>{otherLang.toUpperCase()}<span class="visually-hidden">, {tr('lang.switch')}</span></a
 			>
 			<a class="btn btn--primary cta" href={cta.href}>{cta.label}</a>
 		</div>
@@ -124,9 +127,10 @@ const cta = site.links.submit
 		const open = document.querySelector('.site-header details[open]');
 		if (open) { open.open = false; open.querySelector('summary').focus(); }
 	});
-	document.addEventListener('click', (e) => {
-		document.querySelectorAll('.site-header details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
-	});
+	// Fechar ao clicar fora ou quando o foco do teclado sai do menu (Tab depois do último item)
+	const closeOutside = (target) => document.querySelectorAll('.site-header details[open]').forEach((d) => { if (!d.contains(target)) d.open = false; });
+	document.addEventListener('click', (e) => closeOutside(e.target));
+	document.addEventListener('focusin', (e) => closeOutside(e.target));
 </script>
 
 <style>
@@ -139,11 +143,15 @@ const cta = site.links.submit
 		padding-block-start: env(safe-area-inset-top, 0px);
 	}
 
+	/* Quebra para uma segunda linha em vez de empurrar controlos para fora do ecrã
+	   (texto aumentado nas definições do browser, ecrãs muito estreitos) */
 	.bar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--s-4);
+		gap: var(--s-2) var(--s-4);
 		min-height: var(--header-h);
+		padding-block: var(--s-1);
 	}
 
 	.brand {
@@ -372,8 +380,11 @@ const cta = site.links.submit
 		border-block-end: 1px solid var(--c-border);
 	}
 
+	/* No painel o botão pode quebrar linha: com texto grande não alarga o painel para fora do ecrã */
 	.m-actions .btn {
 		flex: 1;
+		white-space: normal;
+		text-align: center;
 	}
 
 	@media (min-width: 40rem) {

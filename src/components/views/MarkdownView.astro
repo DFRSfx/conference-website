@@ -36,6 +36,13 @@ const hasAside = Astro.slots.has('aside');
 		gap: var(--s-7);
 	}
 
+	/* Em ecrãs estreitos, o painel (próxima data, contacto) vem antes do texto, não dois ecrãs abaixo */
+	@media (max-width: 59.99rem) {
+		.aside {
+			order: -1;
+		}
+	}
+
 	.prose > :global(h2:first-child) {
 		margin-block-start: 0;
 	}

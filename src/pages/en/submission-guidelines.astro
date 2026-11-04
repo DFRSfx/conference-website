@@ -1,8 +1,11 @@
 ---
 import MarkdownView from '../../components/views/MarkdownView.astro';
 import ActionCard from '../../components/ActionCard.astro';
+import Pending from '../../components/Pending.astro';
+import { submissionPending } from '../../config/pending';
 ---
 
 <MarkdownView routeKey="submission">
+	<Pending items={submissionPending} />
 	<ActionCard slot="aside" />
 </MarkdownView>

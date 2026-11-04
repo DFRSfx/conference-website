@@ -15,30 +15,30 @@ colors:
   ink-quiet: "#cbd5e1"
 typography:
   display:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, Atkinson fallback, system-ui, sans-serif"
     fontSize: "clamp(2.125rem, 1.3rem + 2.6vw, 3.5rem)"
     fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, Atkinson fallback, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 1.6rem + 1.3vw, 2.625rem)"
     fontWeight: 750
     lineHeight: 1.08
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, Atkinson fallback, system-ui, sans-serif"
     fontSize: "clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem)"
     fontWeight: 750
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, Atkinson fallback, system-ui, sans-serif"
     fontSize: "clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, Atkinson fallback, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 650
     lineHeight: 1.3
@@ -176,9 +176,11 @@ The system is flat. Depth comes from the alternation of band colours (paper, sla
 ### Named Rules
 **The Flat Page Rule.** Nothing on the page casts a shadow. If a card seems to need one, use a band colour or a rule instead.
 
+**The Dashed Is Undecided Rule.** The dashed outline is reserved for the Pending block: content that is not yet decided. Nothing confirmed ever gets a dashed edge.
+
 ## Shapes
 
-Small, consistent corners: 6px on controls (buttons, badges, the A–Z index, the logo plate) and 10px on surfaces (panels, photos, the carousel, topic blocks). Text blocks have no corners at all; they are opened by a 2px Ink Navy top rule or divided by 1px hairlines. Photos carry a 1px inner outline of black at 10% so they hold their edge on any ground. The timeline's conference marker is the only non-circular dot: a bar the length of the event.
+Small, consistent corners: 6px on controls (buttons, badges, the A–Z index, the logo plate) and 10px on surfaces (panels, photos, the carousel, topic blocks). Text blocks have no corners at all; they are opened by a 2px Ink Navy top rule or divided by 1px hairlines. Photos carry a 1px inner outline of black at 10% so they hold their edge on any ground. On the timeline, a multi-day event becomes a bar the length of the event; a single-day event (the current conference) stays a ring. The "Pendente" block is the one dashed outline in the system: a dashed 1px Slate Axis border marks content that is not yet decided.
 
 ## Components
 
@@ -193,7 +195,7 @@ Restrained and precise: flat, small radius, no shadow, every control at least 44
 - **Hover / Focus / Active:** hover only on fine pointers (`hover: hover` and `pointer: fine`); 3px focus outline in ISLA Crimson (tinted white on dark bands), offset 3px; `:active` scales to 0.96 over 160ms with a strong ease-out.
 
 ### Badges
-- **Now:** ISLA Crimson fill, tinted white label ("Próxima data", "Hoje").
+- **Now:** ISLA Crimson fill, tinted white label ("Próxima data", "Atualizado a 4 nov").
 - **Proposed:** transparent with a 1px Slate Axis ring and Slate Graphite label ("Proposta").
 - **Neutral:** Slate Mist fill with Ink Navy label ("A anunciar", "Concluído"); on Slate Mist bands it switches to a Rosy Paper fill so it stays visible.
 
@@ -205,15 +207,18 @@ Restrained and precise: flat, small radius, no shadow, every control at least 44
 - **Internal Padding:** 24px.
 
 ### Navigation
-- **Desktop (68rem and up):** four top-level entries (Conference, Submissions, Programme, Take part); groups open as native `<details>` panels (exclusive), with a 6px-radius item hover in Slate Mist and the current page in crimson. The current top-level item gets a 2px crimson underline. Language switch and the primary CTA sit on the right. The brand name stays visible at every width.
+- **Desktop (68rem and up):** three groups (Conference, Submissions, Take part); pages without confirmed content (Registration, Programme, News, Publications, Presentation guidelines) are left out of the menu and the sitemap and carry noindex until they have content; groups open as native `<details>` panels (exclusive), with a 6px-radius item hover in Slate Mist and the current page in crimson. The current top-level item gets a 2px crimson underline. Language switch ("EN"/"PT" with the full name as hidden text) and the primary CTA sit on the right; on the call-for-papers page the CTA points to the next step (submission guidelines) instead of itself. The bar wraps to a second line rather than clipping when text is enlarged. The brand name stays visible at every width.
 - **Mobile:** one `<details>` disclosure labelled "Menu" that becomes "Fechar/Close" when open; the primary CTA sits at the top of the panel, then the groups expanded as plain lists with graphite group headings.
 - Works without JavaScript; a ~0.4 KB inline script adds Escape and click-outside closing.
 
 ### Timeline (signature component)
-The conference calendar drawn to scale on a 2px Slate Axis line: done stretch in Ink Navy, today as a crimson line with a crimson "Hoje" badge, events as 14px rings (filled ink when done, crimson when next), labels alternating above and below. Horizontal from 52rem, vertical below. Proposed dates carry "(proposta)". The axis draws in on scroll with CSS scroll-driven animation where supported, and is static under reduced motion.
+The conference calendar drawn to scale on a 2px Slate Axis line: done stretch in Ink Navy, the build date as a crimson line with an "Atualizado a 4 nov" badge (never "Hoje", which would go stale between builds), events as 14px rings (filled ink when done, crimson when next), labels alternating above and below. Horizontal from 52rem, vertical below. Proposed dates carry "(proposta)". Where a detailed date list follows on the same page, the timeline is `aria-hidden` so screen readers do not hear the dates twice. The axis draws in on scroll with CSS scroll-driven animation where supported, and is static under reduced motion.
+
+### Pending block (signature component)
+The logbook's "still to be defined" entry: a 10px-radius block with a dashed 1px Slate Axis border, graphite text, a title with a neutral "A anunciar" badge, one row per pending item with the responsible organising team on the right, and the contact email at the end. One canonical list (submission guidelines); other pages link to it instead of repeating it.
 
 ### Photo carousel
-Native horizontal scroll-snap track with 10px corners and a bottom scrim caption (place or "illustrative" label plus photographer credit). A small script adds previous/next, a counter and a 6s autoplay that pauses on hover, focus or a visible pause button, and never runs under reduced motion.
+Native horizontal scroll-snap track with 10px corners and a bottom caption on an opaque ink scrim (place or "illustrative" label plus photographer credit), solid under the whole text block so it holds AA on bright photos. A small script adds previous/next, a counter (announced only on user action) and a 6s autoplay that pauses on hover, focus or a visible pause button, and never runs under reduced motion.
 
 ## Do's and Don'ts
 

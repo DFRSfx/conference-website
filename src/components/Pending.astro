@@ -1,0 +1,103 @@
+---
+// Bloco "Pendente": o que ainda não está definido, com a equipa responsável.
+// Contorno tracejado e texto em grafite: lê-se como provisório, ao contrário dos factos confirmados.
+import { getCollection } from 'astro:content';
+import { site } from '../config/site';
+import type { PendingItem } from '../config/pending';
+import { defaultLang, type Lang } from '../i18n/routes';
+
+interface Props {
+	items: PendingItem[];
+	id?: string;
+}
+
+const { items, id = 'pendente' } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const teams = new Map((await getCollection('teams')).map((team) => [team.id, team.data.name[lang]]));
+const copy = {
+	pt: { title: 'Ainda por definir', team: 'Equipa', questions: 'Dúvidas até lá:' },
+	en: { title: 'Still to be defined', team: 'Team', questions: 'Questions until then:' },
+}[lang];
+---
+
+<section class="pending" aria-labelledby={`${id}-h`}>
+	<h2 id={`${id}-h`}>{copy.title}</h2>
+	<ul role="list">
+		{
+			items.map((item) => (
+				<li>
+					<span class="what">{item.label[lang]}</span>
+					{item.team && teams.has(item.team) && (
+						<span class="who">
+							<span class="visually-hidden">, </span>
+							{copy.team} {teams.get(item.team)}
+						</span>
+					)}
+				</li>
+			))
+		}
+	</ul>
+	{
+		site.email && (
+			<p class="ask">
+				{copy.questions} <a href={`mailto:${site.email}`}>{site.email}</a>
+			</p>
+		)
+	}
+</section>
+
+<style>
+	.pending {
+		margin-block-start: var(--s-7);
+		padding: var(--s-5);
+		border: 1px dashed var(--c-rule-strong);
+		border-radius: var(--radius);
+		color: var(--c-text-muted);
+	}
+
+	h2 {
+		margin: 0 0 var(--s-3);
+		font-size: var(--fs-1);
+		color: var(--c-text);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+		min-width: 0;
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	li {
+		display: grid;
+		gap: var(--s-1) var(--s-5);
+		padding-block: var(--s-3);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.what {
+		color: var(--c-text);
+	}
+
+	.who {
+		font-size: var(--fs--1);
+	}
+
+	.ask {
+		margin-block-start: var(--s-4);
+		overflow-wrap: anywhere;
+	}
+
+	@media (min-width: 40rem) {
+		li {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: baseline;
+		}
+
+		.who {
+			text-align: end;
+		}
+	}
+</style>
