@@ -11,7 +11,6 @@ interface Props {
 
 const { lang, routeKey } = Astro.props;
 const tr = t(lang);
-const otherLang: Lang = lang === 'pt' ? 'en' : 'pt';
 const label = (key: RouteKey) => pageMeta[key].title[lang];
 const current = (key: RouteKey) => (key === routeKey ? 'page' : undefined);
 // Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
@@ -21,6 +20,9 @@ const cta = site.links.submit
 	: routeKey === 'cfp'
 		? { href: localizePath('submission', lang), label: pageMeta.submission.title[lang] }
 		: { href: localizePath('cfp', lang), label: pageMeta.cfp.title[lang] };
+
+const targetPath = (targetLang: Lang) =>
+	routeKey ? localizePath(routeKey, targetLang) : localizePath('home', targetLang);
 ---
 
 <header class="site-header">
@@ -68,13 +70,129 @@ const cta = site.links.submit
 		</nav>
 
 		<div class="actions">
-			<a
-				class="lang"
-				href={routeKey ? localizePath(routeKey, otherLang) : localizePath('home', otherLang)}
-				hreflang={otherLang}
-				lang={otherLang}
-				>{otherLang.toUpperCase()}<span class="visually-hidden">, {tr('lang.switch')}</span></a
-			>
+			<details class="lang-dropdown" name="lang-dropdown">
+				<summary
+					class="lang-btn h-9 inline-flex items-center gap-1.5 px-2.5 sm:px-3 text-xs font-semibold text-slate-700 hover:text-emerald-800 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-lg shadow-2xs transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+					aria-label="Select language"
+				>
+					<span class="inline-flex items-center gap-1.5">
+						<img
+							src={`https://portalcientifico.islagaia.pt/logo/flags/${lang}.svg`}
+							alt=""
+							aria-hidden="true"
+							class="w-4 h-3 rounded-xs object-cover shadow-2xs shrink-0"
+							width="16"
+							height="12"
+						/>
+						<span class="font-semibold tracking-wide">{lang.toUpperCase()}</span>
+					</span>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="12"
+						height="12"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="lang-chev text-slate-400 transition-transform duration-180 shrink-0"
+						aria-hidden="true"
+					>
+						<path d="m6 9 6 6 6-6"></path>
+					</svg>
+				</summary>
+
+				<ul class="dropdown-menu dropdown-menu-end shadow-xl border border-slate-200/90 rounded-xl p-1 bg-white absolute right-0 !left-auto mt-2 min-w-[160px] max-w-[calc(100vw-24px)] z-50 list-none origin-top-right" role="list">
+					<li>
+						<a
+							class:list={[
+								'w-full flex items-center justify-between gap-3 px-3 py-2 text-xs font-medium rounded-lg transition-colors',
+								lang === 'en'
+									? 'text-emerald-800 bg-emerald-50 font-semibold active'
+									: 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+							]}
+							href={targetPath('en')}
+							hreflang="en"
+							lang="en"
+							aria-current={lang === 'en' ? 'true' : undefined}
+						>
+							<span class="inline-flex items-center gap-2 shrink-0">
+								<img
+									src="https://portalcientifico.islagaia.pt/logo/flags/en.svg"
+									alt=""
+									aria-hidden="true"
+									class="w-4 h-3 rounded-xs object-cover shadow-2xs shrink-0"
+									width="16"
+									height="12"
+								/>
+								<span class="whitespace-nowrap">English</span>
+							</span>
+							{lang === 'en' && (
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="text-emerald-600 shrink-0 ml-auto"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+							)}
+						</a>
+					</li>
+					<li>
+						<a
+							class:list={[
+								'w-full flex items-center justify-between gap-3 px-3 py-2 text-xs font-medium rounded-lg transition-colors',
+								lang === 'pt'
+									? 'text-emerald-800 bg-emerald-50 font-semibold active'
+									: 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+							]}
+							href={targetPath('pt')}
+							hreflang="pt"
+							lang="pt"
+							aria-current={lang === 'pt' ? 'true' : undefined}
+						>
+							<span class="inline-flex items-center gap-2 shrink-0">
+								<img
+									src="https://portalcientifico.islagaia.pt/logo/flags/pt.svg"
+									alt=""
+									aria-hidden="true"
+									class="w-4 h-3 rounded-xs object-cover shadow-2xs shrink-0"
+									width="16"
+									height="12"
+								/>
+								<span class="whitespace-nowrap">Português</span>
+							</span>
+							{lang === 'pt' && (
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="text-emerald-600 shrink-0 ml-auto"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+							)}
+						</a>
+					</li>
+				</ul>
+			</details>
+
 			<a class="btn btn--primary cta" href={cta.href}>{cta.label}</a>
 		</div>
 
@@ -283,21 +401,147 @@ const cta = site.links.submit
 		gap: var(--s-2);
 	}
 
-	.lang {
-		display: grid;
-		place-items: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
-		font-weight: 650;
-		font-size: var(--fs--1);
-		color: var(--c-text-muted);
-		text-decoration: none;
+	/* ---------- Language Switcher (Portal Científico ISLA Gaia style) ---------- */
+	.lang-dropdown {
+		position: relative;
+		flex-shrink: 0;
 	}
 
-	@media (hover: hover) and (pointer: fine) {
-		.lang:hover {
-			color: var(--c-text);
+	.lang-btn {
+		height: 2.25rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding-inline: 0.625rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #334155;
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 0.5rem;
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+		transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+		cursor: pointer;
+		user-select: none;
+		outline: none;
+	}
+
+	@media (min-width: 40rem) {
+		.lang-btn {
+			padding-inline: 0.75rem;
 		}
+	}
+
+	.lang-btn:hover {
+		color: #065f46;
+		background-color: #f8fafc;
+		border-color: #cbd5e1;
+	}
+
+	.lang-btn:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.2);
+	}
+
+	.lang-btn .inline-flex {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.lang-btn .tracking-wide {
+		letter-spacing: 0.025em;
+	}
+
+	.lang-btn img,
+	.lang-dropdown img {
+		width: 1rem;
+		height: 0.75rem;
+		border-radius: 2px;
+		object-fit: cover;
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+		flex-shrink: 0;
+		display: block;
+	}
+
+	.lang-chev {
+		color: #94a3b8;
+		transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+		flex-shrink: 0;
+	}
+
+	.lang-dropdown[open] .lang-chev {
+		transform: rotate(180deg);
+	}
+
+	.lang-dropdown .dropdown-menu {
+		position: absolute;
+		right: 0;
+		left: auto !important;
+		top: calc(100% + 0.5rem);
+		min-width: 10rem;
+		max-width: calc(100vw - 1.5rem);
+		padding: 0.25rem;
+		background: #ffffff;
+		border: 1px solid rgba(226, 232, 240, 0.9);
+		border-radius: 0.75rem;
+		box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+		z-index: 50;
+		list-style: none;
+		margin: 0;
+		transform-origin: top right;
+		transition: opacity 150ms ease-out, transform 150ms ease-out;
+
+		@starting-style {
+			opacity: 0;
+			transform: scale(0.95) translateY(-0.25rem);
+		}
+	}
+
+	.lang-dropdown .dropdown-menu a {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.75rem;
+		border-radius: 0.5rem;
+		text-decoration: none;
+		transition: color 150ms ease, background-color 150ms ease;
+		box-sizing: border-box;
+	}
+
+	.lang-dropdown .dropdown-menu a.active {
+		color: #065f46;
+		background-color: #ecfdf5;
+		font-weight: 600;
+	}
+
+	.lang-dropdown .dropdown-menu a:not(.active) {
+		color: #334155;
+		font-weight: 500;
+	}
+
+	.lang-dropdown .dropdown-menu a:not(.active):hover {
+		background-color: #f8fafc;
+		color: #065f46;
+	}
+
+	.lang-dropdown .dropdown-menu .inline-flex {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.lang-dropdown .dropdown-menu .whitespace-nowrap {
+		white-space: nowrap;
+	}
+
+	.lang-dropdown .dropdown-menu svg {
+		color: #059669;
+		margin-left: auto;
+		flex-shrink: 0;
 	}
 
 	.cta {
@@ -407,5 +651,4 @@ const cta = site.links.submit
 			margin-inline-end: 0;
 		}
 	}
-
 </style>
