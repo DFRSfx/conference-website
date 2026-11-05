@@ -1,11 +1,7 @@
-/* Hallmark · checked: 2026-10-30 · genre: editorial (inferred: academic conference)
- * floor: 0 FAIL · fixed: 8 (7a, 7b, 19, 20, 34, 38iii, 48, 50) · structural: 2 printed (8, 42)
- * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 26b · the site has no form and no disabled control · ISCCT2026 pages only link out; nothing here can be disabled */
-/* Hallmark · dismissed F4 · the second hero action is btn--secondary, an outlined button · only the call for papers is filled */
-/* Hallmark · dismissed F2 · the matches are JavaScript spread operators in CommitteesView · no prose on the ISCCT2026 pages uses three periods */
-/* Hallmark · dismissed 28a · the flagged image is the ISLA Gaia logo in the footer, below every page's content · the LCP on each page is the hero photo or the heading */
-/* Hallmark · dismissed 74 · the slate greys are taken from the ISLA Gaia campus site the user named as reference · they pair with the ISLA crimson */
+/* ISCCT2026 - Conferência Internacional ISLA Gaia
+ * Identidade Oficial: DIN (Light, Regular, Medium, Bold, Black)
+ * Cores do Manual de Normas: PANTONE 505 C (100% e 40%) e PANTONE Black C (90% e 45%)
+ */
 @import './tokens.css';
 
 /* ---------- Reset mínimo ---------- */
@@ -20,9 +16,9 @@
 }
 
 html {
-	-webkit-text-size-adjust: 100%; /* sem inflação de texto em landscape, sem bloquear o zoom do utilizador */
+	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
-	-webkit-tap-highlight-color: transparent; /* sem flash cinzento ao tocar; o feedback é o :active de cada controlo */
+	-webkit-tap-highlight-color: transparent;
 	scroll-padding-top: calc(var(--header-h) + var(--s-4));
 	overflow-x: clip;
 }
@@ -43,8 +39,8 @@ body {
 	font-family: var(--font-sans);
 	font-size: var(--fs-0);
 	line-height: var(--lh-base);
-	font-optical-sizing: auto;
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 main {
@@ -74,23 +70,32 @@ h4 {
 	text-wrap: balance;
 	overflow-wrap: break-word;
 	min-width: 0;
-	font-weight: 750;
-	letter-spacing: -0.02em;
+	color: var(--c-text-strong);
 }
 
 h1 {
 	font-size: var(--fs-4);
-	letter-spacing: -0.03em;
+	font-weight: 900; /* DIN Black */
+	letter-spacing: -0.025em;
 }
 
 h2 {
 	font-size: var(--fs-3);
+	font-weight: 700; /* DIN Bold */
+	letter-spacing: -0.015em;
 }
 
 h3 {
 	font-size: var(--fs-1);
 	line-height: var(--lh-snug);
-	letter-spacing: -0.01em;
+	font-weight: 500; /* DIN Medium */
+	letter-spacing: -0.005em;
+}
+
+h4 {
+	font-size: var(--fs-0);
+	line-height: var(--lh-snug);
+	font-weight: 500; /* DIN Medium */
 }
 
 p,
@@ -102,11 +107,12 @@ a {
 	color: var(--c-primary);
 	text-underline-offset: 0.2em;
 	text-decoration-thickness: 1px;
-	transition: text-decoration-color 150ms ease;
+	transition: text-decoration-color 150ms ease, color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	a:hover {
+		color: var(--c-primary-hover);
 		text-decoration-thickness: 2px;
 	}
 }
@@ -188,7 +194,7 @@ table {
 	padding: var(--s-2) var(--s-5);
 	border-radius: var(--radius-sm);
 	border: 1.5px solid transparent;
-	font-weight: 650;
+	font-weight: 500; /* DIN Medium */
 	text-decoration: none;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -202,8 +208,6 @@ table {
 	transform: scale(0.96);
 }
 
-/* Controlos no toque: clique imediato (sem atraso de double-tap) e sem selecionar o rótulo num toque longo.
-   Só em controlos; o texto de conteúdo continua selecionável. */
 a,
 button,
 summary,
@@ -219,7 +223,6 @@ summary,
 	-webkit-touch-callout: none;
 }
 
-/* Contorno subtil nas fotografias: profundidade consistente sobre qualquer fundo */
 .photo-outline img {
 	outline: 1px solid var(--c-image-outline);
 	outline-offset: -1px;
@@ -237,15 +240,15 @@ summary,
 
 @media (hover: hover) and (pointer: fine) {
 	.btn--primary:hover {
-		background: color-mix(in oklab, var(--c-primary), var(--c-text) 22%);
+		background: var(--c-primary-hover);
 	}
 
 	.btn--secondary:hover {
 		border-color: var(--c-text);
+		background-color: var(--c-primary-soft);
 	}
 }
 
-/* Painel: superfície tingida, sem sombra. Usar com moderação. */
 .panel {
 	background: var(--c-surface);
 	border-radius: var(--radius);
@@ -257,7 +260,7 @@ summary,
 	padding: 0.05em 0.55em;
 	border-radius: var(--radius-sm);
 	font-size: var(--fs--1);
-	font-weight: 650;
+	font-weight: 500; /* DIN Medium */
 	background: var(--c-surface);
 	color: var(--c-text);
 }
@@ -267,14 +270,12 @@ summary,
 	color: var(--c-on-marker);
 }
 
-/* Data proposta: contorno em vez de preenchimento, lê-se como provisória */
 .badge--tentative {
 	background: transparent;
 	box-shadow: inset 0 0 0 1px var(--c-rule-strong);
 	color: var(--c-text-muted);
 }
 
-/* Título de secção: título à esquerda, ligação à direita na mesma linha */
 .section-head {
 	display: flex;
 	flex-wrap: wrap;
@@ -295,11 +296,13 @@ summary,
 
 .prose h2 {
 	font-size: var(--fs-2);
+	font-weight: 700;
 	margin-block-start: var(--s-7);
 }
 
 .prose h3 {
 	margin-block-start: var(--s-6);
+	font-weight: 500;
 }
 
 .prose ul,
@@ -323,6 +326,7 @@ summary,
 	padding: var(--s-4) var(--s-5);
 	background: var(--c-surface);
 	border-radius: var(--radius);
+	border-inline-start: 3px solid var(--c-accent);
 }
 
 .table-wrap {
@@ -339,7 +343,7 @@ summary,
 
 .table-wrap thead th {
 	font-size: var(--fs--1);
-	font-weight: 650;
+	font-weight: 500;
 	color: var(--c-text-muted);
 	border-block-end-color: var(--c-rule-strong);
 }
