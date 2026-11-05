@@ -1,4 +1,5 @@
 ---
+import '../styles/tokens.css';
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
@@ -38,45 +39,16 @@ const tr = t(lang);
 			@font-face { font-family: 'DIN fallback'; src: local('Tahoma'), local('Verdana'), local('Arial'); size-adjust: 100%; }
 		</style>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="sitemap" href="/sitemap.xml" />
-		<meta name="generator" content={Astro.generator} />
-		<SEO lang={lang} title={title} description={description} routeKey={routeKey} ogImage={ogImage} noindex={noindex} />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<SEO {lang} {routeKey} {title} {description} {ogImage} {noindex} />
 		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">{tr('skip')}</a>
-		<Header lang={lang} routeKey={routeKey} />
-		<main id="main" tabindex="-1">
+		<Header {lang} {routeKey} />
+		<main id="main">
 			<slot />
 		</main>
-		<Footer lang={lang} routeKey={routeKey} />
+		<Footer {lang} {routeKey} />
 	</body>
 </html>
-
-<style is:global>
-	/* Sem scroll horizontal acidental em mobile (clip, não hidden: não cria contexto de scroll) */
-	html,
-	body {
-		overflow-x: clip;
-	}
-</style>
-
-<style>
-	.skip-link {
-		position: absolute;
-		inset-inline-start: var(--s-4);
-		inset-block-start: var(--s-2);
-		z-index: 100;
-		padding: var(--s-2) var(--s-4);
-		background: var(--c-primary);
-		color: var(--c-on-primary);
-		border-radius: var(--radius);
-		font-weight: 500;
-		transform: translateY(-200%);
-	}
-
-	.skip-link:focus {
-		transform: none;
-	}
-</style>
