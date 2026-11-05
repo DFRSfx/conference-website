@@ -44,6 +44,8 @@ export const nav: NavEntry[] = [
 	{ label: 'participate', items: ['venue', 'contact'] },
 ];
 
+export const footerGroups: NavGroup[] = nav.filter((e): e is NavGroup => typeof e !== 'string');
+
 // Ordem para navegação anterior/seguinte dentro do mesmo grupo
 export function siblings(key: RouteKey): RouteKey[] {
 	for (const entry of nav) {

@@ -1,7 +1,7 @@
 ---
 // Cronograma da conferência num eixo temporal à escala (como um diagrama de Gantt de um plano de investigação).
 // Horizontal em ecrãs largos, vertical em mobile: a mesma marcação, posição via --pos.
-// "Hoje" é a data do build — publicar diariamente para o marcador avançar.
+// Animação rica com GSAP + ScrollTrigger no slide down / scroll into view.
 import type { Lang } from '../i18n/routes';
 import { formatDate, t } from '../i18n/ui';
 import { getDates } from '../lib/content';
@@ -89,6 +89,156 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 	</ol>
 </div>
 
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	function setupTimelineAnimations() {
+		// Respeita preferência do utilizador para redução de movimento
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			return;
+		}
+
+		const timelines = document.querySelectorAll<HTMLElement>('.tl');
+		timelines.forEach((tlElement) => {
+			// Evita inicialização repetida
+			if (tlElement.dataset.gsapInitialized === 'true') return;
+			tlElement.dataset.gsapInitialized = 'true';
+
+			const axis = tlElement.querySelector<HTMLElement>('.axis');
+			const axisDone = tlElement.querySelector<HTMLElement>('.axis-done');
+			const ticks = tlElement.querySelectorAll<HTMLElement>('.tick');
+			const events = tlElement.querySelectorAll<HTMLElement>('.event');
+			const today = tlElement.querySelector<HTMLElement>('.today');
+
+			const isMobile = window.innerWidth < 832;
+
+			// Cria Master Timeline com ScrollTrigger (acionado no scroll down)
+			const masterTl = gsap.timeline({
+				scrollTrigger: {
+					trigger: tlElement,
+					start: 'top 82%',
+					once: true,
+				},
+			});
+
+			// 1. O eixo desenha-se fluidamente com curva física suave
+			if (axis) {
+				masterTl.fromTo(
+					axis,
+					{
+						scaleX: isMobile ? 1 : 0,
+						scaleY: isMobile ? 0 : 1,
+						transformOrigin: isMobile ? 'top center' : 'left center',
+						opacity: 0.3,
+					},
+					{
+						scaleX: 1,
+						scaleY: 1,
+						opacity: 1,
+						duration: 0.9,
+						ease: 'power3.out',
+					}
+				);
+			}
+
+			// 2. A barra de progresso percorrida desenha-se
+			if (axisDone) {
+				masterTl.fromTo(
+					axisDone,
+					{
+						scaleX: isMobile ? 1 : 0,
+						scaleY: isMobile ? 0 : 1,
+						transformOrigin: isMobile ? 'top center' : 'left center',
+						opacity: 0,
+					},
+					{
+						scaleX: 1,
+						scaleY: 1,
+						opacity: 1,
+						duration: 0.7,
+						ease: 'power2.out',
+					},
+					'-=0.5'
+				);
+			}
+
+			// 3. Os marcadores de meses/ticks entram sequencialmente
+			if (ticks.length > 0) {
+				masterTl.fromTo(
+					ticks,
+					{ opacity: 0, y: isMobile ? 0 : 8 },
+					{ opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+					'-=0.5'
+				);
+			}
+
+			// 4. Cada evento floresce com mola orgânica (mark) e faz slide down no texto (label)
+			events.forEach((ev, idx) => {
+				const mark = ev.querySelector<HTMLElement>('.mark');
+				const label = ev.querySelector<HTMLElement>('.label');
+				const isFlipped = ev.classList.contains('flip');
+
+				const evTl = gsap.timeline();
+
+				if (mark) {
+					evTl.fromTo(
+						mark,
+						{ scale: 0, opacity: 0 },
+						{ scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' }
+					);
+				}
+
+				if (label) {
+					// Slide down / slide in dependendo da orientação
+					const slideOffsetY = isMobile ? 10 : isFlipped ? 18 : -18;
+					evTl.fromTo(
+						label,
+						{
+							opacity: 0,
+							y: slideOffsetY,
+						},
+						{
+							opacity: 1,
+							y: 0,
+							duration: 0.55,
+							ease: 'power3.out',
+						},
+						'-=0.35'
+					);
+				}
+
+				masterTl.add(evTl, `-=${idx === 0 ? 0.35 : 0.4}`);
+			});
+
+			// 5. O indicador "Hoje / Atualizado a" faz slide down elegante do topo com leve bounce
+			if (today) {
+				masterTl.fromTo(
+					today,
+					{ opacity: 0, y: -24, scale: 0.9 },
+					{
+						opacity: 1,
+						y: 0,
+						scale: 1,
+						duration: 0.6,
+						ease: 'back.out(1.6)',
+					},
+					'-=0.3'
+				);
+			}
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', setupTimelineAnimations);
+	} else {
+		setupTimelineAnimations();
+	}
+	document.addEventListener('astro:page-load', setupTimelineAnimations);
+</script>
+
 <style>
 	/* ---------- Comum ---------- */
 	.tl {
@@ -105,17 +255,20 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		position: absolute;
 		background: var(--c-rule-strong);
 		transform-origin: 0 0;
+		will-change: transform, opacity;
 	}
 
 	.axis-done {
 		position: absolute;
 		background: var(--c-text);
+		will-change: transform, opacity;
 	}
 
 	.tick {
 		position: absolute;
 		color: var(--c-text-muted);
 		font-size: var(--fs--1);
+		letter-spacing: 0.02em;
 	}
 
 	.tick span::first-letter {
@@ -125,6 +278,7 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 	.event {
 		position: absolute;
 		z-index: 2;
+		transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	.mark {
@@ -134,6 +288,8 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		border-radius: 50%;
 		background: var(--c-bg);
 		border: 2px solid var(--c-text);
+		transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.34, 1.4, 0.64, 1);
+		will-change: transform, opacity;
 	}
 
 	.done .mark {
@@ -161,17 +317,19 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		width: 11.5rem;
 		line-height: var(--lh-snug);
 		background: var(--c-bg); /* a linha "hoje" passa por trás do texto */
+		will-change: transform, opacity;
 	}
 
 	.when {
-		font-weight: 750;
+		font-weight: 700;
 		font-size: var(--fs-1);
 		font-variant-numeric: tabular-nums;
-		letter-spacing: -0.01em;
+		letter-spacing: 0.015em;
 	}
 
 	.what {
 		color: var(--c-text-muted);
+		letter-spacing: 0.01em;
 	}
 
 	.tentative {
@@ -182,7 +340,7 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 
 	.next .what {
 		color: var(--c-text);
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.done .when,
@@ -191,12 +349,13 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 	}
 
 	.done .when {
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.today {
 		position: absolute;
 		z-index: 1;
+		will-change: transform, opacity;
 	}
 
 	.today::before {
@@ -208,46 +367,22 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 	.today .badge {
 		position: relative;
 		white-space: nowrap;
+		letter-spacing: 0.03em;
+		box-shadow: 0 4px 12px rgba(118, 33, 35, 0.2);
 	}
 
-	/* ---------- Animação de entrada: o eixo desenha-se, depois os marcos ---------- */
-	@media (prefers-reduced-motion: no-preference) {
-		.axis {
-			animation: draw 900ms var(--ease-in-out) both;
+	/* Micro-interação em hover nos eventos */
+	@media (hover: hover) and (pointer: fine) {
+		.event:hover {
+			z-index: 10;
 		}
 
-		.event,
-		.today {
-			animation: appear 400ms var(--ease-out) both;
-			animation-delay: calc(500ms + var(--i, 5) * 60ms);
+		.event:hover .mark {
+			box-shadow: 0 0 0 5px rgba(118, 33, 35, 0.15);
 		}
 
-		/* O cronograma está abaixo da dobra: com scroll-driven animations o eixo desenha-se quando entra
-		   no ecrã, em vez de no carregamento (quando ninguém o vê). Só transform/opacity, fora da main thread.
-		   Sem suporte, fica a versão por tempo acima. */
-		@supports (animation-timeline: view()) {
-			.axis,
-			.event,
-			.today {
-				animation-timeline: view();
-				animation-delay: 0s;
-			}
-
-			.axis {
-				animation-range: entry 10% cover 40%;
-			}
-
-			.event,
-			.today {
-				animation-range: entry calc(25% + var(--i, 5) * 4%) cover 45%;
-			}
-		}
-	}
-
-	@keyframes appear {
-		from {
-			opacity: 0;
-			translate: 0 6px;
+		.event:hover .when {
+			color: var(--c-primary);
 		}
 	}
 
@@ -312,12 +447,6 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		inset-block-start: 50%;
 		width: 3rem;
 		height: 2px;
-	}
-
-	@keyframes draw {
-		from {
-			scale: 1 0;
-		}
 	}
 
 	/* ---------- Horizontal ---------- */
@@ -414,12 +543,6 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 			width: 2px;
 			height: 7.1rem;
 			translate: -50% 0;
-		}
-
-		@keyframes draw {
-			from {
-				scale: 0 1;
-			}
 		}
 	}
 </style>

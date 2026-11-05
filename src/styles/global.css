@@ -1,10 +1,5 @@
-/* ISCCT2026 - Conferência Internacional ISLA Gaia
- * Identidade Oficial: DIN (Light, Regular, Medium, Bold, Black)
- * Cores do Manual de Normas: PANTONE 505 C (100% e 40%) e PANTONE Black C (90% e 45%)
- */
-@import './tokens.css';
+/* Resets mínimos e tipografia global. Cores e espaçamentos vêm de tokens.css */
 
-/* ---------- Reset mínimo ---------- */
 *,
 *::before,
 *::after {
@@ -17,10 +12,12 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
-	text-size-adjust: 100%;
-	-webkit-tap-highlight-color: transparent;
-	scroll-padding-top: calc(var(--header-h) + var(--s-4));
-	overflow-x: clip;
+	tab-size: 4;
+}
+
+/* Ancoragem de cabeçalho fixo: o scroll salta para o título deixando espaço acima */
+:target {
+	scroll-margin-block-start: calc(var(--header-h) + var(--s-4));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -30,8 +27,7 @@ html {
 }
 
 body {
-	overflow-x: clip;
-	min-height: 100dvh;
+	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 	background: var(--c-bg);
@@ -39,6 +35,7 @@ body {
 	font-family: var(--font-sans);
 	font-size: var(--fs-0);
 	line-height: var(--lh-base);
+	letter-spacing: 0.015em;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -73,41 +70,63 @@ h4 {
 	color: var(--c-text-strong);
 }
 
+.band--ink h1,
+.band--ink h2,
+.band--ink h3,
+.band--ink h4,
+.band--ink .h-loud,
+.band--ink .h-quiet,
+.band--crimson h1,
+.band--crimson h2,
+.band--crimson h3,
+.band--crimson h4,
+.band--crimson .h-loud,
+.band--crimson .h-quiet,
+.site-footer h1,
+.site-footer h2,
+.site-footer h3,
+.site-footer h4 {
+	color: inherit;
+}
+
 h1 {
 	font-size: var(--fs-4);
 	font-weight: 900; /* DIN Black */
-	letter-spacing: -0.025em;
+	letter-spacing: 0.025em;
 }
 
 h2 {
 	font-size: var(--fs-3);
 	font-weight: 700; /* DIN Bold */
-	letter-spacing: -0.015em;
+	letter-spacing: 0.02em;
 }
 
 h3 {
 	font-size: var(--fs-1);
 	line-height: var(--lh-snug);
 	font-weight: 500; /* DIN Medium */
-	letter-spacing: -0.005em;
+	letter-spacing: 0.015em;
 }
 
 h4 {
 	font-size: var(--fs-0);
 	line-height: var(--lh-snug);
 	font-weight: 500; /* DIN Medium */
+	letter-spacing: 0.015em;
 }
 
 p,
 li {
 	text-wrap: pretty;
+	letter-spacing: 0.01em;
 }
 
 a {
 	color: var(--c-primary);
+	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	text-decoration-thickness: 1px;
-	transition: text-decoration-color 150ms ease, color 150ms ease;
+	transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -118,114 +137,114 @@ a {
 }
 
 :focus-visible {
-	outline: 3px solid var(--c-focus);
+	outline: 2px solid var(--c-focus);
 	outline-offset: 3px;
-	border-radius: var(--radius-sm);
 }
 
-main:focus {
-	outline: none;
-}
-
-table {
-	border-collapse: collapse;
-	width: 100%;
-}
-
-::selection {
-	background: var(--c-marker);
-	color: var(--c-on-marker);
-}
-
+/* Redução de movimento pedida no SO: desliga transições longas */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
-		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }
 
-/* ---------- Primitivas de layout ---------- */
+/* ---------- Primitivas de composição ---------- */
+
 .container {
-	width: min(100% - 2 * var(--gutter), var(--container));
+	width: 100%;
+	max-width: var(--max-w);
 	margin-inline: auto;
+	padding-inline: var(--gutter);
 }
 
+/* Stack: espaçamento vertical uniforme entre filhos diretos */
 .stack > * + * {
-	margin-block-start: var(--stack-space, var(--s-4));
+	margin-block-start: var(--space, var(--s-5));
 }
 
+/* Cluster: itens em linha que quebram com espaçamento regular */
 .cluster {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--cluster-space, var(--s-3));
+	gap: var(--space, var(--s-3));
 	align-items: center;
 }
 
-.grid {
-	display: grid;
-	gap: var(--grid-space, var(--s-6));
-	grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
-}
-
-.muted {
-	color: var(--c-text-muted);
-}
-
+/* Esconder visualmente mas manter acessível a leitores de ecrã */
 .visually-hidden {
-	clip: rect(0 0 0 0);
-	clip-path: inset(50%);
-	height: 1px;
-	overflow: hidden;
-	position: absolute;
-	white-space: nowrap;
-	width: 1px;
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
 }
 
-/* ---------- Componentes base ---------- */
+/* Skip link: primeiro elemento a receber foco por teclado */
+.skip-link {
+	position: absolute;
+	inset-block-start: var(--s-2);
+	inset-inline-start: var(--s-2);
+	padding: var(--s-2) var(--s-4);
+	background: var(--c-primary);
+	color: var(--c-on-primary);
+	border-radius: var(--radius-sm);
+	z-index: 100;
+	transform: translateY(-200%);
+	transition: transform 150ms var(--ease-out);
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+/* Tabelas responsivas: scroll horizontal quando não couberem */
+.table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Botões e controlos ---------- */
+
 .btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: var(--s-2);
-	min-height: 2.75rem;
-	padding: var(--s-2) var(--s-5);
+	min-height: 2.75rem; /* Alvo tátil mínimo de 44px (WCAG 2.5.5) */
+	padding-inline: var(--s-5);
+	padding-block: var(--s-2);
 	border-radius: var(--radius-sm);
 	border: 1.5px solid transparent;
 	font-weight: 500; /* DIN Medium */
+	letter-spacing: 0.03em;
 	text-decoration: none;
 	line-height: 1.2;
 	white-space: nowrap;
+	cursor: pointer;
 	transition:
-		background-color 150ms ease,
-		border-color 150ms ease,
-		transform 160ms var(--ease-out);
+		background-color 150ms var(--ease-out),
+		border-color 150ms var(--ease-out),
+		color 150ms var(--ease-out),
+		transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn:active {
-	transform: scale(0.96);
-}
-
-a,
-button,
-summary,
-.btn {
-	touch-action: manipulation;
-}
-
-button,
-summary,
-.btn {
-	user-select: none;
-	-webkit-user-select: none;
-	-webkit-touch-callout: none;
-}
-
-.photo-outline img {
-	outline: 1px solid var(--c-image-outline);
-	outline-offset: -1px;
+	transform: scale(0.97);
 }
 
 .btn--primary {
@@ -233,34 +252,51 @@ summary,
 	color: var(--c-on-primary);
 }
 
+@media (hover: hover) and (pointer: fine) {
+	.btn--primary:hover {
+		background: var(--c-primary-hover);
+		color: var(--c-on-primary);
+		text-decoration: none;
+	}
+}
+
 .btn--secondary {
-	border-color: var(--c-rule-strong);
+	background: transparent;
+	color: var(--c-text);
+	border-color: var(--c-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn--secondary:hover {
+		background: var(--c-text);
+		color: var(--c-bg);
+		text-decoration: none;
+	}
+}
+
+.btn--subtle {
+	background: var(--c-surface);
 	color: var(--c-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.btn--primary:hover {
-		background: var(--c-primary-hover);
-	}
-
-	.btn--secondary:hover {
-		border-color: var(--c-text);
-		background-color: var(--c-primary-soft);
+	.btn--subtle:hover {
+		background: var(--c-surface-warm);
+		text-decoration: none;
 	}
 }
 
-.panel {
-	background: var(--c-surface);
-	border-radius: var(--radius);
-	padding: var(--s-5);
-}
-
+/* Badges de estado */
+summary,
 .badge {
-	display: inline-block;
-	padding: 0.05em 0.55em;
+	display: inline-flex;
+	align-items: center;
+	padding-inline: var(--s-2);
+	padding-block: 0.15rem;
 	border-radius: var(--radius-sm);
 	font-size: var(--fs--1);
 	font-weight: 500; /* DIN Medium */
+	letter-spacing: 0.04em;
 	background: var(--c-surface);
 	color: var(--c-text);
 }
@@ -271,21 +307,16 @@ summary,
 }
 
 .badge--tentative {
-	background: transparent;
-	box-shadow: inset 0 0 0 1px var(--c-rule-strong);
+	background: var(--c-surface-warm);
 	color: var(--c-text-muted);
 }
 
-.section-head {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: var(--s-2) var(--s-5);
-	margin-block-end: var(--s-6);
+.badge--closed {
+	background: var(--c-surface-warm);
+	color: var(--c-text-muted);
 }
 
-/* Texto longo vindo de Markdown */
+/* Artigos e prosa: leitura confortável com medida limitada */
 .prose {
 	max-width: var(--measure);
 }
@@ -297,12 +328,14 @@ summary,
 .prose h2 {
 	font-size: var(--fs-2);
 	font-weight: 700;
+	letter-spacing: 0.02em;
 	margin-block-start: var(--s-7);
 }
 
 .prose h3 {
 	margin-block-start: var(--s-6);
 	font-weight: 500;
+	letter-spacing: 0.015em;
 }
 
 .prose ul,
@@ -314,53 +347,46 @@ summary,
 	margin-block-start: var(--s-2);
 }
 
-.prose li::marker {
-	color: var(--c-text-muted);
-}
-
-.prose strong {
-	font-weight: 700;
+.prose hr {
+	border: 0;
+	border-block-start: 1px solid var(--c-border);
+	margin-block: var(--s-7);
 }
 
 .prose blockquote {
-	padding: var(--s-4) var(--s-5);
-	background: var(--c-surface);
-	border-radius: var(--radius);
-	border-inline-start: 3px solid var(--c-accent);
+	padding-inline-start: var(--s-4);
+	border-inline-start: 3px solid var(--c-rule-strong);
+	color: var(--c-text-muted);
 }
 
-.table-wrap {
-	overflow-x: auto;
+/* Contorno sutil em fotografias para manter o contraste quando encostam a fundos claros */
+.photo-outline {
+	position: relative;
 }
 
-.table-wrap th,
-.table-wrap td {
-	padding: var(--s-3) var(--s-4) var(--s-3) 0;
-	text-align: start;
-	border-block-end: 1px solid var(--c-border);
-	vertical-align: top;
+.photo-outline::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--c-image-outline);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+/* Cabeçalhos de secção com link "ver tudo" à direita */
+.section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--s-2) var(--s-4);
+	margin-block-end: var(--s-6);
 }
 
 .table-wrap thead th {
 	font-size: var(--fs--1);
 	font-weight: 500;
+	letter-spacing: 0.03em;
 	color: var(--c-text-muted);
 	border-block-end-color: var(--c-rule-strong);
-}
-
-@media print {
-	.site-header,
-	.site-footer,
-	.skip-link,
-	.page-pager {
-		display: none !important;
-	}
-
-	body {
-		font-size: 11pt;
-	}
-
-	a {
-		color: inherit;
-	}
 }

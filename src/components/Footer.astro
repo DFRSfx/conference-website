@@ -1,52 +1,57 @@
 ---
+import Logo from './Logo.astro';
 import { site } from '../config/site';
-import { localizePath, type Lang, type RouteKey } from '../i18n/routes';
-import { formatRange, pageMeta, t } from '../i18n/ui';
+import { footerGroups, localizePath, type Lang, type RouteKey } from '../i18n/routes';
+import { pageMeta, t } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
 	routeKey?: RouteKey;
 }
 
-const { lang } = Astro.props;
+const { lang, routeKey } = Astro.props;
 const tr = t(lang);
-const quick: RouteKey[] = ['about', 'cfp', 'submission', 'dates', 'venue', 'contact'];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" role="contentinfo">
 	<div class="container grid-footer">
 		<div class="about">
-			<p class="name">{site.name}</p>
-			<p class="muted">{site.fullName[lang]}</p>
-			<p>
-				{formatRange(new Date(site.start), new Date(site.end), lang)}, {site.venue.name[lang]}, {site.city}
-			</p>
-			<a class="host-logo" href={site.host.url} rel="noopener">
-				<img src="/logos/isla-gaia.svg" alt={`${site.host.name} ${tr('external')}`} width="140" height="63" loading="lazy" decoding="async" />
+			<a class="brand" href={localizePath('home', lang)}>
+				<Logo size={40} onDark />
+				<span class="name">{site.name}</span>
 			</a>
+			<p class="muted small">{site.fullName[lang]}</p>
+			<p class="muted small">{site.city}</p>
 		</div>
 
-		<nav aria-labelledby="footer-links">
-			<h2 id="footer-links" class="f-heading">{tr('footer.links')}</h2>
-			<ul role="list">
-				{
-					quick.map((key) => (
-						<li>
-							<a href={localizePath(key, lang)}>{pageMeta[key].title[lang]}</a>
-						</li>
-					))
-				}
-			</ul>
-		</nav>
+		{
+			footerGroups.map((g) => (
+				<div>
+					<h2 class="f-heading">{tr(`nav.${g.label}`)}</h2>
+					<ul role="list">
+						{g.items.map((key) => {
+							const current = key === routeKey;
+							return (
+								<li>
+									<a href={localizePath(key, lang)} aria-current={current ? 'page' : undefined}>
+										{pageMeta[key].title[lang]}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</div>
+			))
+		}
 
-		<div>
-			<h2 class="f-heading">{tr('footer.contact')}</h2>
+		<div class="f-host">
+			<h2 class="f-heading">{lang === 'pt' ? 'Instituição de acolhimento' : 'Host institution'}</h2>
+			<p>
+				<a href={site.host.url} rel="noopener">{site.host.name}</a>
+			</p>
 			{
-				site.email ? (
-					<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-				) : (
+				site.coHost && (
 					<p>
-						{lang === 'pt' ? 'Contacto da organização a anunciar. Instituição anfitriã:' : 'Organisers’ contact to be announced. Host institution:'}{' '}
 						<a href={site.host.url} rel="noopener">{site.host.name}</a>
 					</p>
 				)
@@ -85,16 +90,18 @@ const quick: RouteKey[] = ['about', 'cfp', 'submission', 'dates', 'venue', 'cont
 	}
 
 	.name {
-		font-weight: 750;
+		font-weight: 700;
 		font-size: var(--fs-2);
-		letter-spacing: -0.02em;
+		letter-spacing: 0.02em;
 		line-height: var(--lh-tight);
+		color: var(--c-on-ink);
 	}
 
 	.f-heading {
 		font-size: var(--fs-0);
 		font-weight: 700;
-		letter-spacing: 0;
+		letter-spacing: 0.02em;
+		color: var(--c-on-ink);
 		margin-block-end: var(--s-3);
 	}
 
@@ -108,6 +115,7 @@ const quick: RouteKey[] = ['about', 'cfp', 'submission', 'dates', 'venue', 'cont
 	a {
 		color: var(--c-on-ink);
 		text-decoration-color: var(--c-on-ink-rule);
+		letter-spacing: 0.015em;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -118,27 +126,24 @@ const quick: RouteKey[] = ['about', 'cfp', 'submission', 'dates', 'venue', 'cont
 
 	.small {
 		font-size: var(--fs--1);
-		margin-block-start: var(--s-2);
-	}
-
-	/* O logótipo do ISLA tem texto escuro: vai numa placa clara para ler bem sobre a tinta */
-	.host-logo {
-		display: inline-block;
-		margin-block-start: var(--s-4);
-		padding: var(--s-2) var(--s-3);
-		background: var(--c-on-ink);
-		border-radius: var(--radius-sm);
-		line-height: 0;
-	}
-
-	.host-logo img {
-		width: 140px;
-		height: auto;
+		letter-spacing: 0.01em;
 	}
 
 	.legal {
 		margin-block-start: var(--s-7);
-		padding-block-start: var(--s-4);
+		padding-block-start: var(--s-5);
 		border-block-start: 1px solid var(--c-on-ink-rule);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-3);
+		text-decoration: none;
+		color: var(--c-on-ink);
+	}
+
+	.brand:hover {
+		text-decoration: none;
 	}
 </style>
