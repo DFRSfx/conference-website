@@ -30,11 +30,15 @@ const tr = t(lang);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 		<meta name="color-scheme" content="light" />
-		<meta name="theme-color" content="#a50624" />
+		<meta name="theme-color" content="#0d1b2a" />
 		<link rel="preload" href="/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
 		<script is:inline>document.documentElement.classList.add('js');</script>
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+		<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<SEO {lang} {routeKey} {title} {description} {ogImage} {noindex} />
 		<slot name="head" />
 	</head>

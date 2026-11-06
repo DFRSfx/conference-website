@@ -13,6 +13,11 @@ const tr = t(lang);
 const { lead } = await getPage('cfp', lang);
 const deadline = (await getDates()).find((d) => d.id === 'submission');
 
+const poster = {
+	pt: { title: 'Cartaz', text: 'O cartaz da chamada de trabalhos, para partilhar com quem possa submeter.', open: 'Ver em tamanho real', download: 'Descarregar cartaz', alt: 'Cartaz da ISCCT: Call for Papers, sobre fundo azul-marinho com uma rede de hexágonos' },
+	en: { title: 'Poster', text: 'The call for papers poster, to share with anyone who may submit.', open: 'View full size', download: 'Download poster', alt: 'ISCCT poster: Call for Papers, on a navy background with a hexagon network' },
+}[lang];
+
 const help = {
 	pt: { title: 'Ainda tens dúvidas?', faq: 'Perguntas frequentes', mail: 'Escrever à organização', ics: 'Prazos no calendário (.ics)' },
 	en: { title: 'Still have questions?', faq: 'Frequently asked questions', mail: 'Email the organisers', ics: 'Deadlines in your calendar (.ics)' },
@@ -97,6 +102,20 @@ const daysText = (d: Date) => {
 		})();
 	</script>
 
+	<section class="poster" aria-labelledby="poster-h" data-reveal>
+		<a class="poster-img" href="/cartaz/iscct-call-for-papers.webp">
+			<img src="/cartaz/iscct-call-for-papers-800.webp" alt={poster.alt} width="566" height="800" loading="lazy" decoding="async" />
+		</a>
+		<div class="poster-text">
+			<h2 id="poster-h">{poster.title}</h2>
+			<p>{poster.text}</p>
+			<div class="cluster">
+				<a class="btn btn--cyan" href="/cartaz/iscct-call-for-papers.webp">{poster.open}</a>
+				<a class="btn btn--ghost" href="/cartaz/iscct-call-for-papers.webp" download="ISCCT-call-for-papers.webp">{poster.download}</a>
+			</div>
+		</div>
+	</section>
+
 	<div class="split" data-reveal>
 		<Pending items={submissionPending} />
 		<section class="help" aria-labelledby="help-title">
@@ -163,7 +182,8 @@ const daysText = (d: Date) => {
 
 	.key .f-title {
 		font-size: var(--fs-2);
-		font-weight: 300;
+		font-family: var(--font-display);
+		font-weight: 600;
 		color: var(--c-primary);
 	}
 
@@ -260,6 +280,81 @@ const daysText = (d: Date) => {
 		:global(.js) .facts.is-in > div {
 			opacity: 1;
 			transform: none;
+		}
+	}
+
+	.poster {
+		display: grid;
+		gap: var(--s-6) var(--s-8);
+		align-items: center;
+		margin-block-start: var(--s-8);
+		padding: var(--s-6);
+		background: var(--c-ink);
+		color: var(--c-on-ink);
+		border-radius: var(--radius);
+	}
+
+	.poster-img {
+		justify-self: center;
+		display: block;
+		width: min(100%, 20rem);
+		border-radius: var(--radius);
+		overflow: hidden;
+		transition: transform 400ms var(--ease-out);
+	}
+
+	.poster-img img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.poster-img:hover {
+			transform: translateY(-4px);
+		}
+	}
+
+	.poster-text > * + * {
+		margin-block-start: var(--s-4);
+	}
+
+	.poster h2 {
+		color: #ffffff;
+		font-size: var(--fs-3);
+	}
+
+	.poster p {
+		max-width: 40ch;
+		color: var(--c-on-ink-muted);
+	}
+
+	.btn--cyan {
+		background: var(--c-cyan);
+		color: var(--c-ink);
+	}
+
+	.btn--ghost {
+		color: #ffffff;
+		border-color: rgba(255, 255, 255, 0.6);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.btn--cyan:hover {
+			background: var(--c-sky);
+			color: var(--c-ink);
+		}
+
+		.btn--ghost:hover {
+			background: rgba(255, 255, 255, 0.1);
+			color: #ffffff;
+		}
+	}
+
+	@media (min-width: 52rem) {
+		.poster {
+			grid-template-columns: auto minmax(0, 1fr);
+			padding: var(--s-7);
 		}
 	}
 </style>

@@ -1,9 +1,11 @@
 ---
-// Marca placeholder (inline, sem pedido extra): monograma "IS" com o ponto carmim. Substituir pelo logótipo final.
+// Marca ISCCT (globo); decorativa, o nome ao lado é o texto acessível
+interface Props {
+	size?: number;
+	onDark?: boolean;
+}
+
+const { size = 36 } = Astro.props;
 ---
 
-<svg class="logo" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-	<rect width="36" height="36" rx="7" fill="var(--c-ink)"></rect>
-	<path d="M9 11v14M24.5 12.5c-1-1.2-2.6-1.9-4.3-1.9-2.5 0-4.2 1.4-4.2 3.4 0 4.6 8.8 2.6 8.8 7.4 0 2.1-1.9 3.6-4.6 3.6-1.9 0-3.6-.8-4.7-2.1" fill="none" stroke="var(--c-on-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-	<circle cx="29.5" cy="25" r="2.6" fill="var(--c-marker)"></circle>
-</svg>
+<img class="logo" src="/logos/iscct-mark.png" alt="" width={size} height={size} decoding="async" />
