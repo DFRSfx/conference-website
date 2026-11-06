@@ -7,7 +7,7 @@
 			"pt": "Âmbito e áreas temáticas, chamada de trabalhos e regras de revisão",
 			"en": "Scope and topic areas, call for papers and review rules"
 		},
-		"members": ["Messaoudi Amira", "Savani Bhagavati"]
+		"members": ["Nawal Rabahi", "Savani Bhagavati"]
 	},
 	{
 		"id": "publication-quality",
@@ -37,7 +37,7 @@
 			"pt": "Website da conferência e ligação ao EasyChair",
 			"en": "Conference website and EasyChair link"
 		},
-		"members": ["Andrei Pliukhaev", "Dário Santos", "Nuno Camacho", "Gustavo Silva", "Rui Machado", "Martim Santos"]
+		"members": ["Dário Soares", "Rui Machado", "Nuno Camacho", "Andrei Pliukhaev", "Gustavo Silva", "Martim Santos"]
 	},
 	{
 		"id": "communication-design",
@@ -57,6 +57,6 @@
 			"pt": "Sala, equipamentos, inscrições, presenças e acolhimento",
 			"en": "Room, equipment, registration, attendance and reception"
 		},
-		"members": ["Guilherme Mota", "Nuno Camacho", "Rafael Silva", "Luís Pinto", "Tiago Ribeiro", "Nuno Alexandre", "Nuno Pereira"]
+		"members": ["Guilherme Mota", "Nuno Camacho", "Rafael Silva", "Luís Pinto", "Tiago Ribeiro", "Nuno Alexandre", "Diogo Pereira"]
 	}
 ]

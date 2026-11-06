@@ -1,9 +1,9 @@
 ---
-// Cronograma em dois tempos: primeiro todas as datas numa linha, depois o scroll conta uma de cada vez.
-// Zero JS: as animações usam a posição do scroll como tempo (CSS scroll-driven animations), por isso
-// correm fora do thread principal e nunca ficam atrasadas em relação ao dedo ou à roda do rato.
-// Em browsers sem suporte, ou com movimento reduzido, é uma lista ordenada com toda a informação.
-// Os passos não têm links de propósito: um detalhe invisível nunca pode receber foco do teclado.
+// Cronograma da conferência num eixo temporal à escala com scroll-driven storytelling.
+// Preserva o design original das datas (eixo Gantt, marcas, etiquetas alternadas em cima e em baixo,
+// meses e badge de "Atualizado a [data]") combinado com a animação de scroll (CSS scroll-driven animations)
+// que percorre as datas, preenche o eixo, destaca cada marco e revela o detalhe passo a passo.
+// Zero JS de scroll: roda fora do thread principal a 60-120 FPS.
 import { processSteps } from '../config/steps';
 import { localizePath, type Lang } from '../i18n/routes';
 import { formatDate, t } from '../i18n/ui';
@@ -16,26 +16,53 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t(lang);
 const dates = await getDates();
+const now = new Date();
+
 const copy = {
-	pt: { title: 'Cronograma', hint: 'Continua a descer para percorrer as datas', note: 'As datas marcadas como proposta ainda podem mudar.', today: 'É hoje', one: 'Falta 1 dia', many: 'Faltam {n} dias' },
-	en: { title: 'Timeline', hint: 'Keep scrolling to go through the dates', note: 'Dates marked as proposed may still change.', today: 'Today', one: '1 day to go', many: '{n} days to go' },
+	pt: {
+		title: 'Cronograma',
+		hint: 'Continua a descer para percorrer as datas',
+		note: 'As datas marcadas como proposta ainda podem mudar.',
+		today: 'É hoje',
+		one: 'Falta 1 dia',
+		many: 'Faltam {n} dias',
+	},
+	en: {
+		title: 'Timeline',
+		hint: 'Keep scrolling to go through the dates',
+		note: 'Dates marked as proposed may still change.',
+		today: 'Today',
+		one: '1 day to go',
+		many: '{n} days to go',
+	},
 }[lang];
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const first = dates[0].data.date;
+const lastDate = dates.at(-1)!.data.end ?? dates.at(-1)!.data.date;
+const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
+// O eixo acaba pouco depois da última data para os marcos ocuparem a largura
+const lastDay = +lastDate + 86_400_000;
+const end = lastDay + Math.max(3 * 86_400_000, (lastDay - start) * 0.08);
+const pos = (d: Date | number) => Math.min(100, Math.max(0, ((+d - start) / (end - start)) * 100));
+
+const months: { pos: number; label: string }[] = [];
+for (let m = new Date(start); +m < end; m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1))) {
+	months.push({ pos: pos(m), label: formatDate(m, lang, { month: 'long' }) });
+}
+
+const today = pos(now);
+const short = (d: Date) => `${d.getUTCDate()} ${formatDate(d, lang, { month: 'short' }).replace('.', '')}`;
 const month = (d: Date) => formatDate(d, lang, { month: 'short' }).replace('.', '');
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
+
 const daysText = (d: Date) => {
 	const n = Math.ceil((d.getTime() - Date.now()) / 86_400_000);
 	return n <= 0 ? copy.today : n === 1 ? copy.one : copy.many.replace('{n}', String(n));
 };
 
-// A linha está à escala do calendário; o último troço fica com a largura média, como no fim de um eixo
-const gaps = dates.slice(1).map((d, i) => d.data.date.getTime() - dates[i].data.date.getTime());
-const mean = gaps.reduce((a, b) => a + b, 0) / Math.max(gaps.length, 1);
-const widths = [...gaps, mean];
-const total = widths.reduce((a, b) => a + b, 0);
-const columns = widths.map((w) => `${(w / total).toFixed(4)}fr`).join(' ');
-const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0) / total);
-
-// Percurso do scroll medido em "datas": vista geral, uma unidade por data e um fecho na última
+// Scroll story timing
+const positions = dates.map((d) => pos(d.data.date) / 100);
 const last = dates.length - 1;
 const overview = 0.7;
 const span = overview + last + 0.8;
@@ -43,7 +70,7 @@ const at = (v: number) => `${((v / span) * 100).toFixed(2)}%`;
 const stepVars = (i: number) => `--a: ${at(overview + i - 0.2)}; --on: ${at(overview + i)}; --b: ${at(overview + i + 0.8)}`;
 const segmentVars = (i: number) =>
 	`--i: ${i}; --x: ${positions[i].toFixed(4)}; --w: ${(positions[i + 1] - positions[i]).toFixed(4)}; --a: ${at(overview + i + 0.45)}; --b: ${at(overview + i + 0.95)}`;
-const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --move-a: ${at(overview - 0.5)}; --move-b: ${at(overview - 0.1)}; --glow-a: ${at(overview + last - 0.2)}; --glow-b: ${at(overview + last)}`;
+const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --move-a: ${at(overview - 0.5)}; --move-b: ${at(overview - 0.1)}; --glow-a: ${at(overview + last - 0.2)}; --glow-b: ${at(overview + last)}`;
 ---
 
 <section class="story" aria-labelledby="story-title" style={storyVars}>
@@ -55,43 +82,92 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 			</header>
 
 			<div class="board">
-				<div class="rail" aria-hidden="true">{dates.slice(0, -1).map((_, i) => <span class="segment" style={segmentVars(i)}></span>)}</div>
+				<div class="tl" style={`--today: ${today}%`}>
+					<div class="axis" aria-hidden="true">
+						<span class="axis-done"></span>
+						{dates.slice(0, -1).map((_, i) => <span class="segment" style={segmentVars(i)}></span>)}
+						{months.map((m) => (
+							<span class="tick" style={`--pos: ${m.pos}%`}>
+								<span>{m.label}</span>
+							</span>
+						))}
+					</div>
 
-				<ol class="steps" role="list">
+					{
+						today > 0 && today < 100 && (
+							<p class="today" style={`--pos: ${today}%`}>
+								<span class="badge badge--now">
+									{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
+								</span>
+							</p>
+						)
+					}
+
+					<ol class="events" role="list">
+						{
+							dates.map((d, i) => {
+								const p = pos(d.data.date);
+								const range = d.data.end ? pos(new Date(+d.data.end + 86_400_000)) - p : 0;
+								return (
+									<li
+										class:list={['event', d.status, { range: !!range, flip: i % 2 === 1, end: p > 78 }]}
+										style={`--pos: ${p}%; --len: ${range}%; --i: ${i}; ${stepVars(i)}`}
+										aria-current={d.status === 'next' ? 'step' : undefined}
+									>
+										<span class="mark" aria-hidden="true" />
+										<span class="label">
+											<span class="when">
+												{d.data.end ? (
+													<time datetime={`${iso(d.data.date)}/${iso(d.data.end)}`}>
+														{d.data.date.getUTCDate()} {lang === 'pt' ? 'a' : 'to'} {short(d.data.end)}
+													</time>
+												) : (
+													<time datetime={iso(d.data.date)}>{short(d.data.date)}</time>
+												)}
+												{d.status === 'next' && <span class="visually-hidden">({tr('dates.next')})</span>}
+												{d.status === 'done' && <span class="visually-hidden">({tr('dates.done')})</span>}
+											</span>
+											<span class="what">
+												{d.data.label[lang]}{' '}
+												{d.data.tentative && <span class="tentative">({tr('dates.tentative').toLowerCase()})</span>}
+											</span>
+										</span>
+									</li>
+								);
+							})
+						}
+					</ol>
+				</div>
+
+				{/* Detalhe dinâmico que avança data a data com o scroll */}
+				<div class="story-details" aria-hidden="true">
 					{
 						dates.map((d, i) => (
-							<li class:list={['step', d.status]} style={stepVars(i)} aria-current={d.status === 'next' ? 'step' : undefined}>
-								<span class="tick" aria-hidden="true"></span>
-								<p class="when">
-									<time datetime={iso(d.data.date)}>{d.data.date.getUTCDate()} {month(d.data.date)}</time>
+							<div class:list={['detail', { 'is-last': i === dates.length - 1 }]} style={stepVars(i)}>
+								<p class="big">
+									<span class="day">{d.data.date.getUTCDate()}</span>
+									<span class="month">{month(d.data.date)}</span>
 								</p>
-								<h3>{d.data.label[lang]}</h3>
-								<div class="detail">
-									<p class="big" aria-hidden="true">
-										<span class="day">{d.data.date.getUTCDate()}</span>
-										<span class="month">{month(d.data.date)}</span>
+								<div class="detail-body">
+									<p class="detail-title">{d.data.label[lang]}</p>
+									<p class="detail-text">{processSteps[lang].find((s) => s.id === d.id)?.text}</p>
+									<p class="state">
+										{d.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
+										{d.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
+										{d.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
+										{
+											d.status !== 'done' && (
+												<span class="days" data-days={iso(d.data.date)} data-today={copy.today} data-one={copy.one} data-many={copy.many}>
+													{daysText(d.data.date)}
+												</span>
+											)
+										}
 									</p>
-									<div class="what">
-										<p class="what-title" aria-hidden="true">{d.data.label[lang]}</p>
-										<p>{processSteps[lang].find((s) => s.id === d.id)?.text}</p>
-										<p class="state">
-											{d.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
-											{d.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
-											{d.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
-											{
-												d.status !== 'done' && (
-													<span class="days" data-days={iso(d.data.date)} data-today={copy.today} data-one={copy.one} data-many={copy.many}>
-														{daysText(d.data.date)}
-													</span>
-												)
-											}
-										</p>
-									</div>
 								</div>
-							</li>
+							</div>
 						))
 					}
-				</ol>
+				</div>
 
 				<p class="hint" aria-hidden="true">
 					{copy.hint}
@@ -116,6 +192,9 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 		--c-surface-warm: rgba(255, 255, 255, 0.12);
 		--c-marker: var(--c-cyan);
 		--c-on-marker: var(--c-ink);
+		--c-bg: var(--c-ink);
+		--c-border: var(--c-on-ink-rule);
+		--c-rule-strong: var(--c-on-ink-rule);
 		background: var(--c-ink);
 		color: var(--c-text);
 	}
@@ -140,67 +219,149 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 		color: var(--c-on-ink-link);
 	}
 
-	/* ---------- Lista base: sem JS ou com movimento reduzido ---------- */
-	.rail,
-	.tick,
-	.big,
-	.what-title,
-	.hint {
-		display: none;
-	}
-
-	.steps {
-		display: grid;
+	/* ---------- Timeline visual clássica ---------- */
+	.tl {
+		position: relative;
+		--axis-w: 2px;
 		margin-block-start: var(--s-6);
-		padding: 0;
-		list-style: none;
 	}
 
-	.step {
+	.events {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.axis {
+		position: absolute;
+		background: var(--c-rule-strong);
+		transform-origin: 0 0;
+	}
+
+	.axis-done {
+		position: absolute;
+		background: rgba(255, 255, 255, 0.45);
+		will-change: transform, opacity;
+	}
+
+	.segment {
+		position: absolute;
+		background: var(--c-cyan);
+		transform-origin: left;
+		will-change: transform;
+	}
+
+	.tick {
+		position: absolute;
+		color: var(--c-text-muted);
+		font-size: var(--fs--1);
+		letter-spacing: 0.02em;
+	}
+
+	.tick span::first-letter {
+		text-transform: uppercase;
+	}
+
+	.event {
+		position: absolute;
+		z-index: 2;
+		transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.mark {
+		position: absolute;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		background: var(--c-ink);
+		border: 2px solid rgba(255, 255, 255, 0.65);
+		transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.34, 1.4, 0.64, 1);
+		will-change: transform, opacity;
+	}
+
+	.done .mark {
+		background: #ffffff;
+		border-color: #ffffff;
+	}
+
+	.next .mark {
+		background: var(--c-marker);
+		border-color: #ffffff;
+		width: 1.125rem;
+		height: 1.125rem;
+		box-shadow: 0 0 0 4px rgba(0, 207, 239, 0.25);
+	}
+
+	.range .mark {
+		border-radius: var(--radius-sm);
+		background: var(--c-primary);
+		border-color: var(--c-primary);
+	}
+
+	.label {
+		position: absolute;
 		display: grid;
-		gap: var(--s-1) var(--s-5);
-		padding-block: var(--s-4);
-		border-block-start: 1px solid var(--c-on-ink-rule);
+		gap: 0.15rem;
+		width: 11.5rem;
+		line-height: var(--lh-snug);
+		background: var(--c-ink);
+		will-change: transform, opacity;
 	}
 
 	.when {
 		font-family: var(--font-display);
-		font-size: var(--fs-2);
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: var(--lh-snug);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-
-	h3 {
+		font-weight: 700;
 		font-size: var(--fs-1);
-		font-weight: 500;
-	}
-
-	.detail {
-		color: var(--c-text-muted);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.015em;
+		color: #ffffff;
 	}
 
 	.what {
-		max-width: 44ch;
+		color: var(--c-text-muted);
+		font-size: var(--fs--1);
+		letter-spacing: 0.01em;
 	}
 
-	.what > * + * {
-		margin-block-start: var(--s-2);
+	.tentative {
+		font-size: var(--fs--1);
+		font-weight: 400;
+		color: var(--c-text-muted);
+		opacity: 0.8;
 	}
 
-	.state {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--s-2) var(--s-3);
+	.next .what {
+		color: #ffffff;
+		font-weight: 500;
 	}
 
-	.days {
-		font-family: var(--font-display);
-		font-weight: 600;
-		color: var(--c-on-ink);
+	.done .when,
+	.done .what {
+		color: var(--c-text-muted);
+	}
+
+	.done .when {
+		font-weight: 500;
+	}
+
+	.today {
+		position: absolute;
+		z-index: 1;
+		margin: 0;
+		will-change: transform, opacity;
+	}
+
+	.today::before {
+		content: '';
+		position: absolute;
+		background: var(--c-marker);
+	}
+
+	.today .badge {
+		position: relative;
+		white-space: nowrap;
+		letter-spacing: 0.03em;
+		box-shadow: 0 4px 12px rgba(0, 207, 239, 0.25);
 	}
 
 	.note {
@@ -209,17 +370,214 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 		color: var(--c-text-muted);
 	}
 
-	@media (min-width: 48rem) {
-		.step {
-			grid-template-columns: 9rem minmax(0, 18rem) minmax(0, 1fr);
-			align-items: baseline;
+	/* Elementos que apenas surgem no scroll storytelling */
+	.story-details,
+	.detail,
+	.hint {
+		display: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.event:hover {
+			z-index: 10;
+		}
+
+		.event:hover .mark {
+			box-shadow: 0 0 0 5px rgba(0, 207, 239, 0.35);
+		}
+
+		.event:hover .when {
+			color: var(--c-primary);
 		}
 	}
 
-	/* ---------- Palco: só com scroll-driven animations, movimento permitido e altura suficiente ---------- */
+	/* ---------- Vertical (mobile base) ---------- */
+	@media (max-width: 51.99rem) {
+		.tl {
+			height: 38rem;
+			margin-inline-start: 0.5rem;
+		}
+
+		.axis {
+			inset-block: 0;
+			inset-inline-start: 0;
+			width: var(--axis-w);
+		}
+
+		.axis-done {
+			inset-inline: 0;
+			inset-block-start: 0;
+			height: var(--today);
+		}
+
+		.segment {
+			--grow: grow-y;
+			inset-inline: 0;
+			top: calc(var(--x) * 100%);
+			height: calc(var(--w) * 100%);
+			transform-origin: top;
+		}
+
+		.tick {
+			display: none;
+		}
+
+		.event {
+			inset-block-start: var(--pos);
+			inset-inline: 0;
+		}
+
+		.mark {
+			inset-inline-start: 1px;
+			translate: -50% -50%;
+		}
+
+		.event.range {
+			block-size: var(--len);
+		}
+
+		.range .mark {
+			inset-block-start: 0;
+			width: 0.625rem;
+			height: 100%;
+			translate: -50% 0;
+		}
+
+		.label {
+			inset-inline-start: 1.5rem;
+			inset-block-start: -0.85rem;
+			width: auto;
+			max-width: 18rem;
+			border-inline-start: 0;
+			padding-inline-start: 0;
+		}
+
+		.today {
+			inset-block-start: var(--pos);
+			inset-inline-end: 0;
+			translate: 0 -50%;
+		}
+
+		.today::before {
+			inset-inline-end: 100%;
+			inset-block-start: 50%;
+			width: 2.5rem;
+			height: 2px;
+		}
+	}
+
+	/* ---------- Horizontal (desktop base) ---------- */
+	@media (min-width: 52rem) {
+		.tl {
+			height: 15.5rem;
+			margin-inline-start: 0;
+		}
+
+		.axis {
+			inset-block: 50% auto;
+			inset-inline: 0;
+			width: auto;
+			height: var(--axis-w);
+		}
+
+		.axis-done {
+			inset-block: 0;
+			inset-inline-start: 0;
+			height: auto;
+			width: var(--today);
+		}
+
+		.segment {
+			--grow: grow-x;
+			inset-block: 0;
+			left: calc(var(--x) * 100%);
+			width: calc(var(--w) * 100%);
+			transform-origin: left;
+		}
+
+		.tick {
+			display: block;
+			inset-inline-start: var(--pos);
+			inset-block-start: 0;
+			height: 0.5rem;
+			border-inline-start: 1.5px solid var(--c-rule-strong);
+		}
+
+		.tick span {
+			position: absolute;
+			inset-block-start: 0.75rem;
+			inset-inline-start: 0.25rem;
+			font-size: var(--fs--1);
+			font-weight: 500;
+			text-transform: capitalize;
+			color: rgba(255, 255, 255, 0.45);
+		}
+
+		.event {
+			inset-block-start: 50%;
+			inset-inline: var(--pos) auto;
+		}
+
+		.mark {
+			inset-inline-start: 0;
+			inset-block-start: 1px;
+			translate: -50% -50%;
+		}
+
+		.event.range {
+			block-size: auto;
+			inline-size: var(--len);
+		}
+
+		.range .mark {
+			width: 100%;
+			height: 0.625rem;
+			translate: 0 -50%;
+		}
+
+		.label {
+			inset-inline-start: -0.4rem;
+			inset-block: auto 1.25rem;
+			width: 11.5rem;
+			max-width: none;
+			padding-inline-start: 0.4rem;
+			border-inline-start: 1.5px solid var(--c-border);
+			padding-block-end: 0.25rem;
+		}
+
+		.flip .label {
+			inset-block: 1.25rem auto;
+			padding-block: 0.25rem 0;
+		}
+
+		.end .label {
+			inset-inline: auto -0.4rem;
+			text-align: end;
+			border-inline-start: 0;
+			border-inline-end: 1.5px solid var(--c-border);
+			padding-inline: 0 0.4rem;
+		}
+
+		.today {
+			inset-inline-start: var(--pos);
+			inset-block-start: 0;
+			inset-inline-end: auto;
+			translate: -50% 0;
+		}
+
+		.today::before {
+			inset-inline-start: 50%;
+			inset-inline-end: auto;
+			inset-block-start: 100%;
+			width: 2px;
+			height: 6.75rem;
+			translate: -50% 0;
+		}
+	}
+
+	/* ---------- Palco com Scroll-Driven Storytelling ---------- */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
-			/* A posição dentro desta secção é o "tempo" de todas as animações em baixo */
 			.story {
 				height: calc(var(--span) * 70svh + 100svh);
 				view-timeline-name: --story;
@@ -229,27 +587,25 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 			.board,
 			.hint,
 			.segment,
-			.tick,
-			.tick::after,
-			.detail,
+			.mark,
+			.label,
 			.when,
-			.step h3,
+			.what,
+			.detail,
 			.stage::after {
 				animation-timeline: --story;
 				animation-timing-function: linear;
 				animation-fill-mode: both;
-				animation-range: contain var(--a) contain var(--b);
 			}
 
 			.stage {
-				--rest: 15svh;
+				--rest: 6svh;
 				position: sticky;
 				top: var(--header-h);
 				height: calc(100svh - var(--header-h));
 				padding-block: var(--s-6);
 			}
 
-			/* Fundo que aquece no último passo: a conferência é o desfecho da história */
 			.stage::after {
 				content: '';
 				position: absolute;
@@ -266,104 +622,97 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 				height: 100%;
 			}
 
-			/* Ao começar a história a linha sobe e deixa lugar ao detalhe da data */
 			.board {
 				position: relative;
 				align-self: start;
-				margin-block-start: var(--s-6);
+				margin-block-start: var(--s-4);
 				animation-name: board-up;
 				animation-range: contain var(--move-a) contain var(--move-b);
 			}
 
-			.note,
-			.steps {
-				margin: 0;
-			}
-
-			.step {
-				padding: 0;
-				border: 0;
-			}
-
-			.rail {
-				display: block;
-				position: absolute;
-				background: var(--c-on-ink-rule);
-			}
-
 			.segment {
-				position: absolute;
-				background: var(--c-cyan);
 				animation-name: var(--grow);
+				animation-range: contain var(--a) contain var(--b);
 			}
 
-			.tick {
+			.event .mark {
+				animation-name: mark-pop;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event:last-child .mark {
+				animation-name: mark-pop-last;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event .label {
+				animation-name: lit-border;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event:last-child .label {
+				animation-name: lit-border-last;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event .when {
+				animation-name: lit-date;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event:last-child .when {
+				animation-name: lit-date-last;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event .what {
+				animation-name: lit-label;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.event:last-child .what {
+				animation-name: lit-label-last;
+				animation-range: contain var(--a) contain var(--b);
+			}
+
+			.story-details {
 				display: block;
 				position: relative;
-				width: 0.875rem;
-				height: 0.875rem;
-				border: 2px solid var(--c-rule-strong);
-				border-radius: 50%;
-				background: var(--c-ink);
-				animation-name: tick-pop;
+				height: 11rem;
+				margin-block-start: var(--s-4);
 			}
 
-			.tick::after {
-				content: '';
-				position: absolute;
-				inset: -2px;
-				border-radius: 50%;
-				background: var(--c-cyan);
-				animation-name: appear;
-				animation-range: contain var(--a) contain var(--on);
-			}
-
-			/* A próxima data destaca-se logo na vista geral */
-			.next .when {
-				color: var(--c-on-ink-link);
-			}
-
-			.when {
-				animation-name: lit-date;
-			}
-
-			.step h3 {
-				color: var(--c-text-muted);
-				font-family: var(--font-sans);
-				font-size: var(--fs-0);
-				font-weight: 400;
-				line-height: var(--lh-snug);
-				animation-name: lit-label;
-			}
-
-			/* O detalhe de todas as datas ocupa o mesmo lugar, por baixo da linha */
 			.detail {
 				position: absolute;
 				inset-inline: 0;
-				top: calc(100% + var(--s-6));
+				top: 0;
 				display: grid;
 				gap: var(--s-3) var(--s-6);
 				animation-name: detail;
+				animation-range: contain var(--a) contain var(--b);
 			}
 
-			.step:last-child .detail {
+			.detail.is-last {
 				animation-name: detail-last;
 			}
 
-			.step:last-child .when {
-				animation-name: lit-date-last;
+			@media (min-width: 52rem) {
+				.detail {
+					grid-template-columns: auto minmax(18rem, 34rem);
+					justify-content: space-between;
+					align-items: end;
+				}
 			}
 
-			.step:last-child h3 {
-				animation-name: lit-label-last;
-			}
+			@media (max-width: 51.99rem) {
+				.story-details {
+					height: 8rem;
+					margin-block-start: var(--s-3);
+				}
 
-			.step:last-child .tick {
-				animation-name: tick-pop-last;
-			}
-
-			.step:last-child .day {
-				color: var(--c-cyan);
+				.detail-title {
+					display: none;
+				}
 			}
 
 			.big {
@@ -371,20 +720,52 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 				align-items: baseline;
 				gap: 0.14em;
 				font-family: var(--font-display);
-				font-size: min(clamp(6rem, 2rem + 12vw, 15rem), 30svh);
+				font-size: min(clamp(4.5rem, 2rem + 8vw, 7.5rem), 18svh);
 				font-weight: 700;
-				line-height: 0.82;
+				line-height: 0.85;
 				letter-spacing: -0.05em;
 				color: var(--c-on-ink);
+				margin: 0;
 			}
 
-			.what-title {
-				display: block;
+			.month {
+				font-size: 0.28em;
+				font-weight: 500;
+				letter-spacing: -0.01em;
+				color: var(--c-on-ink-link);
+			}
+
+			.detail.is-last .day {
+				color: var(--c-cyan);
+			}
+
+			.detail-title {
 				font-family: var(--font-display);
 				font-size: var(--fs-2);
 				font-weight: 600;
 				letter-spacing: -0.01em;
 				line-height: var(--lh-tight);
+				color: var(--c-on-ink);
+				margin: 0;
+			}
+
+			.detail-text {
+				margin-block-start: var(--s-1);
+				color: var(--c-text-muted);
+				max-width: 44ch;
+			}
+
+			.state {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--s-2) var(--s-3);
+				margin-block-start: var(--s-2);
+			}
+
+			.days {
+				font-family: var(--font-display);
+				font-weight: 600;
 				color: var(--c-on-ink);
 			}
 
@@ -393,118 +774,10 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 				align-items: center;
 				gap: var(--s-2);
 				position: absolute;
-				top: calc(100% + var(--s-6));
+				top: calc(100% + var(--s-3));
 				color: var(--c-on-ink-link);
 				animation-name: hint-out;
 				animation-range: contain 0% contain var(--move-a);
-			}
-
-			/* Ecrãs largos: linha horizontal cortada por um traço em cada data, data em cima e etapa em baixo */
-			@media (min-width: 56rem) {
-				.steps {
-					grid-template-columns: var(--cols);
-				}
-
-				.step {
-					grid-template-columns: minmax(0, 1fr);
-					grid-template-rows: 1fr 1fr;
-					gap: 0;
-					align-items: stretch;
-					padding-inline-start: var(--s-3);
-					border-inline-start: 2px solid var(--c-rule-strong);
-				}
-
-				.when {
-					grid-area: 1 / 1;
-					align-self: end;
-					padding-block: var(--s-4) var(--s-3);
-				}
-
-				.step h3 {
-					grid-area: 2 / 1;
-					padding-block: var(--s-3) var(--s-4);
-					padding-inline-end: var(--s-4);
-				}
-
-				.tick {
-					grid-area: 1 / 1 / 3 / 2;
-					align-self: center;
-					margin-inline-start: calc((var(--s-3) + 1px + 0.4375rem) * -1);
-				}
-
-				.rail {
-					inset-inline: 0;
-					top: 50%;
-					height: 2px;
-					margin-block-start: -1px;
-				}
-
-				.segment {
-					--grow: grow-x;
-					inset-block: 0;
-					left: calc(var(--x) * 100%);
-					width: calc(var(--w) * 100%);
-					transform-origin: left;
-				}
-
-				.detail {
-					grid-template-columns: auto minmax(18rem, 34rem);
-					justify-content: space-between;
-					align-items: end;
-				}
-			}
-
-			/* Ecrãs estreitos: a mesma linha, na vertical, para os nomes das etapas caberem */
-			@media (max-width: 55.99rem) {
-				.stage {
-					--rest: 6svh;
-				}
-
-				.steps {
-					grid-auto-rows: 1fr;
-				}
-
-				.step {
-					grid-template-columns: 1.25rem 4.75rem minmax(0, 1fr);
-					gap: 0 var(--s-2);
-					align-items: center;
-					padding-block: var(--s-2);
-				}
-
-				.when {
-					font-size: var(--fs-1);
-				}
-
-				.tick {
-					justify-self: center;
-				}
-
-				.rail {
-					inset-block: calc(100% / var(--n) / 2);
-					left: calc(0.625rem - 1px);
-					width: 2px;
-				}
-
-				.segment {
-					--grow: grow-y;
-					inset-inline: 0;
-					top: calc(var(--i) / (var(--n) - 1) * 100%);
-					height: calc(100% / (var(--n) - 1));
-					transform-origin: top;
-				}
-
-				.detail,
-				.hint {
-					top: calc(100% + var(--s-4));
-				}
-
-				.big {
-					font-size: min(5.5rem, 12svh);
-				}
-
-				.what-title {
-					display: none;
-				}
 			}
 
 			.hint svg {
@@ -513,11 +786,54 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 		}
 	}
 
-	.month {
-		font-size: 0.26em;
-		font-weight: 500;
-		letter-spacing: -0.01em;
-		color: var(--c-on-ink-link);
+	@keyframes mark-pop {
+		0%, 100% {
+			scale: 1;
+			box-shadow: 0 0 0 0 rgba(0, 207, 239, 0);
+		}
+		20%, 80% {
+			scale: 1.45;
+			border-color: #ffffff;
+			background: var(--c-cyan);
+			box-shadow: 0 0 0 6px rgba(0, 207, 239, 0.35);
+		}
+	}
+
+	@keyframes mark-pop-last {
+		0% {
+			scale: 1;
+			box-shadow: 0 0 0 0 rgba(0, 207, 239, 0);
+		}
+		20%, 100% {
+			scale: 1.45;
+			border-color: #ffffff;
+			background: var(--c-cyan);
+			box-shadow: 0 0 0 6px rgba(0, 207, 239, 0.35);
+		}
+	}
+
+	@keyframes lit-border {
+		20%, 80% { border-color: var(--c-cyan); }
+	}
+
+	@keyframes lit-border-last {
+		20%, 100% { border-color: var(--c-cyan); }
+	}
+
+	@keyframes lit-date {
+		20%, 80% { color: var(--c-cyan); }
+	}
+
+	@keyframes lit-date-last {
+		20%, 100% { color: var(--c-cyan); }
+	}
+
+	@keyframes lit-label {
+		20%, 80% { color: #ffffff; }
+	}
+
+	@keyframes lit-label-last {
+		20%, 100% { color: #ffffff; }
 	}
 
 	@keyframes board-up {
@@ -526,17 +842,12 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 	}
 
 	@keyframes hint-out {
-		to { opacity: 0; }
+		to { opacity: 0; transform: translateY(0.5rem); }
 	}
 
 	@keyframes glow {
 		from { opacity: 0; }
 		to { opacity: 0.32; }
-	}
-
-	@keyframes appear {
-		from { opacity: 0; }
-		to { opacity: 1; }
 	}
 
 	@keyframes grow-x {
@@ -549,42 +860,15 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --
 		to { transform: scaleY(1); }
 	}
 
-	@keyframes tick-pop {
-		0%, 100% { transform: none; }
-		20%, 80% { transform: scale(1.4); }
-	}
-
-	@keyframes tick-pop-last {
-		0% { transform: none; }
-		20%, 100% { transform: scale(1.4); }
-	}
-
-	/* Cada data entra e sai sem se cruzar com a seguinte: os intervalos não se sobrepõem */
 	@keyframes detail {
-		0% { opacity: 0; transform: translateY(2rem); }
+		0% { opacity: 0; transform: translateY(1.5rem); }
 		20%, 80% { opacity: 1; transform: none; }
-		100% { opacity: 0; transform: translateY(-2rem); }
+		100% { opacity: 0; transform: translateY(-1.5rem); }
 	}
 
 	@keyframes detail-last {
-		0% { opacity: 0; transform: translateY(2rem); }
+		0% { opacity: 0; transform: translateY(1.5rem); }
 		20%, 100% { opacity: 1; transform: none; }
-	}
-
-	@keyframes lit-date {
-		20%, 80% { color: var(--c-cyan); }
-	}
-
-	@keyframes lit-date-last {
-		20%, 100% { color: var(--c-cyan); }
-	}
-
-	@keyframes lit-label {
-		20%, 80% { color: var(--c-on-ink); }
-	}
-
-	@keyframes lit-label-last {
-		20%, 100% { color: var(--c-on-ink); }
 	}
 
 	@keyframes nudge {
