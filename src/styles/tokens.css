@@ -1,5 +1,5 @@
 /*
- * Identidade ISCCT (logótipo e cartaz): azul-marinho #0d1b2b, ciano do globo, Montserrat nos títulos,
+ * Guia de identidade ISCCT: azul profundo #0D1B2A, ciano #00CFEF, azul claro #55C9F5, Montserrat nos títulos,
  * Roboto no texto, Work Sans em etiquetas. Fontes servidas pelo próprio site (public/fonts, licença OFL).
  */
 
@@ -30,18 +30,12 @@
 :root {
 	color-scheme: light;
 
-	/* Cores Oficiais do Manual de Normas */
-	--pantone-505c-100: #762123;   /* RGB 118 33 35 */
-	--pantone-505c-40:  #ba9183;   /* RGB 186 145 131 */
-	--pantone-black-90: #414142;   /* RGB 65 65 66 */
-	--pantone-black-45: #9d9fa2;   /* RGB 157 159 162 */
-
 	/* Superfícies e Fundo */
 	--c-bg: #ffffff;               /* Branco luminoso suave */
 	--c-surface: #f3f6f9;          /* Superfície neutra suavemente aquecida pelo 505 C 40% */
 	--c-surface-warm: #e7eef4;     /* Painéis e cartões com subtil tom quente */
 	--c-text: #1f2a37;             /* PANTONE Black C 90% (10.3:1 contraste com branco) */
-	--c-text-strong: #0d1b2b;      /* Títulos com ênfase máxima */
+	--c-text-strong: #0d1b2a;      /* Títulos com ênfase máxima */
 	--c-text-muted: #556270;       /* Leitura secundária confortável (7.1:1 contraste) */
 	--c-border: #e2e8ee;           /* Divisória neutra sutil */
 	--c-border-warm: #cfdbe5;      /* Borda quente afinada */
@@ -53,18 +47,19 @@
 	--c-primary-soft: #e8f4fc;     /* Toque carmim muito suave para fundos/hover */
 	--c-accent: #ba9183;           /* PANTONE 505 C 40% */
 	--c-on-primary: #ffffff;       /* 5.3:1 sobre o azul */
-	--c-cyan: #22d0f2;             /* Ciano do globo: só sobre azul-marinho */
+	--c-cyan: #00cfef;             /* Ciano do guia de identidade: só sobre azul profundo */
+	--c-sky: #55c9f5;              /* Azul claro do guia: elementos gráficos */
 	--c-marker: #0a6cc2;           /* Indicador "hoje / agora" */
 	--c-on-marker: #ffffff;
 	--c-focus: #0a6cc2;
 
 	/* Superfícies escuras (oradores, rodapé, secções densas) */
-	--c-ink: #0d1b2b;              /* Ardósia profunda derivada do Black C 90% */
+	--c-ink: #0d1b2a;              /* Ardósia profunda derivada do Black C 90% */
 	--c-ink-panel: #152a40;        /* PANTONE Black C 90% */
 	--c-on-ink: #ffffff;           /* 13.9:1 */
 	--c-on-ink-muted: #d0d2d5;     /* 10.1:1 */
-	--c-on-ink-link: #5fdcf7;      /* Tom legível baseado no PANTONE 505 C 40% */
-	--c-on-ink-rule: rgba(95, 220, 247, 0.22);
+	--c-on-ink-link: #55c9f5;      /* Tom legível baseado no PANTONE 505 C 40% */
+	--c-on-ink-rule: rgba(85, 201, 245, 0.22);
 	--c-on-ink-focus: #ffffff;
 	--c-on-brand: #ffffff;
 	--c-on-brand-muted: rgba(255, 255, 255, 0.9);

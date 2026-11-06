@@ -300,7 +300,6 @@ const daysText = (d: Date) => {
 		width: min(100%, 20rem);
 		border-radius: var(--radius);
 		overflow: hidden;
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 		transition: transform 400ms var(--ease-out);
 	}
 
@@ -312,7 +311,7 @@ const daysText = (d: Date) => {
 
 	@media (hover: hover) and (pointer: fine) {
 		.poster-img:hover {
-			transform: translateY(-4px) rotate(-1deg);
+			transform: translateY(-4px);
 		}
 	}
 
@@ -342,7 +341,7 @@ const daysText = (d: Date) => {
 
 	@media (hover: hover) and (pointer: fine) {
 		.btn--cyan:hover {
-			background: #7fe6fa;
+			background: var(--c-sky);
 			color: var(--c-ink);
 		}
 
