@@ -1,6 +1,8 @@
 ---
 // Cronograma em dois tempos: primeiro todas as datas numa linha, depois o scroll conta uma de cada vez.
-// Sem JS ou com movimento reduzido é uma lista ordenada normal, com toda a informação visível.
+// Zero JS: as animações usam a posição do scroll como tempo (CSS scroll-driven animations), por isso
+// correm fora do thread principal e nunca ficam atrasadas em relação ao dedo ou à roda do rato.
+// Em browsers sem suporte, ou com movimento reduzido, é uma lista ordenada com toda a informação.
 // Os passos não têm links de propósito: um detalhe invisível nunca pode receber foco do teclado.
 import { processSteps } from '../config/steps';
 import { localizePath, type Lang } from '../i18n/routes';
@@ -32,10 +34,20 @@ const widths = [...gaps, mean];
 const total = widths.reduce((a, b) => a + b, 0);
 const columns = widths.map((w) => `${(w / total).toFixed(4)}fr`).join(' ');
 const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0) / total);
+
+// Percurso do scroll medido em "datas": vista geral, uma unidade por data e um fecho na última
+const last = dates.length - 1;
+const overview = 0.7;
+const span = overview + last + 0.8;
+const at = (v: number) => `${((v / span) * 100).toFixed(2)}%`;
+const stepVars = (i: number) => `--a: ${at(overview + i - 0.2)}; --on: ${at(overview + i)}; --b: ${at(overview + i + 0.8)}`;
+const segmentVars = (i: number) =>
+	`--i: ${i}; --x: ${positions[i].toFixed(4)}; --w: ${(positions[i + 1] - positions[i]).toFixed(4)}; --a: ${at(overview + i + 0.45)}; --b: ${at(overview + i + 0.95)}`;
+const storyVars = `--n: ${dates.length}; --span: ${span}; --cols: ${columns}; --move-a: ${at(overview - 0.5)}; --move-b: ${at(overview - 0.1)}; --glow-a: ${at(overview + last - 0.2)}; --glow-b: ${at(overview + last)}`;
 ---
 
-<section class="story" aria-labelledby="story-title" data-story style={`--n: ${dates.length}; --cols: ${columns}`}>
-	<div class="stage hex-field" data-stage>
+<section class="story" aria-labelledby="story-title" style={storyVars}>
+	<div class="stage hex-field">
 		<div class="container inner">
 			<header class="head">
 				<h2 id="story-title">{copy.title}</h2>
@@ -43,12 +55,12 @@ const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b
 			</header>
 
 			<div class="board">
-				<div class="rail" aria-hidden="true"><span class="rail-fill"></span></div>
+				<div class="rail" aria-hidden="true">{dates.slice(0, -1).map((_, i) => <span class="segment" style={segmentVars(i)}></span>)}</div>
 
 				<ol class="steps" role="list">
 					{
 						dates.map((d, i) => (
-							<li class:list={['step', d.status]} data-step data-pos={positions[i].toFixed(4)} aria-current={d.status === 'next' ? 'step' : undefined}>
+							<li class:list={['step', d.status]} style={stepVars(i)} aria-current={d.status === 'next' ? 'step' : undefined}>
 								<span class="tick" aria-hidden="true"></span>
 								<p class="when">
 									<time datetime={iso(d.data.date)}>{d.data.date.getUTCDate()} {month(d.data.date)}</time>
@@ -204,161 +216,301 @@ const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b
 		}
 	}
 
-	/* ---------- Palco: o script acrescenta .is-live ---------- */
-	.story.is-live {
-		height: calc(var(--n) * 75svh + 100svh);
-		overflow: clip;
-	}
+	/* ---------- Palco: só com scroll-driven animations, movimento permitido e altura suficiente ---------- */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+			/* A posição dentro desta secção é o "tempo" de todas as animações em baixo */
+			.story {
+				height: calc(var(--span) * 70svh + 100svh);
+				view-timeline-name: --story;
+				view-timeline-inset: var(--header-h) 0;
+			}
 
-	.is-live .stage {
-		--rest: 15svh;
-		position: sticky;
-		top: var(--header-h);
-		height: calc(100svh - var(--header-h));
-		padding-block: var(--s-6);
-	}
+			.board,
+			.hint,
+			.segment,
+			.tick,
+			.tick::after,
+			.detail,
+			.when,
+			.step h3,
+			.stage::after {
+				animation-timeline: --story;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-range: contain var(--a) contain var(--b);
+			}
 
-	/* Fundo que aquece no último passo: a conferência é o desfecho da história */
-	.is-live .stage::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: radial-gradient(90% 90% at 20% 110%, var(--c-primary-hover), transparent 70%);
-		opacity: 0;
-		transition: opacity 900ms var(--ease-out);
-	}
+			.stage {
+				--rest: 15svh;
+				position: sticky;
+				top: var(--header-h);
+				height: calc(100svh - var(--header-h));
+				padding-block: var(--s-6);
+			}
 
-	.is-final .stage::after {
-		opacity: 0.32;
-	}
+			/* Fundo que aquece no último passo: a conferência é o desfecho da história */
+			.stage::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background: radial-gradient(90% 90% at 20% 110%, var(--c-primary-hover), transparent 70%);
+				animation-name: glow;
+				animation-range: contain var(--glow-a) contain var(--glow-b);
+			}
 
-	.is-live .inner {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr) auto;
-		height: 100%;
-	}
+			.inner {
+				display: grid;
+				grid-template-rows: auto minmax(0, 1fr) auto;
+				height: 100%;
+			}
 
-	.is-live .board {
-		position: relative;
-		align-self: start;
-		margin-block-start: var(--s-6);
-		transform: translateY(var(--rest));
-		transition: transform 800ms var(--ease-out);
-	}
+			/* Ao começar a história a linha sobe e deixa lugar ao detalhe da data */
+			.board {
+				position: relative;
+				align-self: start;
+				margin-block-start: var(--s-6);
+				animation-name: board-up;
+				animation-range: contain var(--move-a) contain var(--move-b);
+			}
 
-	/* Ao começar a história a linha sobe e deixa lugar ao detalhe da data */
-	.is-telling .board {
-		transform: none;
-	}
+			.note,
+			.steps {
+				margin: 0;
+			}
 
-	.is-live .note {
-		margin: 0;
-	}
+			.step {
+				padding: 0;
+				border: 0;
+			}
 
-	.is-live .steps {
-		margin: 0;
-	}
+			.rail {
+				display: block;
+				position: absolute;
+				background: var(--c-on-ink-rule);
+			}
 
-	.is-live .step {
-		padding: 0;
-		border: 0;
-	}
+			.segment {
+				position: absolute;
+				background: var(--c-cyan);
+				animation-name: var(--grow);
+			}
 
-	.is-live .rail {
-		display: block;
-		position: absolute;
-		background: var(--c-on-ink-rule);
-	}
+			.tick {
+				display: block;
+				position: relative;
+				width: 0.875rem;
+				height: 0.875rem;
+				border: 2px solid var(--c-rule-strong);
+				border-radius: 50%;
+				background: var(--c-ink);
+				animation-name: tick-pop;
+			}
 
-	.rail-fill {
-		position: absolute;
-		inset: 0;
-		background: var(--c-cyan);
-	}
+			.tick::after {
+				content: '';
+				position: absolute;
+				inset: -2px;
+				border-radius: 50%;
+				background: var(--c-cyan);
+				animation-name: appear;
+				animation-range: contain var(--a) contain var(--on);
+			}
 
-	.is-live .tick {
-		display: block;
-		width: 0.875rem;
-		height: 0.875rem;
-		border: 2px solid var(--c-rule-strong);
-		border-radius: 50%;
-		background: var(--c-ink);
-		transition:
-			background-color 300ms var(--ease-out),
-			border-color 300ms var(--ease-out),
-			transform 400ms var(--ease-out);
-	}
+			/* A próxima data destaca-se logo na vista geral */
+			.next .when {
+				color: var(--c-on-ink-link);
+			}
 
-	.is-live .is-past .tick,
-	.is-live .is-active .tick {
-		border-color: var(--c-cyan);
-		background: var(--c-cyan);
-	}
+			.when {
+				animation-name: lit-date;
+			}
 
-	.is-live .is-active .tick {
-		transform: scale(1.4);
-	}
+			.step h3 {
+				color: var(--c-text-muted);
+				font-family: var(--font-sans);
+				font-size: var(--fs-0);
+				font-weight: 400;
+				line-height: var(--lh-snug);
+				animation-name: lit-label;
+			}
 
-	/* A próxima data destaca-se logo na vista geral */
-	.is-live .when,
-	.is-live h3 {
-		transition: color 300ms var(--ease-out);
-	}
+			/* O detalhe de todas as datas ocupa o mesmo lugar, por baixo da linha */
+			.detail {
+				position: absolute;
+				inset-inline: 0;
+				top: calc(100% + var(--s-6));
+				display: grid;
+				gap: var(--s-3) var(--s-6);
+				animation-name: detail;
+			}
 
-	.is-live .next .when {
-		color: var(--c-on-ink-link);
-	}
+			.step:last-child .detail {
+				animation-name: detail-last;
+			}
 
-	.is-live h3 {
-		color: var(--c-text-muted);
-		font-family: var(--font-sans);
-		font-size: var(--fs-0);
-		font-weight: 400;
-		line-height: var(--lh-snug);
-	}
+			.step:last-child .when {
+				animation-name: lit-date-last;
+			}
 
-	.is-live .is-active .when {
-		color: var(--c-cyan);
-	}
+			.step:last-child h3 {
+				animation-name: lit-label-last;
+			}
 
-	.is-live .is-active h3 {
-		color: var(--c-on-ink);
-	}
+			.step:last-child .tick {
+				animation-name: tick-pop-last;
+			}
 
-	/* O detalhe de todas as datas ocupa o mesmo lugar, por baixo da linha */
-	.is-live .detail {
-		position: absolute;
-		inset-inline: 0;
-		top: calc(100% + var(--s-6));
-		display: grid;
-		gap: var(--s-3) var(--s-6);
-		opacity: 0;
-		transform: translateY(2rem);
-		transition:
-			opacity 400ms var(--ease-out),
-			transform 650ms var(--ease-out);
-	}
+			.step:last-child .day {
+				color: var(--c-cyan);
+			}
 
-	.is-live .is-past .detail {
-		transform: translateY(-2rem);
-	}
+			.big {
+				display: flex;
+				align-items: baseline;
+				gap: 0.14em;
+				font-family: var(--font-display);
+				font-size: min(clamp(6rem, 2rem + 12vw, 15rem), 30svh);
+				font-weight: 700;
+				line-height: 0.82;
+				letter-spacing: -0.05em;
+				color: var(--c-on-ink);
+			}
 
-	.is-live .is-active .detail {
-		opacity: 1;
-		transform: none;
-	}
+			.what-title {
+				display: block;
+				font-family: var(--font-display);
+				font-size: var(--fs-2);
+				font-weight: 600;
+				letter-spacing: -0.01em;
+				line-height: var(--lh-tight);
+				color: var(--c-on-ink);
+			}
 
-	.is-live .big {
-		display: flex;
-		align-items: baseline;
-		gap: 0.14em;
-		font-family: var(--font-display);
-		font-size: min(clamp(6rem, 2rem + 12vw, 15rem), 30svh);
-		font-weight: 700;
-		line-height: 0.82;
-		letter-spacing: -0.05em;
-		color: var(--c-on-ink);
+			.hint {
+				display: flex;
+				align-items: center;
+				gap: var(--s-2);
+				position: absolute;
+				top: calc(100% + var(--s-6));
+				color: var(--c-on-ink-link);
+				animation-name: hint-out;
+				animation-range: contain 0% contain var(--move-a);
+			}
+
+			/* Ecrãs largos: linha horizontal cortada por um traço em cada data, data em cima e etapa em baixo */
+			@media (min-width: 56rem) {
+				.steps {
+					grid-template-columns: var(--cols);
+				}
+
+				.step {
+					grid-template-columns: minmax(0, 1fr);
+					grid-template-rows: 1fr 1fr;
+					gap: 0;
+					align-items: stretch;
+					padding-inline-start: var(--s-3);
+					border-inline-start: 2px solid var(--c-rule-strong);
+				}
+
+				.when {
+					grid-area: 1 / 1;
+					align-self: end;
+					padding-block: var(--s-4) var(--s-3);
+				}
+
+				.step h3 {
+					grid-area: 2 / 1;
+					padding-block: var(--s-3) var(--s-4);
+					padding-inline-end: var(--s-4);
+				}
+
+				.tick {
+					grid-area: 1 / 1 / 3 / 2;
+					align-self: center;
+					margin-inline-start: calc((var(--s-3) + 1px + 0.4375rem) * -1);
+				}
+
+				.rail {
+					inset-inline: 0;
+					top: 50%;
+					height: 2px;
+					margin-block-start: -1px;
+				}
+
+				.segment {
+					--grow: grow-x;
+					inset-block: 0;
+					left: calc(var(--x) * 100%);
+					width: calc(var(--w) * 100%);
+					transform-origin: left;
+				}
+
+				.detail {
+					grid-template-columns: auto minmax(18rem, 34rem);
+					justify-content: space-between;
+					align-items: end;
+				}
+			}
+
+			/* Ecrãs estreitos: a mesma linha, na vertical, para os nomes das etapas caberem */
+			@media (max-width: 55.99rem) {
+				.stage {
+					--rest: 6svh;
+				}
+
+				.steps {
+					grid-auto-rows: 1fr;
+				}
+
+				.step {
+					grid-template-columns: 1.25rem 4.75rem minmax(0, 1fr);
+					gap: 0 var(--s-2);
+					align-items: center;
+					padding-block: var(--s-2);
+				}
+
+				.when {
+					font-size: var(--fs-1);
+				}
+
+				.tick {
+					justify-self: center;
+				}
+
+				.rail {
+					inset-block: calc(100% / var(--n) / 2);
+					left: calc(0.625rem - 1px);
+					width: 2px;
+				}
+
+				.segment {
+					--grow: grow-y;
+					inset-inline: 0;
+					top: calc(var(--i) / (var(--n) - 1) * 100%);
+					height: calc(100% / (var(--n) - 1));
+					transform-origin: top;
+				}
+
+				.detail,
+				.hint {
+					top: calc(100% + var(--s-4));
+				}
+
+				.big {
+					font-size: min(5.5rem, 12svh);
+				}
+
+				.what-title {
+					display: none;
+				}
+			}
+
+			.hint svg {
+				animation: nudge 1600ms var(--ease-in-out) infinite alternate;
+			}
+		}
 	}
 
 	.month {
@@ -368,149 +520,74 @@ const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b
 		color: var(--c-on-ink-link);
 	}
 
-	.is-final .day {
-		color: var(--c-cyan);
+	@keyframes board-up {
+		from { transform: translateY(var(--rest)); }
+		to { transform: none; }
 	}
 
-	.is-live .what-title {
-		display: block;
-		font-family: var(--font-display);
-		font-size: var(--fs-2);
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: var(--lh-tight);
-		color: var(--c-on-ink);
+	@keyframes hint-out {
+		to { opacity: 0; }
 	}
 
-	.is-live .hint {
-		display: flex;
-		align-items: center;
-		gap: var(--s-2);
-		position: absolute;
-		top: calc(100% + var(--s-6));
-		color: var(--c-on-ink-link);
-		transition: opacity 300ms var(--ease-out);
+	@keyframes glow {
+		from { opacity: 0; }
+		to { opacity: 0.32; }
 	}
 
-	.is-telling .hint {
-		opacity: 0;
+	@keyframes appear {
+		from { opacity: 0; }
+		to { opacity: 1; }
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.hint svg {
-			animation: nudge 1600ms var(--ease-in-out) infinite alternate;
-		}
+	@keyframes grow-x {
+		from { transform: scaleX(0); }
+		to { transform: scaleX(1); }
+	}
+
+	@keyframes grow-y {
+		from { transform: scaleY(0); }
+		to { transform: scaleY(1); }
+	}
+
+	@keyframes tick-pop {
+		0%, 100% { transform: none; }
+		20%, 80% { transform: scale(1.4); }
+	}
+
+	@keyframes tick-pop-last {
+		0% { transform: none; }
+		20%, 100% { transform: scale(1.4); }
+	}
+
+	/* Cada data entra e sai sem se cruzar com a seguinte: os intervalos não se sobrepõem */
+	@keyframes detail {
+		0% { opacity: 0; transform: translateY(2rem); }
+		20%, 80% { opacity: 1; transform: none; }
+		100% { opacity: 0; transform: translateY(-2rem); }
+	}
+
+	@keyframes detail-last {
+		0% { opacity: 0; transform: translateY(2rem); }
+		20%, 100% { opacity: 1; transform: none; }
+	}
+
+	@keyframes lit-date {
+		20%, 80% { color: var(--c-cyan); }
+	}
+
+	@keyframes lit-date-last {
+		20%, 100% { color: var(--c-cyan); }
+	}
+
+	@keyframes lit-label {
+		20%, 80% { color: var(--c-on-ink); }
+	}
+
+	@keyframes lit-label-last {
+		20%, 100% { color: var(--c-on-ink); }
 	}
 
 	@keyframes nudge {
 		to { transform: translateY(0.3rem); }
-	}
-
-	/* Ecrãs largos: linha horizontal cortada por um traço em cada data, data em cima e etapa em baixo */
-	@media (min-width: 56rem) {
-		.is-live .steps {
-			grid-template-columns: var(--cols);
-		}
-
-		.is-live .step {
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: 1fr 1fr;
-			gap: 0;
-			align-items: stretch;
-			padding-inline-start: var(--s-3);
-			border-inline-start: 2px solid var(--c-rule-strong);
-			transition: border-color 300ms var(--ease-out);
-		}
-
-		.is-live .step.is-past,
-		.is-live .step.is-active {
-			border-inline-start-color: var(--c-cyan);
-		}
-
-		.is-live .step .when {
-			grid-area: 1 / 1;
-			align-self: end;
-			padding-block: var(--s-4) var(--s-3);
-		}
-
-		.is-live .step h3 {
-			grid-area: 2 / 1;
-			padding-block: var(--s-3) var(--s-4);
-			padding-inline-end: var(--s-4);
-		}
-
-		.is-live .tick {
-			grid-area: 1 / 1 / 3 / 2;
-			align-self: center;
-			margin-inline-start: calc((var(--s-3) + 1px + 0.4375rem) * -1);
-		}
-
-		.is-live .rail {
-			inset-inline: 0;
-			top: 50%;
-			height: 2px;
-			margin-block-start: -1px;
-		}
-
-		.rail-fill {
-			transform: scaleX(var(--fill-x, 0));
-			transform-origin: left;
-		}
-
-		.is-live .detail {
-			grid-template-columns: auto minmax(18rem, 34rem);
-			justify-content: space-between;
-			align-items: end;
-		}
-	}
-
-	/* Ecrãs estreitos: a mesma linha, na vertical, para os nomes das etapas caberem */
-	@media (max-width: 55.99rem) {
-		.is-live .stage {
-			--rest: 6svh;
-		}
-
-		.is-live .steps {
-			grid-auto-rows: 1fr;
-		}
-
-		.is-live .step {
-			grid-template-columns: 1.25rem 4.75rem minmax(0, 1fr);
-			gap: 0 var(--s-2);
-			align-items: center;
-			padding-block: var(--s-2);
-		}
-
-		.is-live .when {
-			font-size: var(--fs-1);
-		}
-
-		.is-live .tick {
-			justify-self: center;
-		}
-
-		.is-live .rail {
-			inset-block: calc(100% / var(--n) / 2);
-			left: calc(0.625rem - 1px);
-			width: 2px;
-		}
-
-		.rail-fill {
-			transform: scaleY(var(--fill, 0));
-			transform-origin: top;
-		}
-
-		.is-live .detail,
-		.is-live .hint {
-			top: calc(100% + var(--s-4));
-		}
-
-		.is-live .big {
-			font-size: min(5.5rem, 12svh);
-		}
-
-		.is-live .what-title {
-			display: none;
-		}
 	}
 </style>

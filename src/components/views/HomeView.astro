@@ -80,6 +80,8 @@ const daysText = (d: Date) => {
 	const n = Math.ceil((d.getTime() - Date.now()) / 86_400_000);
 	return n <= 0 ? nextDays.today : n === 1 ? nextDays.one : nextDays.many.replace('{n}', String(n));
 };
+// Palavras separadas já no HTML: cada uma acende por CSS, com a sua parte do percurso de scroll
+const statementWords = copy.statement.split(' ');
 const heroPhoto = photos.gaiaMargem;
 const placePhoto = photos.serraDoPilar;
 
@@ -158,7 +160,7 @@ const jsonLd = {
 
 	<section class="why" aria-labelledby="why-title">
 		<div class="container why-grid">
-			<h2 id="why-title" data-words>{copy.statement}</h2>
+			<h2 id="why-title">{statementWords.map((w, i) => (<Fragment><span class="word" style={`--p0: ${(i / statementWords.length).toFixed(3)}; --p1: ${((i + 1) / statementWords.length).toFixed(3)}`}>{w}</span>{' '}</Fragment>))}</h2>
 			<div class="why-side">
 				<p>{copy.origin}</p>
 				<dl class="numbers">
@@ -267,7 +269,7 @@ const jsonLd = {
 </BaseLayout>
 
 <script>
-	import '../../scripts/scroll-story';
+	import '../../scripts/days-left';
 </script>
 
 <style>
@@ -509,14 +511,24 @@ const jsonLd = {
 		text-wrap: pretty;
 	}
 
-	/* Antes de acender mantém 4.1:1, suficiente para texto deste tamanho */
-	.why h2.is-live :global(.word) {
-		color: var(--c-rule-strong);
-		transition: color 240ms var(--ease-out);
+	/* Frase que acende ao entrar no ecrã. Opacity anima fora do thread principal; a 0.5 mantém 3:1 */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.why h2 {
+				view-timeline-name: --statement;
+			}
+
+			.word {
+				animation: word-on linear both;
+				animation-timeline: --statement;
+				animation-range: entry calc(15% + var(--p0) * 70%) entry calc(15% + var(--p1) * 70%);
+			}
+		}
 	}
 
-	.why h2.is-live :global(.word.is-lit) {
-		color: var(--c-text-strong);
+	@keyframes word-on {
+		from { opacity: 0.5; }
+		to { opacity: 1; }
 	}
 
 	.why-side > * + * {
@@ -636,19 +648,19 @@ const jsonLd = {
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* A fotografia abre até às margens quando entra no ecrã */
+		/* A fotografia assenta quando entra no ecrã: transform corre fora do thread principal */
 		@supports (animation-timeline: view()) {
-			.place-photo {
+			.place-photo :global(img) {
 				animation: open linear both;
 				animation-timeline: view();
-				animation-range: entry 0% cover 45%;
+				animation-range: entry 0% cover 50%;
 			}
 		}
 	}
 
 	@keyframes open {
-		from { clip-path: inset(6% 8% round var(--radius)); }
-		to { clip-path: inset(0); }
+		from { transform: scale(1.12); }
+		to { transform: none; }
 	}
 
 	/* ---------- Secções que aparecem quando há conteúdo ---------- */
