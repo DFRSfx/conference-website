@@ -1,11 +1,14 @@
 ---
-// Marca ISCCT (globo); decorativa, o nome ao lado é o texto acessível
+// Logótipo completo ISCCT (globo + tipografia oficial)
 interface Props {
 	size?: number;
+	height?: number;
 	onDark?: boolean;
 }
 
-const { size = 36 } = Astro.props;
+const { size, height = size ?? 40, onDark = false } = Astro.props;
+const src = onDark ? '/logos/logo-white.png' : '/logos/logo-dark.png';
+const width = Math.round(height * (492 / 154));
 ---
 
-<img class="logo" src="/logos/iscct-mark.png" alt="" width={size} height={size} decoding="async" />
+<img class="logo" src={src} alt="ISCCT 2026" width={width} height={height} decoding="async" />
