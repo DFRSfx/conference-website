@@ -1,10 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Timeline from '../Timeline.astro';
-import Carousel from '../Carousel.astro';
-import ParallaxHero from '../ParallaxHero.astro';
+import DateStory from '../DateStory.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
+import { photos } from '../../config/photos';
 import { defaultLang, hiddenRoutes, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
 import { formatDate, pageMeta, t } from '../../i18n/ui';
 import { getDates, getNews } from '../../lib/content';
@@ -12,11 +12,14 @@ import { getDates, getNews } from '../../lib/content';
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const day = formatDate(new Date(site.start), lang, { day: 'numeric', month: 'long', year: 'numeric' });
+const dayShort = formatDate(new Date(site.start), lang, { day: 'numeric', month: 'long' });
 const news = (await getNews(lang)).slice(0, 3);
 const dates = await getDates();
 const keynotes = (await getCollection('speakers'))
 	.filter((s) => s.data.kind === 'keynote')
 	.sort((a, b) => a.data.order - b.data.order);
+const teams = (await getCollection('teams')).sort((a, b) => a.data.order - b.data.order);
+const students = new Set(teams.flatMap((team) => team.data.members)).size;
 
 // Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
 const primary = site.links.submit
@@ -25,70 +28,60 @@ const primary = site.links.submit
 
 const copy = {
 	pt: {
-		intro: 'Conferência académica organizada por estudantes, com submissão e revisão de trabalhos científicos e apresentação em sessões.',
+		intro: 'Uma conferência científica organizada por estudantes, com submissão, revisão e apresentação de trabalhos.',
 		about: 'Sobre a conferência',
-		carousel: 'Fotografias de Vila Nova de Gaia e ilustrativas da conferência',
-		meta: ['Data', 'Local', 'Área'],
-		pendingLabel: 'A anunciar',
-		pending: 'normas de submissão, inscrição e programa. As datas do cronograma são uma proposta e podem mudar.',
-		timeline: 'Cronograma',
-		timelineMore: 'Todas as datas',
-		orgTitle: 'Uma conferência feita por estudantes',
-		orgText: 'A ISCCT2026 nasce na unidade curricular de Metodologias de Investigação do Mestrado em Engenharia Informática do ISLA Gaia: os estudantes organizam uma conferência científica, com submissão e revisão de trabalhos e apresentação em sessões.',
-		roles: [
-			['Estudantes', 'Organização executiva'],
-			['Docente', 'Aconselhamento científico e pedagógico'],
-		],
-		orgMore: 'Comissões',
-		teamsLabel: 'Equipas da organização',
+		when: 'Quando',
+		where: 'Onde',
+		area: 'Área',
+		statement: 'Uma conferência científica a sério, construída por estudantes, com as regras de uma conferência real.',
+		origin: 'A ISCCT2026 nasce na unidade curricular de Metodologias de Investigação do Mestrado em Engenharia Informática do ISLA Gaia. O docente aconselha; a organização é dos estudantes.',
+		teams: 'equipas',
+		students: 'estudantes',
+		orgMore: 'Conhecer as comissões',
+		placeTitle: 'Na margem sul do Douro, em frente ao Porto',
+		placeMore: 'Como é o local',
 		keynotes: 'Oradores principais',
 		programMore: 'Programa',
 		news: 'Notícias',
-		ctaTitle: `Guarda a data: ${formatDate(new Date(site.start), lang, { day: 'numeric', month: 'long' })}`,
-		ctaText: `${site.venue.name.pt}, ${site.city}. Os prazos de submissão serão publicados em Datas importantes.`,
+		ctaTitle: `Guarda a data: ${dayShort}`,
+		ctaText: `${site.venue.name.pt}, ${site.city}.`,
+		photo: 'Foto',
 	},
 	en: {
-		intro: 'An academic conference organised by students, with submission and review of scientific papers and presentations in sessions.',
+		intro: 'A scientific conference organised by students, with paper submission, review and presentation.',
 		about: 'About the conference',
-		carousel: 'Photos of Vila Nova de Gaia and illustrative photos of the conference',
-		meta: ['Date', 'Venue', 'Area'],
-		pendingLabel: 'To be announced',
-		pending: 'submission guidelines, registration and programme. Timeline dates are a proposal and may change.',
-		timeline: 'Timeline',
-		timelineMore: 'All dates',
-		orgTitle: 'A conference made by students',
-		orgText: 'ISCCT2026 comes out of the Research Methodologies course of the MSc in Computer Engineering at ISLA Gaia: students organise a scientific conference, with submission and review of papers and presentations in sessions.',
-		roles: [
-			['Students', 'Executive organisation'],
-			['Lecturer', 'Scientific and pedagogical advice'],
-		],
-		orgMore: 'Committees',
-		teamsLabel: 'Organising teams',
+		when: 'When',
+		where: 'Where',
+		area: 'Area',
+		statement: 'A real scientific conference, built by students, under the rules of a real conference.',
+		origin: 'ISCCT2026 comes out of the Research Methodologies course of the MSc in Computer Engineering at ISLA Gaia. The lecturer advises; the organising belongs to the students.',
+		teams: 'teams',
+		students: 'students',
+		orgMore: 'Meet the committees',
+		placeTitle: 'On the south bank of the Douro, facing Porto',
+		placeMore: 'About the venue',
 		keynotes: 'Keynote speakers',
 		programMore: 'Programme',
 		news: 'News',
-		ctaTitle: `Save the date: ${formatDate(new Date(site.start), lang, { day: 'numeric', month: 'long' })}`,
-		ctaText: `${site.venue.name.en}, ${site.city}. Submission deadlines will be posted under Important dates.`,
+		ctaTitle: `Save the date: ${dayShort}`,
+		ctaText: `${site.venue.name.en}, ${site.city}.`,
+		photo: 'Photo',
 	},
 }[lang];
 
 const isKey = (k?: string): k is RouteKey => !!k && k in routes;
 
-// Próxima etapa do calendário; o script recalcula os dias no browser para não ficar desatualizado entre deploys
 const next = dates.find((d) => d.status === 'next');
-const daysLeft = next ? Math.ceil((next.data.date.getTime() - Date.now()) / 86_400_000) : 0;
-const nextCopy = {
-	pt: { label: 'Próxima etapa', today: 'É hoje', one: 'Falta 1 dia', many: 'Faltam {n} dias' },
-	en: { label: 'Next step', today: 'Today', one: '1 day to go', many: '{n} days to go' },
+const nextDays = {
+	pt: { today: 'É hoje', one: 'Falta 1 dia', many: 'Faltam {n} dias' },
+	en: { today: 'Today', one: '1 day to go', many: '{n} days to go' },
 }[lang];
-const titleWords = site.fullName[lang].split(' ');
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-const prev = next ? dates.filter((d) => d.status === 'done').at(-1) : undefined;
-const span = prev && next ? next.data.date.getTime() - prev.data.date.getTime() : 0;
-const pct = span ? Math.min(Math.max((Date.now() - prev!.data.date.getTime()) / span, 0), 1) : 0;
-const short = (d: Date) => `${d.getUTCDate()} ${formatDate(d, lang, { month: 'short' }).replace('.', '')}`;
-const teams = (await getCollection('teams')).sort((a, b) => a.data.order - b.data.order);
-const daysText = (n: number) => (n <= 0 ? nextCopy.today : n === 1 ? nextCopy.one : nextCopy.many.replace('{n}', String(n)));
+const daysText = (d: Date) => {
+	const n = Math.ceil((d.getTime() - Date.now()) / 86_400_000);
+	return n <= 0 ? nextDays.today : n === 1 ? nextDays.one : nextDays.many.replace('{n}', String(n));
+};
+const heroPhoto = photos.gaiaMargem;
+const placePhoto = photos.serraDoPilar;
 
 // schema.org Event para resultados de pesquisa (só factos confirmados)
 const jsonLd = {
@@ -115,130 +108,96 @@ const jsonLd = {
 	<script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
 	<section class="hero" aria-labelledby="hero-title">
-		<div class="container hero-inner">
+		<div class="hero-photo">
+			<Picture
+				src={heroPhoto.src}
+				alt={heroPhoto.alt[lang]}
+				formats={['avif', 'webp']}
+				width={2000}
+				height={3020}
+				sizes="100vw"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</div>
+
+		<div class="hero-body">
 			<h1 id="hero-title">
-				<span class="acronym">{site.name}</span>
-				<span class="title">{titleWords.map((w, i) => (<Fragment><span class="w" style={`--i:${i}`}><span>{w}</span></span>{' '}</Fragment>))}</span>
+				<span class="visually-hidden">{site.name}: </span>
+				<span class="mark" aria-hidden="true">{[...site.name].map((c, i) => <span class="ch" style={`--i:${i}`}><span>{c}</span></span>)}</span>
+				<span class="full">{site.fullName[lang]}</span>
 			</h1>
-			<div class="hero-rule" aria-hidden="true"></div>
-			<div class="hero-grid">
-				<div class="hero-main">
-					<p class="intro">{copy.intro}</p>
-					<dl class="meta">
-						<div><dt>{copy.meta[0]}</dt><dd>{day}</dd></div>
-						<div><dt>{copy.meta[1]}</dt><dd>{site.venue.name[lang]}, {site.city}</dd></div>
-						<div><dt>{copy.meta[2]}</dt><dd>{site.area[lang]}</dd></div>
-					</dl>
-					<div class="cluster actions">
-						<a class="btn btn--primary" href={primary.href}>{primary.label}</a>
-						<a class="btn btn--secondary" href={localizePath('about', lang)}>{copy.about}</a>
-					</div>
+			<div class="hero-side">
+				<p class="intro">{copy.intro}</p>
+				<div class="cluster">
+					<a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+					<a class="btn btn--secondary" href={localizePath('about', lang)}>{copy.about}</a>
 				</div>
-				{
-					next && (
-						<aside class="next" aria-label={nextCopy.label}>
-							<p class="next-label">{nextCopy.label}</p>
-							<p class="next-title">{next.data.label[lang]}</p>
-							<p class="next-date">
-								<time datetime={next.data.date.toISOString().slice(0, 10)}>{formatDate(next.data.date, lang)}</time>
-								{next.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
-							</p>
-							<p class="next-days" data-target={next.data.date.toISOString().slice(0, 10)} data-today={nextCopy.today} data-one={nextCopy.one} data-many={nextCopy.many}>
-								{daysText(daysLeft)}
-							</p>
-							{prev && (
-								<div class="np" data-from={iso(prev.data.date)} data-to={iso(next.data.date)}>
-									<div class="np-bar" aria-hidden="true"><span style={`--p:${pct.toFixed(3)}`} /></div>
-									<p class="np-ends">
-										<span>{prev.data.label[lang]}, {short(prev.data.date)}</span>
-										<span>{short(next.data.date)}</span>
-									</p>
-								</div>
-							)}
-							<a href={localizePath('dates', lang)}>{tr('dates.all')}</a>
-						</aside>
-					)
-				}
 			</div>
-			<p class="pending">
-				<span class="badge">{copy.pendingLabel}</span>
-				<span>{copy.pending}</span>
-			</p>
+		</div>
+
+		<dl class="facts">
+			<div><dt>{copy.when}</dt><dd>{day}</dd></div>
+			<div><dt>{copy.where}</dt><dd>{site.venue.name[lang]}, {site.city}</dd></div>
+			{
+				next ? (
+					<div>
+						<dt>{next.data.label[lang]}</dt>
+						<dd>
+							<span data-days={next.data.date.toISOString().slice(0, 10)} data-today={nextDays.today} data-one={nextDays.one} data-many={nextDays.many}>{daysText(next.data.date)}</span>
+							{next.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
+						</dd>
+					</div>
+				) : (
+					<div><dt>{copy.area}</dt><dd>{site.area[lang]}</dd></div>
+				)
+			}
+		</dl>
+		<a class="credit" href={heroPhoto.url} rel="noopener">{copy.photo}: {heroPhoto.author}</a>
+	</section>
+
+	<section class="why" aria-labelledby="why-title">
+		<div class="container why-grid">
+			<h2 id="why-title" data-words>{copy.statement}</h2>
+			<div class="why-side">
+				<p>{copy.origin}</p>
+				<dl class="numbers">
+					<div><dt>{copy.teams}</dt><dd>{teams.length}</dd></div>
+					<div><dt>{copy.students}</dt><dd>{students}</dd></div>
+				</dl>
+				<ul class="teams" role="list">
+					{teams.map((team) => <li>{team.data.name[lang]}</li>)}
+				</ul>
+				<p><a href={localizePath('committees', lang)}>{copy.orgMore}</a></p>
+			</div>
 		</div>
 	</section>
 
-	<div class="hero-photos">
-		<Carousel lang={lang} label={copy.carousel} ratio="21 / 9" sizes="100vw" items={['gaiaMargem', 'sessaoApresentacao', 'ponteLuisI', 'programacao']} />
-	</div>
+	{dates.length >= 2 && <DateStory lang={lang} />}
 
-	<script is:inline>
-		// Dias até à próxima etapa: recalculados no browser e contados de 0 até ao valor (uma vez, ao carregar)
-		(() => {
-			const el = document.querySelector('.next-days');
-			if (!el) return;
-			const n = Math.ceil((Date.parse(el.dataset.target) - Date.now()) / 86400000);
-			const text = (k) => (k <= 0 ? el.dataset.today : k === 1 ? el.dataset.one : el.dataset.many.replace('{n}', k));
-			if (n <= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return (el.textContent = text(n));
-			const t0 = performance.now() + 500;
-			const step = (t) => {
-				const p = Math.min(Math.max((t - t0) / 900, 0), 1);
-				el.textContent = text(Math.max(1, Math.round(n * (1 - Math.pow(1 - p, 3)))));
-				if (p < 1) requestAnimationFrame(step);
-			};
-			requestAnimationFrame(step);
-		})();
-		// Barra entre a etapa anterior e a próxima: recalculada hoje e preenchida depois da entrada do painel
-		(() => {
-			const np = document.querySelector('.np');
-			if (!np) return;
-			const from = Date.parse(np.dataset.from);
-			const p = Math.min(Math.max((Date.now() - from) / (Date.parse(np.dataset.to) - from), 0), 1);
-			const bar = np.querySelector('.np-bar');
-			bar.firstElementChild.style.setProperty('--p', p.toFixed(3));
-			setTimeout(() => bar.classList.add('go'), 1100);
-		})();
-	</script>
-
-	<ParallaxHero title="ISCCT 2026" subtitle={copy.intro} tag="Vila Nova de Gaia • 2 Dez 2026" />
-
-	{
-		dates.length >= 2 && (
-			<section class="band" aria-labelledby="tl-title">
-				<div class="container">
-					<div class="section-head">
-						<h2 id="tl-title">{copy.timeline}</h2>
-						<a href={localizePath('dates', lang)}>{copy.timelineMore}</a>
-					</div>
-					<Timeline lang={lang} />
-				</div>
-			</section>
-		)
-	}
-
-	<section class="band band--ink" aria-labelledby="org-title">
-		<div class="container org" data-reveal>
-			<h2 id="org-title" class="h-loud">{copy.orgTitle}</h2>
-			<div class="org-text">
-				<p>{copy.orgText}</p>
-				<dl class="roles">
-					{
-						copy.roles.map(([k, v]) => (
-							<div>
-								<dt>{k}</dt>
-								<dd>{v}</dd>
-							</div>
-						))
-					}
-				</dl>
-				<p><a class="btn btn--on-ink" href={localizePath('committees', lang)}>{copy.orgMore}</a></p>
+	<section class="place" aria-labelledby="place-title">
+		<figure class="place-photo">
+			<Picture
+				src={placePhoto.src}
+				alt={placePhoto.alt[lang]}
+				formats={['avif', 'webp']}
+				width={2000}
+				height={1100}
+				fit="cover"
+				sizes="100vw"
+				loading="lazy"
+			/>
+		</figure>
+		<div class="container place-text">
+			<div>
+				<p class="place-venue">{site.venue.name[lang]}, {site.city}</p>
+				<h2 id="place-title">{copy.placeTitle}</h2>
 			</div>
+			<p class="place-links">
+				<a href={localizePath('venue', lang)}>{copy.placeMore}</a>
+				<a class="credit-light" href={placePhoto.url} rel="noopener">{copy.photo}: {placePhoto.author}</a>
+			</p>
 		</div>
-		<div class="marquee" aria-hidden="true">
-			<div class="marquee-track">
-				{[...teams, ...teams].map((team) => <span>{team.data.name[lang]}</span>)}
-			</div>
-		</div>
-		<p class="visually-hidden">{copy.teamsLabel}: {teams.map((team) => team.data.name[lang]).join(', ')}.</p>
 	</section>
 
 	{
@@ -267,7 +226,7 @@ const jsonLd = {
 
 	{
 		news.length > 0 && (
-			<section class="band band--tint" aria-labelledby="news-title">
+			<section class="band" aria-labelledby="news-title">
 				<div class="container">
 					<div class="section-head">
 						<h2 id="news-title">{copy.news}</h2>
@@ -293,13 +252,13 @@ const jsonLd = {
 		)
 	}
 
-	<section class="band band--tint" aria-labelledby="cta-title">
-		<div class="container cta" data-reveal>
+	<section class="cta" aria-labelledby="cta-title">
+		<div class="container cta-inner" data-reveal>
 			<div>
 				<h2 id="cta-title">{copy.ctaTitle}</h2>
 				<p>{copy.ctaText}</p>
 			</div>
-			<a class="btn btn--primary" href="/datas.ics" download>
+			<a class="btn btn--on-primary" href="/datas.ics" download>
 				<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="12" rx="2"></rect><path d="M2.5 7.5h13M6 2v3M12 2v3"></path></svg>
 				{tr('cta.calendar')}
 			</a>
@@ -307,549 +266,409 @@ const jsonLd = {
 	</section>
 </BaseLayout>
 
-<style>
-	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
-	h1,
-	h2 {
-		overflow-wrap: break-word;
-		min-width: 0;
-		text-wrap: balance;
-	}
+<script>
+	import '../../scripts/scroll-story';
+</script>
 
-	/* ---------- Hero: branco, linhas finas; o vermelho fica para o que importa ---------- */
-	/* Hero azul-marinho do cartaz: as cores claras são redefinidas aqui e repostas no painel .next */
+<style>
+	/* ---------- Hero: o nome da conferência pousado sobre o Douro ---------- */
 	.hero {
-		--c-bg: var(--c-ink);
 		--c-text: #ffffff;
 		--c-text-strong: #ffffff;
-		--c-text-muted: var(--c-on-ink-muted);
-		--c-border: rgba(255, 255, 255, 0.16);
+		--c-text-muted: #e4edf4;
 		--c-primary: var(--c-cyan);
 		--c-primary-hover: var(--c-sky);
 		--c-on-primary: var(--c-ink);
-		--c-surface: rgba(255, 255, 255, 0.1);
+		--c-focus: var(--c-on-ink-focus);
+		--c-surface-warm: rgba(255, 255, 255, 0.16);
 		position: relative;
 		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		min-height: calc(100svh - var(--header-h));
 		overflow: hidden;
-		padding-block: var(--s-8) var(--s-7);
+		padding-block-start: var(--s-9);
+		padding-inline: var(--gutter);
 		background: var(--c-ink);
 		color: var(--c-text);
 	}
 
-	/* Rede de hexágonos do cartaz, à direita, a derivar devagar */
-	.hero::before {
+	.hero-photo {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+	}
+
+	.hero-photo :global(picture) {
+		height: 100%;
+	}
+
+	.hero-photo :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 63%;
+	}
+
+	/* Escurece só onde há texto; a parte de cima da fotografia fica limpa */
+	.hero::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='194' viewBox='0 0 168 194'%3E%3Cg fill='none' stroke='%2355c9f5' stroke-width='1.6'%3E%3Cpath d='M42 2 126 2 168 97 126 192 42 192 0 97Z'/%3E%3C/g%3E%3Cg fill='%2355c9f5'%3E%3Ccircle cx='42' cy='2' r='4'/%3E%3Ccircle cx='126' cy='2' r='4'/%3E%3Ccircle cx='168' cy='97' r='4'/%3E%3Ccircle cx='126' cy='192' r='4'/%3E%3Ccircle cx='42' cy='192' r='4'/%3E%3Ccircle cx='0' cy='97' r='4'/%3E%3C/g%3E%3C/svg%3E");
-		background-size: 168px 194px;
-		opacity: 0.55;
-		mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
-		animation: drift 60s linear infinite;
+		background: linear-gradient(to top, var(--c-ink) 4%, rgba(13, 27, 42, 0.84) 42%, rgba(13, 27, 42, 0.12) 74%, rgba(13, 27, 42, 0.26) 100%);
 	}
 
-	@keyframes drift {
-		to { background-position: 168px -194px; }
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero::before {
-			animation: none;
+	/* No telemóvel a fotografia fica inteira e o texto ocupa mais de metade: o véu sobe */
+	@media (max-width: 55.99rem) {
+		.hero::after {
+			background: linear-gradient(to top, var(--c-ink) 30%, rgba(13, 27, 42, 0.9) 56%, rgba(13, 27, 42, 0.45) 70%, rgba(13, 27, 42, 0.1) 86%);
 		}
 	}
 
-	.hero .btn--secondary {
-		border-color: rgba(255, 255, 255, 0.7);
-	}
-
-	.hero h1 {
-		font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem);
-		font-family: var(--font-display);
-		font-weight: 600;
-		line-height: 1.04;
-		letter-spacing: -0.03em;
-		max-width: 17ch;
-		color: var(--c-text-strong);
-	}
-
-	.acronym {
-		display: block;
-		margin-block-end: var(--s-5);
-		font-family: var(--font-meta);
-		font-size: 1rem;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-		color: var(--c-primary);
-	}
-
-	/* Cada palavra sobe dentro de uma máscara */
-	.w {
-		display: inline-block;
-		overflow: hidden;
-		vertical-align: top;
-		padding-block-end: 0.08em;
-	}
-
-	.w > span {
-		display: inline-block;
-	}
-
-	.hero-rule {
-		height: 1px;
-		margin-block-start: var(--s-7);
-		background: var(--c-border);
-		transform-origin: left;
-	}
-
-	.hero-grid {
+	.hero-body {
 		display: grid;
-		gap: var(--s-6);
-		padding-block-start: var(--s-6);
+		gap: var(--s-5) var(--s-7);
+		align-items: end;
 	}
 
-	.hero-main > * + * {
-		margin-block-start: var(--s-5);
+	h1 {
+		font-size: inherit;
+		letter-spacing: 0;
+	}
+
+	.mark {
+		display: flex;
+		font-size: clamp(3.25rem, min(17.6vw, 34svh), 19rem);
+		font-weight: 700;
+		line-height: 0.92;
+		letter-spacing: -0.045em;
+	}
+
+	/* Cada letra sobe dentro de uma máscara */
+	.ch {
+		display: block;
+		overflow: hidden;
+		padding-block-end: 0.06em;
+		margin-block-end: -0.06em;
+	}
+
+	.ch > span {
+		display: block;
+	}
+
+	.full {
+		display: block;
+		max-width: 24ch;
+		margin-block-start: var(--s-4);
+		font-size: var(--fs-2);
+		font-weight: 500;
+		line-height: var(--lh-snug);
+		letter-spacing: -0.01em;
+	}
+
+	.hero-side > * + * {
+		margin-block-start: var(--s-4);
 	}
 
 	.intro {
-		font-size: var(--fs-1);
-		line-height: 1.5;
 		max-width: 46ch;
+		font-size: var(--fs-1);
+		line-height: 1.45;
 		color: var(--c-text-muted);
 	}
 
-	.meta {
+	.hero .btn--secondary {
+		border-color: rgba(255, 255, 255, 0.75);
+	}
+
+	.facts {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
-		gap: var(--s-4) 0;
+		margin-block-start: var(--s-6);
+		border-block-start: 1px solid rgba(255, 255, 255, 0.24);
 	}
 
-	.meta div {
-		padding-inline-end: var(--s-5);
+	.facts > div {
+		padding-block: var(--s-3);
 	}
 
-	.meta div + div {
-		padding-inline-start: var(--s-5);
-		border-inline-start: 1px solid var(--c-border);
-	}
-
-	@media (max-width: 39.99rem) {
-		.meta div + div {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-	}
-
-	.meta dt {
+	.facts dt {
 		font-family: var(--font-meta);
 		font-size: var(--fs--1);
 		color: var(--c-text-muted);
 	}
 
-	.meta dd {
-		margin: 0;
-		font-weight: 500;
-		line-height: var(--lh-snug);
-		color: var(--c-text-strong);
-	}
-
-	.actions {
-		padding-block-start: var(--s-2);
-	}
-
-	/* Próxima etapa: o único bloco com cor, porque muda com o calendário */
-	.next {
-		--c-bg: #ffffff;
-		--c-text: #1f2a37;
-		--c-text-strong: #0d1b2a;
-		--c-text-muted: #556270;
-		--c-border: #e2e8ee;
-		--c-primary: #0a6cc2;
-		--c-on-primary: #ffffff;
-		--c-surface: #f3f6f9;
-		align-self: start;
-		display: grid;
-		gap: var(--s-2);
-		padding: var(--s-5) var(--s-6);
-		background: var(--c-bg);
-		border: 1px solid var(--c-border);
-		border-block-start: 3px solid var(--c-primary);
-		border-radius: var(--radius);
-	}
-
-	.next-label {
-		display: flex;
-		align-items: center;
-		gap: var(--s-2);
-		font-family: var(--font-meta);
-		font-size: var(--fs--1);
-		color: var(--c-primary);
-	}
-
-	/* Ponto "ao vivo": pulsa devagar para dizer que este bloco acompanha o calendário */
-	.next-label::before {
-		content: '';
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		background: var(--c-primary);
-		box-shadow: 0 0 0 0 rgba(10, 108, 194, 0.45);
-		animation: pulse 2.4s var(--ease-out) infinite;
-	}
-
-	@keyframes pulse {
-		0% { box-shadow: 0 0 0 0 rgba(10, 108, 194, 0.45); }
-		70%, 100% { box-shadow: 0 0 0 0.6rem rgba(10, 108, 194, 0); }
-	}
-
-	.next-title {
-		font-size: var(--fs-2);
-		font-weight: 400;
-		line-height: 1.15;
-		color: var(--c-text-strong);
-	}
-
-	.next-date {
+	.facts dd {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--s-2);
+		gap: var(--s-1) var(--s-3);
+		margin: 0;
+		font-size: var(--fs-1);
 		font-weight: 500;
+		line-height: var(--lh-snug);
 	}
 
-	.next-days {
-		margin-block: var(--s-2);
-		padding-block: var(--s-3);
-		border-block: 1px solid var(--c-border);
-		font-size: var(--fs-3);
-		font-family: var(--font-display);
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		color: var(--c-primary);
-		font-variant-numeric: tabular-nums;
+	.credit {
+		position: absolute;
+		top: var(--s-3);
+		right: var(--gutter);
+		font-size: 0.75rem;
+		color: #ffffff;
+		text-shadow: 0 1px 3px rgba(13, 27, 42, 0.8);
 	}
 
-	.next a {
-		font-weight: 500;
+	@media (min-width: 56rem) {
+		.hero-body {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		h1 {
+			display: contents;
+		}
+
+		.mark {
+			grid-column: 1 / -1;
+		}
+
+		.full {
+			margin: 0;
+			align-self: start;
+		}
+
+		.hero-side {
+			max-width: 30rem;
+		}
+
+		.facts {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--s-6);
+		}
 	}
 
-	.np {
-		display: grid;
-		gap: var(--s-2);
-		margin-block-end: var(--s-2);
-	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-photo :global(img) {
+			animation: settle 1800ms var(--ease-out) both;
+		}
 
-	.np-bar {
-		height: 4px;
-		border-radius: 2px;
-		background: var(--c-border);
-		overflow: hidden;
-	}
+		.ch > span {
+			animation: rise 900ms var(--ease-out) both;
+			animation-delay: calc(120ms + var(--i) * 45ms);
+		}
 
-	.np-bar span {
-		display: block;
-		height: 100%;
-		width: calc(var(--p) * 100%);
-		background: var(--c-primary);
-		border-radius: inherit;
-	}
+		.full,
+		.hero-side,
+		.facts {
+			animation: fade 800ms var(--ease-out) 650ms both;
+		}
 
-	:global(.js) .np-bar span {
-		width: 0;
-		transition: width 1400ms cubic-bezier(0.65, 0, 0.35, 1);
-	}
-
-	:global(.js) .np-bar.go span {
-		width: calc(var(--p) * 100%);
-	}
-
-	.np-ends {
-		display: flex;
-		justify-content: space-between;
-		gap: var(--s-3);
-		font-size: var(--fs--1);
-		color: var(--c-text-muted);
-	}
-
-	/* Fotografias: assentam (zoom 1.12 para 1) enquanto entram no ecrã; só onde o browser suporta */
-	.hero-photos :global(.slide figure) {
-		overflow: hidden;
-	}
-
-	@supports (animation-timeline: view()) {
-		@media (prefers-reduced-motion: no-preference) {
-			.hero-photos :global(.slide img) {
-				animation: settle linear both;
-				animation-timeline: view();
-				animation-range: entry 0% cover 55%;
+		/* A fotografia fica para trás ao fazer scroll; sem suporte, fica simplesmente parada */
+		@supports (animation-timeline: scroll()) {
+			.hero-photo {
+				animation: drift linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 100vh;
 			}
 		}
 	}
 
 	@keyframes settle {
-		from { transform: scale(1.14); }
-		to { transform: none; }
-	}
-
-	.pending {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--s-2) var(--s-3);
-		margin-block-start: var(--s-7);
-		font-size: var(--fs--1);
-		color: var(--c-text-muted);
-	}
-
-	/* Sequência de entrada: só aqui, uma vez */
-	@media (prefers-reduced-motion: no-preference) {
-		.acronym {
-			animation: fade-in 600ms var(--ease-out) both;
-		}
-
-		.w > span {
-			animation: rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-			animation-delay: calc(120ms + var(--i) * 70ms);
-		}
-
-		.hero-rule {
-			animation: draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 500ms both;
-		}
-
-		.hero-main,
-		.next {
-			animation: fade-up 800ms var(--ease-out) both;
-		}
-
-		.hero-main {
-			animation-delay: 700ms;
-		}
-
-		.next {
-			animation-delay: 850ms;
-		}
-
-		.pending,
-		.hero-photos {
-			animation: fade-in 900ms var(--ease-out) 1000ms both;
-		}
+		from { transform: scale(1.07); }
 	}
 
 	@keyframes rise {
 		from { transform: translateY(105%); }
-		to { transform: none; }
 	}
 
-	@keyframes draw {
-		from { transform: scaleX(0); }
-		to { transform: none; }
+	@keyframes fade {
+		from { opacity: 0; transform: translateY(0.75rem); }
 	}
 
-	@keyframes fade-up {
-		from { opacity: 0; transform: translateY(1rem); }
-		to { opacity: 1; transform: none; }
+	@keyframes drift {
+		to { transform: translateY(14%); }
 	}
 
-	@keyframes fade-in {
-		from { opacity: 0; }
-		to { opacity: 1; }
+	/* ---------- Quem faz a conferência ---------- */
+	.why {
+		padding-block: var(--s-9);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.next-label::before {
-			animation: none;
-		}
-	}
-
-	/* Fotografias: faixa panorâmica a toda a largura, por baixo do hero */
-	.hero-photos :global(.track) {
-		border-radius: 0;
-	}
-
-	/* ---------- Faixas: cada secção com o seu fundo ---------- */
-	.band {
-		padding-block: var(--s-8);
-	}
-
-	.band h2 {
-		font-size: var(--fs-3);
-		font-family: var(--font-display);
-		font-weight: 600;
-		letter-spacing: -0.015em;
-	}
-
-	.band--tint {
-		background: var(--c-surface);
-	}
-
-	.band--ink {
-		background: var(--c-ink);
-		color: var(--c-on-ink);
-	}
-
-	.band--ink h2,
-	.band--ink h3,
-	.band--ink .h-loud {
-		color: var(--c-on-ink) !important;
-	}
-
-	.band--ink a {
-		color: var(--c-on-ink-link);
-	}
-
-	.band--crimson {
-		background: var(--c-primary);
-		color: var(--c-on-brand);
-	}
-
-	.band--crimson h2,
-	.band--crimson h3 {
-		color: var(--c-on-brand) !important;
-	}
-
-	/* Ritmo: os títulos das faixas não têm todos o mesmo peso */
-	.band .h-quiet {
-		font-size: var(--fs-2);
-		letter-spacing: -0.01em;
-	}
-
-	.band .h-loud {
-		font-size: var(--fs-4);
-		line-height: 1.05;
-		letter-spacing: -0.02em;
-	}
-
-	/* ---------- Organização ---------- */
-	.org {
+	.why-grid {
 		display: grid;
-		gap: var(--s-6) var(--s-8);
-		align-items: start;
+		gap: var(--s-7) var(--s-8);
+		align-items: end;
 	}
 
-	.org h2 {
-		max-width: 11ch;
+	.why h2 {
+		max-width: 19ch;
+		font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
+		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+		text-wrap: pretty;
 	}
 
-	.org-text > * + * {
+	/* Antes de acender mantém 4.1:1, suficiente para texto deste tamanho */
+	.why h2.is-live :global(.word) {
+		color: var(--c-rule-strong);
+		transition: color 240ms var(--ease-out);
+	}
+
+	.why h2.is-live :global(.word.is-lit) {
+		color: var(--c-text-strong);
+	}
+
+	.why-side > * + * {
 		margin-block-start: var(--s-5);
 	}
 
-	.org-text > p:first-child {
-		max-width: 52ch;
-		font-size: var(--fs-1);
-		line-height: 1.5;
-		letter-spacing: 0.01em;
+	.why-side > p:first-child {
+		max-width: 48ch;
+		color: var(--c-text-muted);
 	}
 
-	.roles {
-		display: grid;
-		gap: var(--s-3);
-	}
-
-	.roles div {
-		display: grid;
-		grid-template-columns: 7rem minmax(0, 1fr);
-		gap: var(--s-4);
-		padding-block-start: var(--s-3);
-		border-block-start: 1px solid var(--c-on-ink-rule);
-	}
-
-	.roles dt {
-		color: var(--c-on-ink-muted);
-		letter-spacing: 0.02em;
-	}
-
-	.roles dd {
-		margin: 0;
-		font-weight: 500;
-		letter-spacing: 0.015em;
-	}
-
-	.btn--on-ink {
-		border-color: var(--c-on-ink-muted);
-		color: var(--c-on-ink) !important;
-		letter-spacing: 0.03em;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.btn--on-ink:hover {
-			border-color: var(--c-on-ink);
-		}
-	}
-
-	/* Fita com as equipas: os estudantes são a história */
-	.marquee {
-		margin-block-start: var(--s-8);
-		overflow: hidden;
-		mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-	}
-
-	.marquee-track {
+	.numbers {
 		display: flex;
-		width: max-content;
-		animation: marquee 45s linear infinite;
-	}
-
-	.marquee span {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--s-6);
-		padding-inline-end: var(--s-6);
-		font-size: var(--fs-3);
-		font-family: var(--font-display);
-		font-weight: 600;
-		letter-spacing: -0.015em;
-		white-space: nowrap;
-		color: var(--c-on-ink-muted);
-	}
-
-	.marquee span::after {
-		content: '';
-		width: 0.5rem;
-		height: 0.5rem;
-		background: var(--c-primary);
-		transform: rotate(45deg);
-	}
-
-	@media (hover: hover) {
-		.marquee:hover .marquee-track {
-			animation-play-state: paused;
-		}
-	}
-
-	@keyframes marquee {
-		to { transform: translateX(-50%); }
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.marquee-track {
-			animation: none;
-			flex-wrap: wrap;
-			width: auto;
-		}
-	}
-
-	/* ---------- Keynotes (quando houver) ---------- */
-	.keynotes {
-		list-style: none;
-		padding: 0;
-		display: grid;
 		gap: var(--s-7);
-		grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 	}
 
-	.keynotes li {
-		padding-block-start: var(--s-5);
-		border-block-start: 2px solid var(--c-text);
+	.numbers div {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.numbers dd {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--c-primary);
+	}
+
+	.numbers dt {
+		font-family: var(--font-meta);
+		color: var(--c-text-muted);
+	}
+
+	.teams {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-2);
+		padding: 0;
+		list-style: none;
+	}
+
+	.teams li {
+		padding: 0.2rem var(--s-3);
+		border: 1px solid var(--c-border-warm);
+		border-radius: 99px;
+		font-size: var(--fs--1);
+	}
+
+	@media (min-width: 60rem) {
+		.why-grid {
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		}
+	}
+
+	/* ---------- Local ---------- */
+	.place {
+		padding-block-end: var(--s-8);
+	}
+
+	.place-photo {
+		overflow: hidden;
+	}
+
+	.place-photo :global(img) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 20 / 9;
+		object-fit: cover;
+	}
+
+	.place-text {
+		display: grid;
+		gap: var(--s-4) var(--s-7);
+		margin-block-start: var(--s-6);
+	}
+
+	.place-venue {
+		margin-block-end: var(--s-2);
+		font-family: var(--font-meta);
+		color: var(--c-text-muted);
+	}
+
+	.place h2 {
+		max-width: 22ch;
+	}
+
+	.place-links {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--s-2);
+	}
+
+	.credit-light {
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
+	}
+
+	@media (max-width: 47.99rem) {
+		.place-photo :global(img) {
+			aspect-ratio: 4 / 3;
+		}
+	}
+
+	@media (min-width: 56rem) {
+		.place-text {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+		}
+
+		.place-links {
+			align-items: end;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* A fotografia abre até às margens quando entra no ecrã */
+		@supports (animation-timeline: view()) {
+			.place-photo {
+				animation: open linear both;
+				animation-timeline: view();
+				animation-range: entry 0% cover 45%;
+			}
+		}
+	}
+
+	@keyframes open {
+		from { clip-path: inset(6% 8% round var(--radius)); }
+		to { clip-path: inset(0); }
+	}
+
+	/* ---------- Secções que aparecem quando há conteúdo ---------- */
+	.band {
+		padding-block: var(--s-8);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.keynotes {
+		display: grid;
+		gap: var(--s-6);
+		grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+		padding: 0;
+		list-style: none;
 	}
 
 	.talk {
-		font-size: var(--fs-2);
-		font-weight: 700;
-		line-height: 1.15;
-		letter-spacing: 0.015em;
-		text-wrap: balance;
+		font-family: var(--font-display);
+		font-size: var(--fs-1);
+		font-weight: 500;
 	}
 
 	.speaker {
@@ -857,85 +676,55 @@ const jsonLd = {
 		margin-block-start: var(--s-3);
 	}
 
-	/* ---------- Notícias (quando houver) ---------- */
 	.news {
-		list-style: none;
 		padding: 0;
+		list-style: none;
 	}
 
 	.news li {
 		display: grid;
-		grid-template-columns: 5.5rem minmax(0, 1fr);
+		grid-template-columns: 5rem minmax(0, 1fr);
 		gap: var(--s-4);
 		padding-block: var(--s-4);
 		border-block-start: 1px solid var(--c-border);
 	}
 
-	.news time {
-		font-variant-numeric: tabular-nums;
-		padding-block-start: 0.15rem;
-		letter-spacing: 0.02em;
-	}
-
-	.news h3 a {
-		color: var(--c-text);
-		letter-spacing: 0.015em;
-	}
-
-	.news-body {
-		margin-block-start: var(--s-1);
-		max-width: var(--measure);
-		letter-spacing: 0.01em;
-	}
-
-	/* ---------- CTA final ---------- */
+	/* ---------- Fecho ---------- */
 	.cta {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: var(--s-5) var(--s-7);
+		--c-focus: var(--c-on-ink-focus);
+		padding-block: var(--s-8);
+		background: var(--c-primary);
+		color: var(--c-on-primary);
 	}
 
 	.cta h2 {
-		max-width: 22ch;
-		letter-spacing: 0.02em;
+		color: inherit;
+		font-size: var(--fs-4);
+		letter-spacing: -0.02em;
 	}
 
 	.cta p {
 		margin-block-start: var(--s-3);
-		max-width: 52ch;
-		color: var(--c-text-muted);
+		font-size: var(--fs-1);
 	}
 
-	.btn--inverse {
-		background: var(--c-on-brand);
-		color: var(--c-primary);
-		min-height: 3.25rem;
-		padding-inline: var(--s-6);
-		font-size: var(--fs-1);
-		letter-spacing: 0.03em;
+	.cta-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: var(--s-5) var(--s-7);
+	}
+
+	.btn--on-primary {
+		background: var(--c-on-primary);
+		color: var(--c-text-strong);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.btn--inverse:hover {
+		.btn--on-primary:hover {
 			background: var(--c-primary-soft);
-		}
-	}
-
-	.band--crimson :focus-visible,
-	.band--ink :focus-visible {
-		outline-color: var(--c-on-ink-focus);
-	}
-
-	@media (min-width: 64rem) {
-		.hero-grid {
-			grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr);
-			gap: var(--s-8);
-		}
-
-		.org {
-			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			color: var(--c-text-strong);
 		}
 	}
 </style>

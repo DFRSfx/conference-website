@@ -1,0 +1,516 @@
+---
+// Cronograma em dois tempos: primeiro todas as datas numa linha, depois o scroll conta uma de cada vez.
+// Sem JS ou com movimento reduzido é uma lista ordenada normal, com toda a informação visível.
+// Os passos não têm links de propósito: um detalhe invisível nunca pode receber foco do teclado.
+import { processSteps } from '../config/steps';
+import { localizePath, type Lang } from '../i18n/routes';
+import { formatDate, t } from '../i18n/ui';
+import { getDates } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const dates = await getDates();
+const copy = {
+	pt: { title: 'Cronograma', hint: 'Continua a descer para percorrer as datas', note: 'As datas marcadas como proposta ainda podem mudar.', today: 'É hoje', one: 'Falta 1 dia', many: 'Faltam {n} dias' },
+	en: { title: 'Timeline', hint: 'Keep scrolling to go through the dates', note: 'Dates marked as proposed may still change.', today: 'Today', one: '1 day to go', many: '{n} days to go' },
+}[lang];
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const month = (d: Date) => formatDate(d, lang, { month: 'short' }).replace('.', '');
+const daysText = (d: Date) => {
+	const n = Math.ceil((d.getTime() - Date.now()) / 86_400_000);
+	return n <= 0 ? copy.today : n === 1 ? copy.one : copy.many.replace('{n}', String(n));
+};
+
+// A linha está à escala do calendário; o último troço fica com a largura média, como no fim de um eixo
+const gaps = dates.slice(1).map((d, i) => d.data.date.getTime() - dates[i].data.date.getTime());
+const mean = gaps.reduce((a, b) => a + b, 0) / Math.max(gaps.length, 1);
+const widths = [...gaps, mean];
+const total = widths.reduce((a, b) => a + b, 0);
+const columns = widths.map((w) => `${(w / total).toFixed(4)}fr`).join(' ');
+const positions = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0) / total);
+---
+
+<section class="story" aria-labelledby="story-title" data-story style={`--n: ${dates.length}; --cols: ${columns}`}>
+	<div class="stage hex-field" data-stage>
+		<div class="container inner">
+			<header class="head">
+				<h2 id="story-title">{copy.title}</h2>
+				<a href={localizePath('dates', lang)}>{tr('dates.all')}</a>
+			</header>
+
+			<div class="board">
+				<div class="rail" aria-hidden="true"><span class="rail-fill"></span></div>
+
+				<ol class="steps" role="list">
+					{
+						dates.map((d, i) => (
+							<li class:list={['step', d.status]} data-step data-pos={positions[i].toFixed(4)} aria-current={d.status === 'next' ? 'step' : undefined}>
+								<span class="tick" aria-hidden="true"></span>
+								<p class="when">
+									<time datetime={iso(d.data.date)}>{d.data.date.getUTCDate()} {month(d.data.date)}</time>
+								</p>
+								<h3>{d.data.label[lang]}</h3>
+								<div class="detail">
+									<p class="big" aria-hidden="true">
+										<span class="day">{d.data.date.getUTCDate()}</span>
+										<span class="month">{month(d.data.date)}</span>
+									</p>
+									<div class="what">
+										<p class="what-title" aria-hidden="true">{d.data.label[lang]}</p>
+										<p>{processSteps[lang].find((s) => s.id === d.id)?.text}</p>
+										<p class="state">
+											{d.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
+											{d.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
+											{d.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
+											{
+												d.status !== 'done' && (
+													<span class="days" data-days={iso(d.data.date)} data-today={copy.today} data-one={copy.one} data-many={copy.many}>
+														{daysText(d.data.date)}
+													</span>
+												)
+											}
+										</p>
+									</div>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+
+				<p class="hint" aria-hidden="true">
+					{copy.hint}
+					<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12M4 10l5 5 5-5"></path></svg>
+				</p>
+			</div>
+
+			<p class="note">{copy.note}</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.story {
+		--c-text: #ffffff;
+		--c-text-strong: #ffffff;
+		--c-text-muted: var(--c-on-ink-muted);
+		--c-primary: var(--c-cyan);
+		--c-primary-hover: var(--c-sky);
+		--c-focus: var(--c-on-ink-focus);
+		--c-surface: rgba(255, 255, 255, 0.12);
+		--c-surface-warm: rgba(255, 255, 255, 0.12);
+		--c-marker: var(--c-cyan);
+		--c-on-marker: var(--c-ink);
+		background: var(--c-ink);
+		color: var(--c-text);
+	}
+
+	.stage {
+		padding-block: var(--s-8);
+	}
+
+	.stage::before {
+		opacity: 0.3;
+	}
+
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--s-2) var(--s-4);
+	}
+
+	.head a {
+		color: var(--c-on-ink-link);
+	}
+
+	/* ---------- Lista base: sem JS ou com movimento reduzido ---------- */
+	.rail,
+	.tick,
+	.big,
+	.what-title,
+	.hint {
+		display: none;
+	}
+
+	.steps {
+		display: grid;
+		margin-block-start: var(--s-6);
+		padding: 0;
+		list-style: none;
+	}
+
+	.step {
+		display: grid;
+		gap: var(--s-1) var(--s-5);
+		padding-block: var(--s-4);
+		border-block-start: 1px solid var(--c-on-ink-rule);
+	}
+
+	.when {
+		font-family: var(--font-display);
+		font-size: var(--fs-2);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: var(--lh-snug);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	h3 {
+		font-size: var(--fs-1);
+		font-weight: 500;
+	}
+
+	.detail {
+		color: var(--c-text-muted);
+	}
+
+	.what {
+		max-width: 44ch;
+	}
+
+	.what > * + * {
+		margin-block-start: var(--s-2);
+	}
+
+	.state {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2) var(--s-3);
+	}
+
+	.days {
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--c-on-ink);
+	}
+
+	.note {
+		margin-block-start: var(--s-6);
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
+	}
+
+	@media (min-width: 48rem) {
+		.step {
+			grid-template-columns: 9rem minmax(0, 18rem) minmax(0, 1fr);
+			align-items: baseline;
+		}
+	}
+
+	/* ---------- Palco: o script acrescenta .is-live ---------- */
+	.story.is-live {
+		height: calc(var(--n) * 75svh + 100svh);
+		overflow: clip;
+	}
+
+	.is-live .stage {
+		--rest: 15svh;
+		position: sticky;
+		top: var(--header-h);
+		height: calc(100svh - var(--header-h));
+		padding-block: var(--s-6);
+	}
+
+	/* Fundo que aquece no último passo: a conferência é o desfecho da história */
+	.is-live .stage::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: radial-gradient(90% 90% at 20% 110%, var(--c-primary-hover), transparent 70%);
+		opacity: 0;
+		transition: opacity 900ms var(--ease-out);
+	}
+
+	.is-final .stage::after {
+		opacity: 0.32;
+	}
+
+	.is-live .inner {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		height: 100%;
+	}
+
+	.is-live .board {
+		position: relative;
+		align-self: start;
+		margin-block-start: var(--s-6);
+		transform: translateY(var(--rest));
+		transition: transform 800ms var(--ease-out);
+	}
+
+	/* Ao começar a história a linha sobe e deixa lugar ao detalhe da data */
+	.is-telling .board {
+		transform: none;
+	}
+
+	.is-live .note {
+		margin: 0;
+	}
+
+	.is-live .steps {
+		margin: 0;
+	}
+
+	.is-live .step {
+		padding: 0;
+		border: 0;
+	}
+
+	.is-live .rail {
+		display: block;
+		position: absolute;
+		background: var(--c-on-ink-rule);
+	}
+
+	.rail-fill {
+		position: absolute;
+		inset: 0;
+		background: var(--c-cyan);
+	}
+
+	.is-live .tick {
+		display: block;
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 2px solid var(--c-rule-strong);
+		border-radius: 50%;
+		background: var(--c-ink);
+		transition:
+			background-color 300ms var(--ease-out),
+			border-color 300ms var(--ease-out),
+			transform 400ms var(--ease-out);
+	}
+
+	.is-live .is-past .tick,
+	.is-live .is-active .tick {
+		border-color: var(--c-cyan);
+		background: var(--c-cyan);
+	}
+
+	.is-live .is-active .tick {
+		transform: scale(1.4);
+	}
+
+	/* A próxima data destaca-se logo na vista geral */
+	.is-live .when,
+	.is-live h3 {
+		transition: color 300ms var(--ease-out);
+	}
+
+	.is-live .next .when {
+		color: var(--c-on-ink-link);
+	}
+
+	.is-live h3 {
+		color: var(--c-text-muted);
+		font-family: var(--font-sans);
+		font-size: var(--fs-0);
+		font-weight: 400;
+		line-height: var(--lh-snug);
+	}
+
+	.is-live .is-active .when {
+		color: var(--c-cyan);
+	}
+
+	.is-live .is-active h3 {
+		color: var(--c-on-ink);
+	}
+
+	/* O detalhe de todas as datas ocupa o mesmo lugar, por baixo da linha */
+	.is-live .detail {
+		position: absolute;
+		inset-inline: 0;
+		top: calc(100% + var(--s-6));
+		display: grid;
+		gap: var(--s-3) var(--s-6);
+		opacity: 0;
+		transform: translateY(2rem);
+		transition:
+			opacity 400ms var(--ease-out),
+			transform 650ms var(--ease-out);
+	}
+
+	.is-live .is-past .detail {
+		transform: translateY(-2rem);
+	}
+
+	.is-live .is-active .detail {
+		opacity: 1;
+		transform: none;
+	}
+
+	.is-live .big {
+		display: flex;
+		align-items: baseline;
+		gap: 0.14em;
+		font-family: var(--font-display);
+		font-size: min(clamp(6rem, 2rem + 12vw, 15rem), 30svh);
+		font-weight: 700;
+		line-height: 0.82;
+		letter-spacing: -0.05em;
+		color: var(--c-on-ink);
+	}
+
+	.month {
+		font-size: 0.26em;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		color: var(--c-on-ink-link);
+	}
+
+	.is-final .day {
+		color: var(--c-cyan);
+	}
+
+	.is-live .what-title {
+		display: block;
+		font-family: var(--font-display);
+		font-size: var(--fs-2);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: var(--lh-tight);
+		color: var(--c-on-ink);
+	}
+
+	.is-live .hint {
+		display: flex;
+		align-items: center;
+		gap: var(--s-2);
+		position: absolute;
+		top: calc(100% + var(--s-6));
+		color: var(--c-on-ink-link);
+		transition: opacity 300ms var(--ease-out);
+	}
+
+	.is-telling .hint {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hint svg {
+			animation: nudge 1600ms var(--ease-in-out) infinite alternate;
+		}
+	}
+
+	@keyframes nudge {
+		to { transform: translateY(0.3rem); }
+	}
+
+	/* Ecrãs largos: linha horizontal cortada por um traço em cada data, data em cima e etapa em baixo */
+	@media (min-width: 56rem) {
+		.is-live .steps {
+			grid-template-columns: var(--cols);
+		}
+
+		.is-live .step {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: 1fr 1fr;
+			gap: 0;
+			align-items: stretch;
+			padding-inline-start: var(--s-3);
+			border-inline-start: 2px solid var(--c-rule-strong);
+			transition: border-color 300ms var(--ease-out);
+		}
+
+		.is-live .step.is-past,
+		.is-live .step.is-active {
+			border-inline-start-color: var(--c-cyan);
+		}
+
+		.is-live .step .when {
+			grid-area: 1 / 1;
+			align-self: end;
+			padding-block: var(--s-4) var(--s-3);
+		}
+
+		.is-live .step h3 {
+			grid-area: 2 / 1;
+			padding-block: var(--s-3) var(--s-4);
+			padding-inline-end: var(--s-4);
+		}
+
+		.is-live .tick {
+			grid-area: 1 / 1 / 3 / 2;
+			align-self: center;
+			margin-inline-start: calc((var(--s-3) + 1px + 0.4375rem) * -1);
+		}
+
+		.is-live .rail {
+			inset-inline: 0;
+			top: 50%;
+			height: 2px;
+			margin-block-start: -1px;
+		}
+
+		.rail-fill {
+			transform: scaleX(var(--fill-x, 0));
+			transform-origin: left;
+		}
+
+		.is-live .detail {
+			grid-template-columns: auto minmax(18rem, 34rem);
+			justify-content: space-between;
+			align-items: end;
+		}
+	}
+
+	/* Ecrãs estreitos: a mesma linha, na vertical, para os nomes das etapas caberem */
+	@media (max-width: 55.99rem) {
+		.is-live .stage {
+			--rest: 6svh;
+		}
+
+		.is-live .steps {
+			grid-auto-rows: 1fr;
+		}
+
+		.is-live .step {
+			grid-template-columns: 1.25rem 4.75rem minmax(0, 1fr);
+			gap: 0 var(--s-2);
+			align-items: center;
+			padding-block: var(--s-2);
+		}
+
+		.is-live .when {
+			font-size: var(--fs-1);
+		}
+
+		.is-live .tick {
+			justify-self: center;
+		}
+
+		.is-live .rail {
+			inset-block: calc(100% / var(--n) / 2);
+			left: calc(0.625rem - 1px);
+			width: 2px;
+		}
+
+		.rail-fill {
+			transform: scaleY(var(--fill, 0));
+			transform-origin: top;
+		}
+
+		.is-live .detail,
+		.is-live .hint {
+			top: calc(100% + var(--s-4));
+		}
+
+		.is-live .big {
+			font-size: min(5.5rem, 12svh);
+		}
+
+		.is-live .what-title {
+			display: none;
+		}
+	}
+</style>
