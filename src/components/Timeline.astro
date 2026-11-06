@@ -48,7 +48,7 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		today > 0 && today < 100 && (
 			<p class="today" style={`--pos: ${today}%`}>
 				<span class="badge badge--now">
-					{nowLabel} <time datetime={iso(now)}>{short(now)}</time>
+					{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
 				</span>
 			</p>
 		)

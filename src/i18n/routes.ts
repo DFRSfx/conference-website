@@ -19,6 +19,7 @@ export const routes = {
 	presentation: { pt: 'normas-apresentacao', en: 'presentation-guidelines' },
 	venue: { pt: 'local', en: 'venue' },
 	contact: { pt: 'contactos', en: 'contact' },
+	faq: { pt: 'perguntas-frequentes', en: 'faq' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;
@@ -41,7 +42,7 @@ export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>(['registrat
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
 	{ label: 'submissions', items: ['cfp', 'submission', 'dates'] },
-	{ label: 'participate', items: ['venue', 'contact'] },
+	{ label: 'participate', items: ['venue', 'faq', 'contact'] },
 ];
 
 export const footerGroups: NavGroup[] = nav.filter((e): e is NavGroup => typeof e !== 'string');

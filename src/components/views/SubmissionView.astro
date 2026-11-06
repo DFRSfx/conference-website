@@ -1,0 +1,138 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import FactRow, { type Fact } from '../FactRow.astro';
+import Pending from '../Pending.astro';
+import { site } from '../../config/site';
+import { submissionPending } from '../../config/pending';
+import { getDates, getPage } from '../../lib/content';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const { lead } = await getPage('submission', lang);
+const deadline = (await getDates()).find((d) => d.id === 'submission');
+
+const copy = {
+	pt: {
+		who: 'Quem pode submeter',
+		whoTitle: 'Turma de Metodologias de Investigação',
+		whoText: 'Estudantes do Mestrado em Engenharia Informática do ISLA Gaia.',
+		platform: 'Plataforma',
+		platformTitle: site.links.submit ? 'EasyChair' : 'EasyChair (previsto)',
+		platformText: site.links.submit ? 'Submissões e revisões.' : 'Submissões e revisões. A ligação é publicada quando a plataforma abrir.',
+		deadline: 'Prazo',
+		deadlineText: 'A data ainda pode mudar.',
+		dates: 'Datas importantes',
+		status: (n: number) => `${n} pontos ainda por definir`,
+		statusText: 'Cada ponto é definido pela equipa indicada. Quando ficar decidido, sai desta lista e passa para as regras acima.',
+		help: 'Ainda tens dúvidas?',
+		faq: 'Perguntas frequentes',
+		mail: 'Escrever à organização',
+		cfp: 'Chamada de trabalhos',
+	},
+	en: {
+		who: 'Who can submit',
+		whoTitle: 'The Research Methodologies class',
+		whoText: 'Students of the MSc in Computer Engineering at ISLA Gaia.',
+		platform: 'Platform',
+		platformTitle: site.links.submit ? 'EasyChair' : 'EasyChair (planned)',
+		platformText: site.links.submit ? 'Submissions and reviews.' : 'Submissions and reviews. The link is posted once the platform opens.',
+		deadline: 'Deadline',
+		deadlineText: 'The date may still change.',
+		dates: 'Important dates',
+		status: (n: number) => `${n} points still to be defined`,
+		statusText: 'Each point is set by the team shown. Once decided, it leaves this list and moves into the rules above.',
+		help: 'Still have questions?',
+		faq: 'Frequently asked questions',
+		mail: 'Email the organisers',
+		cfp: 'Call for papers',
+	},
+}[lang];
+
+const facts: Fact[] = [
+	{ label: copy.who, title: copy.whoTitle, text: copy.whoText },
+	{ label: copy.platform, title: copy.platformTitle, text: copy.platformText },
+	{
+		label: copy.deadline,
+		title: deadline ? formatDate(deadline.data.date, lang) : tr('tba'),
+		badge: deadline?.data.tentative ? tr('dates.tentative') : undefined,
+		text: deadline?.data.tentative ? copy.deadlineText : undefined,
+		href: localizePath('dates', lang),
+		linkText: copy.dates,
+		key: true,
+	},
+];
+---
+
+<PageLayout routeKey="submission" lead={lead}>
+	<FactRow facts={facts} />
+
+	{
+		submissionPending.length > 0 && (
+			<section class="status" aria-labelledby="status-h">
+				<div class="status-head">
+					<h2 id="status-h">{copy.status(submissionPending.length)}</h2>
+					<p class="muted">{copy.statusText}</p>
+				</div>
+				<Pending items={submissionPending} />
+			</section>
+		)
+	}
+
+	<section class="help" aria-labelledby="help-h" data-reveal>
+		<h2 id="help-h">{copy.help}</h2>
+		<div class="cluster">
+			<a class="btn btn--primary" href={localizePath('faq', lang)}>{copy.faq}</a>
+			{site.email && <a class="btn btn--secondary" href={`mailto:${site.email}`}>{copy.mail}</a>}
+			<a class="btn btn--subtle" href={localizePath('cfp', lang)}>{copy.cfp}</a>
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.status {
+		display: grid;
+		gap: 0 var(--s-8);
+		margin-block-start: var(--s-7);
+	}
+
+	.status-head {
+		padding-block-start: var(--s-7);
+	}
+
+	.status-head h2 {
+		font-size: var(--fs-2);
+		font-weight: 300;
+		letter-spacing: -0.015em;
+		margin-block-end: var(--s-3);
+	}
+
+	.status-head p {
+		max-width: 40ch;
+	}
+
+	@media (min-width: 60rem) {
+		.status {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+			align-items: start;
+		}
+	}
+
+	.help {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s-4) var(--s-6);
+		margin-block-start: var(--s-8);
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+	}
+
+	.help h2 {
+		font-size: var(--fs-2);
+		font-weight: 300;
+	}
+</style>

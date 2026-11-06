@@ -1,38 +1,149 @@
 ---
-import MarkdownView from './MarkdownView.astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import FactRow, { type Fact } from '../FactRow.astro';
 import { site } from '../../config/site';
-import { defaultLang, type Lang } from '../../i18n/routes';
-import { t } from '../../i18n/ui';
+import { getPage } from '../../lib/content';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
+const { lead } = await getPage('venue', lang);
 // Pesquisa no mapa em vez de iframe: sem terceiros, sem cookies, sem peso extra
 const osm = `https://www.openstreetmap.org/search?query=${encodeURIComponent(site.venue.mapQuery)}`;
+
+const copy = {
+	pt: {
+		where: 'Onde',
+		when: 'Quando',
+		whenText: 'Um só dia.',
+		city: 'Cidade',
+		cityText: 'Na margem sul do Douro, em frente ao Porto.',
+		tbaTitle: 'Informação prática',
+		tbaText: 'Estes pontos serão publicados aqui antes da conferência.',
+		items: [
+			['Como chegar', 'Transportes públicos e acesso ao ISLA Gaia.'],
+			['Estacionamento', 'Onde estacionar perto do auditório.'],
+			['Acessibilidade', 'Acesso ao auditório para pessoas com mobilidade reduzida.'],
+		],
+		calendar: 'Adicionar ao calendário',
+		contact: 'Contactos',
+	},
+	en: {
+		where: 'Where',
+		when: 'When',
+		whenText: 'A single day.',
+		city: 'City',
+		cityText: 'On the south bank of the Douro, facing Porto.',
+		tbaTitle: 'Practical information',
+		tbaText: 'These points will be posted here before the conference.',
+		items: [
+			['Getting there', 'Public transport and access to ISLA Gaia.'],
+			['Parking', 'Where to park near the auditorium.'],
+			['Accessibility', 'Access to the auditorium for people with reduced mobility.'],
+		],
+		calendar: 'Add to calendar',
+		contact: 'Contact',
+	},
+}[lang];
+
+const facts: Fact[] = [
+	{ label: copy.where, title: site.venue.name[lang], key: true, href: osm, linkText: tr('venue.map') },
+	{ label: copy.when, title: formatDate(new Date(site.start), lang), text: copy.whenText },
+	{ label: copy.city, title: `${site.city}, ${site.country[lang]}`, text: copy.cityText },
+];
 ---
 
-<MarkdownView routeKey="venue">
-	<div slot="aside" class="panel stack">
-		<h2 class="h-side">{lang === 'pt' ? 'Local' : 'Venue'}</h2>
-		<address>
-			<strong>{site.venue.name[lang]}</strong><br />
-			{site.city}, {site.country[lang]}
-		</address>
-		<a class="btn btn--secondary" href={osm} rel="noopener">
-			{tr('venue.map')}<span class="visually-hidden"> {tr('external')}</span>
-		</a>
+<PageLayout routeKey="venue" lead={lead}>
+	<FactRow facts={facts} />
+
+	<section class="practical" aria-labelledby="prac-h">
+		<div class="prac-head">
+			<h2 id="prac-h">{copy.tbaTitle}</h2>
+			<p class="muted">{copy.tbaText}</p>
+		</div>
+		<ul role="list" class="cards" data-reveal>
+			{
+				copy.items.map(([title, text], i) => (
+					<li style={`--d:${i}`}>
+						<span class="badge badge--tentative">{tr('tba')}</span>
+						<h3>{title}</h3>
+						<p class="muted">{text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<div class="cluster actions" data-reveal>
+		<a class="btn btn--primary" href={osm} rel="noopener">{tr('venue.map')}<span class="visually-hidden"> {tr('external')}</span></a>
+		<a class="btn btn--secondary" href="/datas.ics" download>{copy.calendar}</a>
+		<a class="btn btn--subtle" href={localizePath('contact', lang)}>{copy.contact}</a>
 	</div>
-</MarkdownView>
+</PageLayout>
 
 <style>
-	address {
-		font-style: normal;
+	.practical {
+		margin-block-start: var(--s-8);
 	}
 
-	.h-side {
+	.prac-head {
+		margin-block-end: var(--s-5);
+	}
+
+	.prac-head h2 {
+		font-size: var(--fs-2);
+		font-weight: 300;
+		letter-spacing: -0.015em;
+		margin-block-end: var(--s-2);
+	}
+
+	.cards {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--s-4);
+		grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	}
+
+	.cards li {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		gap: var(--s-2);
+		padding: var(--s-5);
+		border: 1px dashed var(--c-rule-strong);
+		border-radius: var(--radius);
+	}
+
+	.cards h3 {
+		margin-block-start: var(--s-2);
 		font-size: var(--fs-1);
+		font-weight: 500;
 	}
 
-	.btn {
-		width: 100%;
+	.actions {
+		margin-block-start: var(--s-7);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .cards[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+
+		:global(.js) .cards li {
+			opacity: 0;
+			transform: translateY(1rem);
+			transition:
+				opacity 600ms var(--ease-out),
+				transform 600ms var(--ease-out);
+			transition-delay: calc(var(--d) * 110ms);
+		}
+
+		:global(.js) .cards.is-in li {
+			opacity: 1;
+			transform: none;
+		}
 	}
 </style>

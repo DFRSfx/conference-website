@@ -20,12 +20,12 @@ const copy = {
 }[lang];
 ---
 
-<section class="pending" aria-labelledby={`${id}-h`}>
+<section class="pending" aria-labelledby={`${id}-h`} data-reveal>
 	<h2 id={`${id}-h`}>{copy.title}</h2>
 	<ul role="list">
 		{
-			items.map((item) => (
-				<li>
+			items.map((item, i) => (
+				<li style={`--d:${i}`}>
 					<span class="what">{item.label[lang]}</span>
 					{item.team && teams.has(item.team) && (
 						<span class="who">
@@ -78,7 +78,42 @@ const copy = {
 	}
 
 	.what {
+		display: flex;
+		align-items: baseline;
+		gap: var(--s-3);
 		color: var(--c-text);
+	}
+
+	/* Círculo vazio: ainda por fazer */
+	.what::before {
+		content: '';
+		flex: none;
+		width: 0.8rem;
+		height: 0.8rem;
+		border: 1.5px solid var(--c-rule-strong);
+		border-radius: 50%;
+		transform: translateY(0.1rem);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .pending[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+
+		:global(.js) .pending li {
+			opacity: 0;
+			transform: translateX(-0.75rem);
+			transition:
+				opacity 500ms var(--ease-out),
+				transform 500ms var(--ease-out);
+			transition-delay: calc(150ms + var(--d) * 70ms);
+		}
+
+		:global(.js) .pending.is-in li {
+			opacity: 1;
+			transform: none;
+		}
 	}
 
 	.who {

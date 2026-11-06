@@ -30,14 +30,9 @@ const tr = t(lang);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 		<meta name="color-scheme" content="light" />
-		<meta name="theme-color" content="#762123" />
-		<link rel="preload" href="/fonts/din-regular.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/din-bold.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/din-medium.woff2" as="font" type="font/woff2" crossorigin />
-		<style is:inline>
-			/* Fallbacks da norma institucional ISLA Gaia */
-			@font-face { font-family: 'DIN fallback'; src: local('Tahoma'), local('Verdana'), local('Arial'); size-adjust: 100%; }
-		</style>
+		<meta name="theme-color" content="#a50624" />
+		<link rel="preload" href="/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin />
+		<script is:inline>document.documentElement.classList.add('js');</script>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<SEO {lang} {routeKey} {title} {description} {ogImage} {noindex} />
@@ -50,5 +45,27 @@ const tr = t(lang);
 			<slot />
 		</main>
 		<Footer {lang} {routeKey} />
+		<script is:inline>
+			// Revelação ao scroll de [data-reveal]: sem JS ou com movimento reduzido, tudo aparece logo
+			(() => {
+				const els = document.querySelectorAll('[data-reveal]');
+				if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					els.forEach((el) => el.classList.add('is-in'));
+					return;
+				}
+				const show = (el) => (el.classList.add('is-in'), io.unobserve(el));
+				const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && show(e.target)), {
+					rootMargin: '0px 0px -10% 0px',
+				});
+				els.forEach((el) => io.observe(el));
+				// Reserva: se o observer não disparar (separador em segundo plano, browsers antigos), o scroll revela na mesma
+				const check = () => {
+					const pending = document.querySelectorAll('[data-reveal]:not(.is-in)');
+					if (!pending.length) return removeEventListener('scroll', check);
+					pending.forEach((el) => el.getBoundingClientRect().top < innerHeight * 0.9 && show(el));
+				};
+				addEventListener('scroll', check, { passive: true });
+			})();
+		</script>
 	</body>
 </html>

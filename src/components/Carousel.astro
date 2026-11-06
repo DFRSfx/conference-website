@@ -9,9 +9,11 @@ interface Props {
 	lang: Lang;
 	items: PhotoKey[];
 	label: string;
+	ratio?: string;
+	sizes?: string;
 }
 
-const { lang, items, label } = Astro.props;
+const { lang, items, label, ratio = '4 / 3', sizes = '(min-width: 64rem) 46vw, 100vw' } = Astro.props;
 const slides = items.map((k) => photos[k]);
 const t = {
 	pt: { prev: 'Fotografia anterior', next: 'Fotografia seguinte', pause: 'Pausar', play: 'Retomar', photo: 'Fotografia', of: 'de', track: 'Faixa de fotografias, desliza para ver mais' },
@@ -19,7 +21,7 @@ const t = {
 }[lang];
 ---
 
-<section class="carousel" aria-roledescription={lang === 'pt' ? 'carrossel' : 'carousel'} aria-label={label} data-carousel>
+<section class="carousel" style={`--ratio: ${ratio}`} aria-roledescription={lang === 'pt' ? 'carrossel' : 'carousel'} aria-label={label} data-carousel>
 	<ul class="track" role="list" tabindex="0" aria-label={t.track}>
 		{
 			slides.map((p, i) => (
@@ -29,10 +31,10 @@ const t = {
 							src={p.src}
 							alt={p.alt[lang]}
 							formats={['avif', 'webp']}
-							width={1200}
-							height={900}
+							width={1600}
+							height={1200}
 							fit="cover"
-							sizes="(min-width: 64rem) 46vw, 100vw"
+							sizes={sizes}
 							loading={i === 0 ? 'eager' : 'lazy'}
 							fetchpriority="auto"
 						/>
@@ -140,7 +142,7 @@ const t = {
 	figure :global(img) {
 		width: 100%;
 		height: auto;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: var(--ratio, 4 / 3);
 		object-fit: cover;
 	}
 

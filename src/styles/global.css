@@ -37,7 +37,7 @@ body {
 	font-family: var(--font-sans);
 	font-size: var(--fs-0);
 	line-height: var(--lh-base);
-	letter-spacing: 0.015em;
+	letter-spacing: 0;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -93,34 +93,33 @@ h4 {
 
 h1 {
 	font-size: var(--fs-4);
-	font-weight: 900; /* DIN Black */
-	letter-spacing: 0.025em;
+	font-weight: 300;
+	letter-spacing: -0.015em;
 }
 
 h2 {
 	font-size: var(--fs-3);
-	font-weight: 700; /* DIN Bold */
-	letter-spacing: 0.02em;
+	font-weight: 400;
+	letter-spacing: -0.01em;
 }
 
 h3 {
 	font-size: var(--fs-1);
 	line-height: var(--lh-snug);
-	font-weight: 500; /* DIN Medium */
-	letter-spacing: 0.015em;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 h4 {
 	font-size: var(--fs-0);
 	line-height: var(--lh-snug);
-	font-weight: 500; /* DIN Medium */
-	letter-spacing: 0.015em;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 p,
 li {
 	text-wrap: pretty;
-	letter-spacing: 0.01em;
 }
 
 a {
@@ -232,8 +231,8 @@ table {
 	padding-block: var(--s-2);
 	border-radius: var(--radius-sm);
 	border: 1.5px solid transparent;
-	font-weight: 500; /* DIN Medium */
-	letter-spacing: 0.03em;
+	font-weight: 500;
+	letter-spacing: 0.01em;
 	text-decoration: none;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -296,9 +295,10 @@ summary,
 	padding-inline: var(--s-2);
 	padding-block: 0.15rem;
 	border-radius: var(--radius-sm);
-	font-size: var(--fs--1);
-	font-weight: 500; /* DIN Medium */
-	letter-spacing: 0.04em;
+	font-family: var(--font-meta);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
 	background: var(--c-surface);
 	color: var(--c-text);
 }
@@ -391,4 +391,29 @@ summary,
 	letter-spacing: 0.03em;
 	color: var(--c-text-muted);
 	border-block-end-color: var(--c-rule-strong);
+}
+
+/* Etiqueta pequena (Work Sans) */
+.eyebrow {
+	font-family: var(--font-meta);
+	font-size: var(--fs--1);
+	font-weight: 500;
+	color: var(--c-primary);
+}
+
+/* Revelação ao scroll (ver BaseLayout). Filhos com --d entram em sequência */
+@media (prefers-reduced-motion: no-preference) {
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(1.25rem);
+		transition:
+			opacity 700ms var(--ease-out),
+			transform 700ms var(--ease-out);
+		transition-delay: calc(var(--d, 0) * 90ms);
+	}
+
+	.js [data-reveal].is-in {
+		opacity: 1;
+		transform: none;
+	}
 }

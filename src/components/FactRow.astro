@@ -1,0 +1,122 @@
+---
+// Linha de factos com divisórias finas; o item `key` fica em destaque. Entra em sequência ao scroll.
+export interface Fact {
+	label: string;
+	title: string;
+	text?: string;
+	href?: string;
+	linkText?: string;
+	key?: boolean;
+	badge?: string;
+}
+
+interface Props {
+	facts: Fact[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="facts" data-reveal>
+	{
+		facts.map((f, i) => (
+			<div class:list={{ key: f.key }} style={`--d:${i}`}>
+				<dt>{f.label}</dt>
+				<dd>
+					<span class="f-title">
+						{f.title}
+						{f.badge && <span class="badge badge--tentative">{f.badge}</span>}
+					</span>
+					{f.text && <span class="f-text">{f.text}</span>}
+					{f.href && <a href={f.href}>{f.linkText}</a>}
+				</dd>
+			</div>
+		))
+	}
+</dl>
+
+<style>
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+		border-block: 1px solid var(--c-border);
+	}
+
+	.facts > div {
+		display: grid;
+		align-content: start;
+		gap: var(--s-3);
+		padding: var(--s-5) var(--s-5) var(--s-5) 0;
+	}
+
+	.facts > div + div {
+		padding-inline-start: var(--s-5);
+		border-inline-start: 1px solid var(--c-border);
+	}
+
+	@media (max-width: 59.99rem) {
+		.facts > div + div {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--c-border);
+		}
+	}
+
+	dt {
+		font-family: var(--font-meta);
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
+	}
+
+	dd {
+		display: grid;
+		gap: var(--s-2);
+		margin: 0;
+	}
+
+	.f-title {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2);
+		font-size: var(--fs-1);
+		font-weight: 500;
+		line-height: var(--lh-snug);
+		color: var(--c-text-strong);
+	}
+
+	.key .f-title {
+		font-size: var(--fs-2);
+		font-weight: 300;
+		color: var(--c-primary);
+	}
+
+	.f-text {
+		color: var(--c-text-muted);
+	}
+
+	a {
+		font-weight: 500;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .facts[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+
+		:global(.js) .facts > div {
+			opacity: 0;
+			transform: translateY(0.75rem);
+			transition:
+				opacity 600ms var(--ease-out),
+				transform 600ms var(--ease-out);
+			transition-delay: calc(var(--d) * 110ms);
+		}
+
+		:global(.js) .facts.is-in > div {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>

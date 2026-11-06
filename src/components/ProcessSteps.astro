@@ -1,0 +1,253 @@
+---
+// Percurso de um trabalho na conferência, com as datas de dates.json (as propostas levam a marca)
+import { getDates } from '../lib/content';
+import type { Lang } from '../i18n/routes';
+import { formatDate, t } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	horizontal?: boolean;
+	heading?: string;
+}
+
+const { lang, horizontal = false, heading: headingProp } = Astro.props;
+const tr = t(lang);
+const dates = await getDates();
+
+const steps = {
+	pt: [
+		{ id: 'cfp-open', title: 'Chamada de trabalhos', text: 'A organização publica a área científica, as regras e a plataforma de submissão.' },
+		{ id: 'submission', title: 'Submissão', text: 'Os autores enviam o trabalho pela plataforma, dentro do prazo.' },
+		{ id: 'notification', title: 'Revisão e decisão', text: 'Os trabalhos são revistos e os autores recebem os pareceres e a decisão.' },
+		{ id: 'camera-ready', title: 'Versão final', text: 'Os autores dos trabalhos aceites corrigem o texto a partir dos pareceres.' },
+		{ id: 'conference', title: 'Apresentação', text: 'Cada trabalho aceite é apresentado numa sessão, no dia da conferência.' },
+	],
+	en: [
+		{ id: 'cfp-open', title: 'Call for papers', text: 'The organisers publish the scientific area, the rules and the submission platform.' },
+		{ id: 'submission', title: 'Submission', text: 'Authors send their paper through the platform, before the deadline.' },
+		{ id: 'notification', title: 'Review and decision', text: 'Papers are reviewed and authors receive the reviews and the decision.' },
+		{ id: 'camera-ready', title: 'Final version', text: 'Authors of accepted papers revise the text based on the reviews.' },
+		{ id: 'conference', title: 'Presentation', text: 'Each accepted paper is presented in a session on the conference day.' },
+	],
+}[lang].map((s) => ({ ...s, date: dates.find((d) => d.id === s.id) }));
+
+// Fração da linha até hoje: passos igualmente espaçados, interpolando entre o último concluído e o seguinte
+const now = Date.now();
+const times = steps.map((st) => st.date?.data.date.getTime() ?? NaN);
+let progress = 0;
+for (let i = 0; i < times.length - 1; i++) {
+	if (now >= times[i + 1]) progress = (i + 1) / (times.length - 1);
+	else if (now >= times[i]) progress = (i + (now - times[i]) / (times[i + 1] - times[i])) / (times.length - 1);
+}
+const heading = headingProp ?? { pt: 'Do artigo à apresentação', en: 'From paper to presentation' }[lang];
+---
+
+<section class:list={['process', { 'is-h': horizontal }]} aria-labelledby="process-title" data-reveal>
+	<h2 id="process-title">{heading}</h2>
+	<ol role="list" style={`--prog:${progress.toFixed(3)}`}>
+		{
+			steps.map((s, i) => (
+				<li class:list={[s.date?.status]} style={`--d:${i}`}>
+					<span class="num" aria-hidden="true">{i + 1}</span>
+					<div>
+						<h3>{s.title}</h3>
+						<p>{s.text}</p>
+						{s.date && (
+							<p class="meta">
+								<time datetime={s.date.data.date.toISOString().slice(0, 10)}>{formatDate(s.date.data.date, lang)}</time>
+								{s.date.status === 'next' && <span class="badge badge--now">{tr('dates.next')}</span>}
+								{s.date.status === 'done' && <span class="badge">{tr('dates.done')}</span>}
+								{s.date.data.tentative && <span class="badge badge--tentative">{tr('dates.tentative')}</span>}
+							</p>
+						)}
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	.process {
+		margin-block-start: var(--s-7);
+	}
+
+	ol {
+		margin-block-start: var(--s-5);
+		padding: 0;
+	}
+
+	li {
+		position: relative;
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		gap: var(--s-4);
+		padding-block-end: var(--s-6);
+	}
+
+	li + li {
+		margin-block-start: 0;
+	}
+
+	/* Linha vertical entre números */
+	li:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		left: calc(1.25rem - 1px);
+		top: 2.75rem;
+		bottom: var(--s-2);
+		width: 2px;
+		background: var(--c-border-warm);
+	}
+
+	.num {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		border: 2px solid var(--c-rule-strong);
+		background: var(--c-bg);
+		font-weight: 700;
+		color: var(--c-text);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.done .num {
+		border-color: var(--c-text);
+		background: var(--c-text);
+		color: var(--c-bg);
+	}
+
+	.next .num {
+		border-color: var(--c-primary);
+		background: var(--c-primary);
+		color: var(--c-on-primary);
+	}
+
+	h3 {
+		margin: 0;
+		padding-block-start: 0.45rem;
+		font-size: var(--fs-1);
+	}
+
+	p {
+		margin-block-start: var(--s-2);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2);
+		font-weight: 500;
+		color: var(--c-text-strong);
+	}
+
+	/* Horizontal em ecrãs largos: os pontos ficam numa linha, como no cronograma */
+	@media (min-width: 60rem) {
+		.is-h ol {
+			position: relative;
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: var(--s-5);
+		}
+
+		.is-h ol::before {
+			content: '';
+			position: absolute;
+			top: 1.25rem;
+			left: 1.25rem;
+			right: 1.25rem;
+			height: 2px;
+			background: var(--c-border-warm);
+			transform-origin: left;
+		}
+
+		/* Parte da linha já percorrida, a vermelho */
+		.is-h ol::after {
+			content: '';
+			position: absolute;
+			top: 1.25rem;
+			left: 1.25rem;
+			width: calc((100% - 2.5rem) * var(--prog));
+			height: 2px;
+			background: var(--c-primary);
+			transform-origin: left;
+		}
+
+		.is-h li {
+			grid-template-columns: 1fr;
+			gap: var(--s-3);
+			padding: 0;
+		}
+
+		.is-h li:not(:last-child)::before {
+			display: none;
+		}
+
+		.is-h .num {
+			position: relative;
+			z-index: 1;
+		}
+
+		.is-h h3 {
+			padding-block-start: 0;
+		}
+	}
+
+	@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+		:global(.js) .is-h ol::before {
+			transform: scaleX(0);
+			transition: transform 1200ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+		}
+
+		:global(.js) .is-h.is-in ol::before {
+			transform: none;
+		}
+
+		:global(.js) .is-h ol::after {
+			transform: scaleX(0);
+			transition: transform 1000ms cubic-bezier(0.65, 0, 0.35, 1) 1100ms;
+		}
+
+		:global(.js) .is-h.is-in ol::after {
+			transform: none;
+		}
+
+		:global(.js) .is-h li {
+			opacity: 0;
+			transform: translateY(0.75rem);
+			transition:
+				opacity 600ms var(--ease-out),
+				transform 600ms var(--ease-out);
+			transition-delay: calc(300ms + var(--d) * 160ms);
+		}
+
+		:global(.js) .is-h.is-in li {
+			opacity: 1;
+			transform: none;
+		}
+
+		/* A secção inteira não desliza: a linha e os passos já fazem a entrada */
+		:global(.js) .is-h[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	.next .num {
+		animation: ring 2.4s var(--ease-out) infinite;
+	}
+
+	@keyframes ring {
+		0% { box-shadow: 0 0 0 0 rgba(165, 6, 36, 0.4); }
+		70%, 100% { box-shadow: 0 0 0 0.55rem rgba(165, 6, 36, 0); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.next .num {
+			animation: none;
+		}
+	}
+</style>

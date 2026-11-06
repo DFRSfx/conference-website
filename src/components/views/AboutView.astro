@@ -1,0 +1,293 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import { site } from '../../config/site';
+import { getPage } from '../../lib/content';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const { lead } = await getPage('about', lang);
+const teams = await getCollection('teams');
+const students = new Set(teams.flatMap((team) => team.data.members)).size;
+const day = formatDate(new Date(site.start), lang);
+
+const copy = {
+	pt: {
+		statement: 'A ISCCT2026 é uma conferência académica com submissão e revisão de trabalhos científicos e apresentação em sessões. Quem a organiza são os próprios estudantes.',
+		facts: [
+			['Data', day],
+			['Local', `${site.venue.name.pt}, ${site.city}`],
+			['Área principal', site.area.pt],
+			['Áreas secundárias', 'A definir pelo Comité de Programa Científico'],
+		],
+		aimsTitle: 'Objetivos',
+		aimsText: 'Uma conferência científica a sério, construída por estudantes, com as regras de uma conferência real. A turma aprende fazendo cada etapa do processo científico:',
+		verbs: [
+			['Escrever', 'um trabalho científico em Computação e Tecnologia'],
+			['Submeter', 'o trabalho dentro do prazo, pela plataforma'],
+			['Rever', 'os trabalhos, com pareceres e uma decisão'],
+			['Apresentar', 'os trabalhos aceites, em sessões no dia da conferência'],
+		],
+		orgTitle: 'Quem organiza',
+		orgText: 'A organização executiva cabe à comissão de estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação. O docente presta aconselhamento científico e pedagógico.',
+		teams: 'equipas',
+		students: 'estudantes',
+		orgMore: 'Ver as comissões',
+		langTitle: 'Línguas',
+		langText: 'A política de línguas da conferência (português e inglês) ainda está em discussão e será anunciada aqui.',
+	},
+	en: {
+		statement: 'ISCCT2026 is an academic conference with submission and review of scientific papers and presentations in sessions. It is organised by the students themselves.',
+		facts: [
+			['Date', day],
+			['Venue', `${site.venue.name.en}, ${site.city}`],
+			['Main area', site.area.en],
+			['Secondary areas', 'To be set by the Scientific Programme Committee'],
+		],
+		aimsTitle: 'Aims',
+		aimsText: 'A real scientific conference built by students, under the rules of a real conference. The class learns by doing each stage of the scientific process:',
+		verbs: [
+			['Write', 'a scientific paper in Computing and Technology'],
+			['Submit', 'the paper on time, through the platform'],
+			['Review', 'the papers, with reviews and a decision'],
+			['Present', 'accepted papers in sessions on the conference day'],
+		],
+		orgTitle: 'Who organises it',
+		orgText: 'Executive organisation is in the hands of the student committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course. The lecturer provides scientific and pedagogical advice.',
+		teams: 'teams',
+		students: 'students',
+		orgMore: 'See the committees',
+		langTitle: 'Languages',
+		langText: 'The conference language policy (Portuguese and English) is still under discussion and will be announced here.',
+	},
+}[lang];
+---
+
+<PageLayout routeKey="about" lead={lead}>
+	<section class="intro" data-reveal>
+		<p class="statement">{copy.statement}</p>
+		<dl class="facts">
+			{
+				copy.facts.map(([k, v]) => (
+					<div>
+						<dt>{k}</dt>
+						<dd>{v}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</section>
+
+	<section class="aims" aria-labelledby="aims-h">
+		<h2 id="aims-h">{copy.aimsTitle}</h2>
+		<p class="aims-text">{copy.aimsText}</p>
+		<ol class="verbs" role="list" data-reveal>
+			{
+				copy.verbs.map(([v, d], i) => (
+					<li style={`--d:${i}`}>
+						<span class="verb">{v}</span>
+						<span class="muted">{d}</span>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="org" aria-labelledby="org-h" data-reveal>
+		<div>
+			<h2 id="org-h">{copy.orgTitle}</h2>
+			<p>{copy.orgText}</p>
+			<p><a class="btn btn--secondary" href={localizePath('committees', lang)}>{copy.orgMore}</a></p>
+		</div>
+		<dl class="stats">
+			<div><dt>{copy.teams}</dt><dd>{teams.length}</dd></div>
+			<div><dt>{copy.students}</dt><dd>{students}</dd></div>
+		</dl>
+	</section>
+
+	<ProcessSteps lang={lang} horizontal />
+
+	<aside class="langs" data-reveal>
+		<h2>{copy.langTitle} <span class="badge badge--tentative">{tr('tba')}</span></h2>
+		<p>{copy.langText}</p>
+	</aside>
+</PageLayout>
+
+<style>
+	section + section,
+	.langs {
+		margin-block-start: var(--s-8);
+	}
+
+	h2 {
+		font-size: var(--fs-2);
+		font-weight: 300;
+		letter-spacing: -0.015em;
+	}
+
+	.intro {
+		display: grid;
+		gap: var(--s-6) var(--s-8);
+	}
+
+	.statement {
+		font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+		font-weight: 300;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		color: var(--c-text-strong);
+		max-width: 32ch;
+	}
+
+	.facts {
+		display: grid;
+		align-content: start;
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.facts div {
+		display: grid;
+		gap: var(--s-1);
+		padding-block: var(--s-3);
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.facts dt,
+	.stats dt {
+		font-family: var(--font-meta);
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-weight: 500;
+	}
+
+	.aims-text {
+		margin-block: var(--s-4) var(--s-6);
+		max-width: 60ch;
+		color: var(--c-text-muted);
+	}
+
+	.verbs {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+		padding: 0;
+		list-style: none;
+		border-block: 1px solid var(--c-border);
+	}
+
+	.verbs li {
+		display: grid;
+		align-content: start;
+		gap: var(--s-2);
+		padding: var(--s-5) var(--s-5) var(--s-5) 0;
+	}
+
+	.verbs li + li {
+		padding-inline-start: var(--s-5);
+		border-inline-start: 1px solid var(--c-border);
+	}
+
+	@media (max-width: 55.99rem) {
+		.verbs li + li {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--c-border);
+		}
+	}
+
+	.verb {
+		font-size: var(--fs-3);
+		font-weight: 300;
+		letter-spacing: -0.02em;
+		line-height: 1;
+		color: var(--c-primary);
+	}
+
+	.org {
+		display: grid;
+		gap: var(--s-6) var(--s-8);
+		align-items: center;
+		padding: var(--s-7) var(--s-6);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+	}
+
+	.org > div > * + * {
+		margin-block-start: var(--s-4);
+	}
+
+	.org p {
+		max-width: 60ch;
+	}
+
+	.stats {
+		display: flex;
+		gap: var(--s-7);
+	}
+
+	.stats div {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.stats dd {
+		margin: 0;
+		font-size: clamp(3rem, 2rem + 4vw, 5rem);
+		font-weight: 200;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--c-text-strong);
+	}
+
+	.langs {
+		padding: var(--s-5) var(--s-6);
+		border: 1px dashed var(--c-rule-strong);
+		border-radius: var(--radius);
+	}
+
+	.langs h2 {
+		display: flex;
+		align-items: center;
+		gap: var(--s-3);
+		font-size: var(--fs-1);
+		font-weight: 500;
+		margin-block-end: var(--s-2);
+	}
+
+	@media (min-width: 56rem) {
+		.intro {
+			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		}
+
+		.org {
+			grid-template-columns: minmax(0, 1.6fr) auto;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .verbs[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+
+		:global(.js) .verbs li {
+			opacity: 0;
+			transform: translateY(1rem);
+			transition:
+				opacity 600ms var(--ease-out),
+				transform 600ms var(--ease-out);
+			transition-delay: calc(var(--d) * 120ms);
+		}
+
+		:global(.js) .verbs.is-in li {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>

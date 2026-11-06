@@ -1,0 +1,259 @@
+---
+// As respostas são montadas a partir de site.ts e dates.json para não divergirem das outras páginas
+import PageLayout from '../../layouts/PageLayout.astro';
+import { site } from '../../config/site';
+import { getDates } from '../../lib/content';
+import { defaultLang, localizePath, type Lang, type RouteKey } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const dates = await getDates();
+const fmt = (d: Date) => formatDate(d, lang, { day: 'numeric', month: 'long' });
+const byId = (id: string) => dates.find((d) => d.id === id);
+const deadline = byId('submission');
+const notification = byId('notification');
+const cameraReady = byId('camera-ready');
+const day = formatDate(new Date(site.start), lang);
+const link = (key: RouteKey, text: string) => `<a href="${localizePath(key, lang)}">${text}</a>`;
+const mail = site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : tr('tba');
+
+type Group = { id: string; title: string; items: [string, string][] };
+
+const byLang: Record<Lang, Group[]> = {
+	pt: [
+		{
+			id: 'submeter',
+			title: 'Submeter um trabalho',
+			items: [
+				['Quem pode submeter?', 'Os estudantes da turma de Metodologias de Investigação do Mestrado em Engenharia Informática do ISLA Gaia.'],
+				[
+					'Até quando posso submeter?',
+					deadline
+						? `A organização propõe ${fmt(deadline.data.date)} como prazo de submissão. A data ainda pode mudar; a versão em vigor está em ${link('dates', 'datas importantes')}.`
+						: `O prazo será publicado em ${link('dates', 'datas importantes')}.`,
+				],
+				[
+					'Onde se submete?',
+					site.links.submit
+						? `No EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
+						: 'Está prevista a utilização do EasyChair. A ligação é publicada no site quando a plataforma abrir.',
+				],
+				['Que tipo de trabalhos são aceites?', `Trabalhos científicos em Informática, com foco em Computação e Tecnologia. As áreas secundárias serão definidas pelo Comité de Programa Científico. Ver ${link('topics', 'temas')}.`],
+				['Há modelo (template) e limite de páginas?', `Ainda não. Formato, modelo, limite de páginas e língua estão a ser definidos; a lista do que falta, com a equipa responsável, está nas ${link('submission', 'normas de submissão')}.`],
+			],
+		},
+		{
+			id: 'revisao',
+			title: 'Revisão e resultados',
+			items: [
+				[
+					'Quando sei se o meu trabalho foi aceite?',
+					notification
+						? `A data proposta para os pareceres e a notificação das decisões é ${fmt(notification.data.date)}.`
+						: `A data será publicada em ${link('dates', 'datas importantes')}.`,
+				],
+				['Como são revistos os trabalhos?', 'O processo e os critérios de revisão estão a ser definidos pela equipa Programa Científico e serão publicados nas normas de submissão.'],
+				[
+					'O que acontece depois da aceitação?',
+					`Os autores preparam a versão final${cameraReady ? ` (data proposta: ${fmt(cameraReady.data.date)})` : ''} e apresentam o trabalho numa sessão no dia da conferência.`,
+				],
+				['Os trabalhos aceites são publicados?', 'A forma de publicação ainda não está definida e será anunciada no site.'],
+			],
+		},
+		{
+			id: 'dia',
+			title: 'O dia da conferência',
+			items: [
+				['Quando e onde é a conferência?', `A ${day}, no ${site.venue.name.pt}, em ${site.city}. Ver ${link('venue', 'local')}.`],
+				['Preciso de me inscrever para assistir?', 'As condições de inscrição ainda não estão definidas e serão anunciadas no site.'],
+				['Qual é o programa?', 'O programa será publicado quando estiver definido.'],
+				['Em que língua decorre a conferência?', 'A política de línguas (português e inglês) ainda está em discussão.'],
+			],
+		},
+		{
+			id: 'organizacao',
+			title: 'Organização',
+			items: [
+				['Quem organiza a ISCCT2026?', `Os estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação, com aconselhamento científico e pedagógico do docente. Ver ${link('committees', 'comissões')}.`],
+				['Tenho outra dúvida. A quem pergunto?', `Escreve para ${mail}.`],
+			],
+		},
+	],
+	en: [
+		{
+			id: 'submitting',
+			title: 'Submitting a paper',
+			items: [
+				['Who can submit?', 'Students of the Research Methodologies class of the MSc in Computer Engineering at ISLA Gaia.'],
+				[
+					'What is the deadline?',
+					deadline
+						? `The organisers propose ${fmt(deadline.data.date)} as the submission deadline. It may still change; the current version is under ${link('dates', 'important dates')}.`
+						: `The deadline will be posted under ${link('dates', 'important dates')}.`,
+				],
+				[
+					'Where do I submit?',
+					site.links.submit
+						? `On EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
+						: 'EasyChair is planned. The link is posted on the site when the platform opens.',
+				],
+				['What kind of papers are accepted?', `Scientific papers in Computer Science, focused on Computing and Technology. Secondary areas will be set by the Scientific Programme Committee. See ${link('topics', 'topics')}.`],
+				['Is there a template or page limit?', `Not yet. Format, template, page limits and language are being decided; the list of what is missing, with the team in charge, is in the ${link('submission', 'submission guidelines')}.`],
+			],
+		},
+		{
+			id: 'review',
+			title: 'Review and results',
+			items: [
+				[
+					'When will I know if my paper is accepted?',
+					notification
+						? `The proposed date for reviews and decision notification is ${fmt(notification.data.date)}.`
+						: `The date will be posted under ${link('dates', 'important dates')}.`,
+				],
+				['How are papers reviewed?', 'The review process and criteria are being set by the Scientific Programme team and will be published in the submission guidelines.'],
+				[
+					'What happens after acceptance?',
+					`Authors prepare the final version${cameraReady ? ` (proposed date: ${fmt(cameraReady.data.date)})` : ''} and present the paper in a session on the conference day.`,
+				],
+				['Are accepted papers published?', 'How accepted papers will be published is not yet decided and will be announced on the site.'],
+			],
+		},
+		{
+			id: 'day',
+			title: 'The conference day',
+			items: [
+				['When and where is the conference?', `On ${day}, in the ${site.venue.name.en}, ${site.city}. See ${link('venue', 'venue')}.`],
+				['Do I need to register to attend?', 'Registration terms are not yet decided and will be announced on the site.'],
+				['What is the programme?', 'The programme will be published once it is set.'],
+				['What language is the conference in?', 'The language policy (Portuguese and English) is still under discussion.'],
+			],
+		},
+		{
+			id: 'organisation',
+			title: 'Organisation',
+			items: [
+				['Who organises ISCCT2026?', `Students of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course, with scientific and pedagogical advice from the lecturer. See ${link('committees', 'committees')}.`],
+				['I have another question. Who do I ask?', `Write to ${mail}.`],
+			],
+		},
+	],
+};
+const groups = byLang[lang];
+
+const lead = {
+	pt: 'Respostas curtas às dúvidas mais comuns. Quando algo ainda não está decidido, dizemo-lo.',
+	en: 'Short answers to the most common questions. When something is not decided yet, we say so.',
+}[lang];
+---
+
+<PageLayout routeKey="faq" lead={lead}>
+	<div class="faq">
+		<nav aria-label={lang === 'pt' ? 'Tópicos' : 'Topics'}>
+			<ul class="cluster" role="list">
+				{groups.map((g) => <li><a class="btn btn--subtle" href={`#${g.id}`}>{g.title}</a></li>)}
+			</ul>
+		</nav>
+		{
+			groups.map((g) => (
+				<section aria-labelledby={g.id}>
+					<h2 id={g.id}>{g.title}</h2>
+					<div class="qa">
+						{g.items.map(([q, a]) => (
+							<details>
+								<summary>{q}</summary>
+								<p set:html={a} />
+							</details>
+						))}
+					</div>
+				</section>
+			))
+		}
+	</div>
+</PageLayout>
+
+<style>
+	.faq {
+		max-width: 52rem;
+	}
+
+	.faq > * + * {
+		margin-block-start: var(--s-7);
+	}
+
+	nav ul {
+		list-style: none;
+		padding: 0;
+	}
+
+	h2 {
+		scroll-margin-top: calc(var(--header-h) + var(--s-5));
+		font-size: var(--fs-2);
+		margin-block-end: var(--s-4);
+	}
+
+	.qa {
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	details {
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	/* Anula o estilo global de summary (badge) */
+	summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--s-4);
+		width: 100%;
+		min-height: 3.5rem;
+		padding: var(--s-3) 0;
+		background: none;
+		border-radius: 0;
+		font-size: var(--fs-1);
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--c-text-strong);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		content: '';
+		flex: none;
+		width: 0.6rem;
+		height: 0.6rem;
+		margin-inline-end: var(--s-2);
+		border-right: 2px solid var(--c-primary);
+		border-bottom: 2px solid var(--c-primary);
+		transform: translateY(-25%) rotate(45deg);
+		transition: transform 200ms var(--ease-out);
+	}
+
+	details[open] summary::after {
+		transform: translateY(25%) rotate(-135deg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		summary:hover {
+			color: var(--c-primary);
+		}
+	}
+
+	details p {
+		max-width: var(--measure);
+		padding-block-end: var(--s-5);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		summary::after {
+			transition: none;
+		}
+	}
+</style>

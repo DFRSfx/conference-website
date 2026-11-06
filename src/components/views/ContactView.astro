@@ -9,140 +9,241 @@ const tr = t(lang);
 const copy = {
 	pt: {
 		lead: 'Para questões sobre a ISCCT2026, escreve para o email da organização.',
+		emailLabel: 'Email da organização',
+		write: 'Escrever email',
+		copy: 'Copiar endereço',
+		copied: 'Copiado',
 		before: 'Antes de escrever',
 		beforeText: 'A resposta pode já estar numa destas páginas.',
 		phone: 'Telefone',
 		host: 'Instituição anfitriã',
+		visit: 'Visitar o site do ISLA Gaia',
 		hostNote: 'Até haver um contacto da organização, as questões gerais sobre o local podem ser dirigidas ao ISLA Gaia através do seu site.',
 	},
 	en: {
 		lead: 'For questions about ISCCT2026, write to the organisers by email.',
+		emailLabel: 'Organisers’ email',
+		write: 'Write an email',
+		copy: 'Copy address',
+		copied: 'Copied',
 		before: 'Before you write',
 		beforeText: 'The answer may already be on one of these pages.',
 		phone: 'Phone',
 		host: 'Host institution',
+		visit: 'Visit the ISLA Gaia website',
 		hostNote: 'Until the organisers publish a contact, general questions about the venue can go to ISLA Gaia through its website.',
 	},
 }[lang];
-const shortcuts: RouteKey[] = ['cfp', 'submission', 'dates', 'venue'];
+const shortcuts: RouteKey[] = ['faq', 'cfp', 'submission', 'dates', 'venue'];
 ---
 
 <PageLayout routeKey="contact" lead={copy.lead}>
-	<div class="grid" style="--grid-min: 18rem">
-		<section class="col" aria-labelledby="sec-h">
-			<h2 id="sec-h">{tr('contact.secretariat')}</h2>
-			{
-				site.email ? (
-					<p class="email">
-						<a href={`mailto:${site.email}`}>{site.email}</a>
-					</p>
-				) : (
-					<p class="muted">{copy.hostNote}</p>
-				)
-			}
-			<p class="org muted">{site.organizer[lang]}.</p>
-			<dl class="channels">
-				{/* Sem número confirmado, a linha do telefone não aparece */}
+	{
+		site.email ? (
+			<section class="mail" aria-labelledby="mail-h" data-reveal>
+				<h2 id="mail-h" class="eyebrow">{copy.emailLabel}</h2>
+				<p class="address">
+					<a href={`mailto:${site.email}`}>{site.email}</a>
+				</p>
+				<div class="cluster">
+					<a class="btn btn--primary" href={`mailto:${site.email}`}>{copy.write}</a>
+					<button type="button" class="btn btn--secondary" data-copy={site.email} data-done={copy.copied} hidden>
+						{copy.copy}
+					</button>
+					<span class="copied" role="status" aria-live="polite"></span>
+				</div>
 				{
 					site.phone && (
-						<div>
-							<dt>{copy.phone}</dt>
-							<dd>
-								<a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
-							</dd>
-						</div>
+						<p>
+							{copy.phone}: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+						</p>
 					)
 				}
-				<div>
-					<dt>{copy.host}</dt>
-					<dd>
-						<a href={site.host.url} rel="noopener">
-							{site.host.name}
-							<span class="visually-hidden"> {tr('external')}</span>
-						</a>
-					</dd>
-				</div>
-			</dl>
-		</section>
+			</section>
+		) : (
+			<p class="muted">{copy.hostNote}</p>
+		)
+	}
 
-		<nav class="col" aria-labelledby="faq-h">
+	<div class="cols">
+		<nav aria-labelledby="faq-h" data-reveal>
 			<h2 id="faq-h">{copy.before}</h2>
 			<p class="muted">{copy.beforeText}</p>
-			<ul role="list">
+			<ul role="list" class="links">
 				{
-					shortcuts.map((key) => (
-						<li>
+					shortcuts.map((key, i) => (
+						<li style={`--d:${i}`}>
 							<a href={localizePath(key, lang)}>{pageMeta[key].title[lang]}</a>
 						</li>
 					))
 				}
 			</ul>
 		</nav>
+
+		<section class="host" aria-labelledby="host-h" data-reveal style="--d:2">
+			<h2 id="host-h">{copy.host}</h2>
+			<img src="/logos/isla-gaia.svg" alt="" width="200" height="90" decoding="async" />
+			<p class="muted">{site.organizer[lang]}.</p>
+			<a class="btn btn--secondary" href={site.host.url} rel="noopener">
+				{copy.visit}<span class="visually-hidden"> {tr('external')}</span>
+			</a>
+		</section>
 	</div>
 </PageLayout>
 
+<script is:inline>
+	// Copiar o email: o botão só aparece onde a Clipboard API existe
+	document.querySelectorAll('[data-copy]').forEach((btn) => {
+		if (!navigator.clipboard) return;
+		btn.hidden = false;
+		const status = btn.parentElement.querySelector('.copied');
+		btn.addEventListener('click', async () => {
+			await navigator.clipboard.writeText(btn.dataset.copy);
+			status.textContent = btn.dataset.done;
+			status.classList.add('on');
+			setTimeout(() => status.classList.remove('on'), 2000);
+		});
+	});
+</script>
+
 <style>
-	/* Títulos longos quebram em vez de transbordar; equilibrados em linhas */
-	h1,
-	h2 {
-		overflow-wrap: break-word;
-		min-width: 0;
-		text-wrap: balance;
+	.mail {
+		padding-block: var(--s-6) var(--s-7);
+		border-block-end: 1px solid var(--c-border);
 	}
 
-	.col {
-		padding-block-start: var(--s-4);
-		border-block-start: 2px solid var(--c-text);
-	}
-
-	.col > * + * {
+	.mail > * + * {
 		margin-block-start: var(--s-4);
+	}
+
+	.address {
+		font-size: clamp(1.75rem, 1rem + 3.4vw, 3.5rem);
+		font-weight: 300;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	.address a {
+		color: var(--c-text-strong);
+		text-decoration-color: var(--c-primary);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.18em;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.address a:hover {
+			color: var(--c-primary);
+		}
+	}
+
+	.copied {
+		font-weight: 500;
+		color: var(--c-primary);
+		opacity: 0;
+		transform: translateX(-0.5rem);
+		transition:
+			opacity 250ms var(--ease-out),
+			transform 250ms var(--ease-out);
+	}
+
+	.copied.on {
+		opacity: 1;
+		transform: none;
+	}
+
+	.cols {
+		display: grid;
+		gap: var(--s-7) var(--s-8);
+		margin-block-start: var(--s-7);
+	}
+
+	@media (min-width: 56rem) {
+		.cols {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+		}
 	}
 
 	h2 {
 		font-size: var(--fs-1);
+		font-weight: 500;
 	}
 
-	/* O email é o facto principal da página */
-	.email {
-		font-size: var(--fs-2);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
-		overflow-wrap: anywhere;
+	.cols > * > * + * {
+		margin-block-start: var(--s-4);
 	}
 
-	.org {
-		max-width: var(--measure);
-	}
-
-	.channels {
-		display: grid;
-		gap: var(--s-3);
-	}
-
-	.channels div {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--s-1) var(--s-4);
-		align-items: baseline;
-	}
-
-	.channels dt {
-		min-width: 9rem;
-		color: var(--c-text-muted);
-	}
-
-	.channels dd {
-		margin: 0;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-
-	ul {
+	.links {
 		list-style: none;
 		padding: 0;
-		display: grid;
-		gap: var(--s-2);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.links li {
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.links a {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 3.5rem;
+		font-size: var(--fs-1);
+		color: var(--c-text-strong);
+		text-decoration: none;
+		transition: color 150ms var(--ease-out), padding 250ms var(--ease-out);
+	}
+
+	.links a::after {
+		content: '';
+		width: 0.55rem;
+		height: 0.55rem;
+		border-top: 2px solid var(--c-primary);
+		border-right: 2px solid var(--c-primary);
+		transform: rotate(45deg);
+		transition: transform 250ms var(--ease-out);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.links a:hover {
+			color: var(--c-primary);
+			padding-inline-start: var(--s-2);
+		}
+
+		.links a:hover::after {
+			transform: translateX(0.3rem) rotate(45deg);
+		}
+	}
+
+	.host {
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+	}
+
+	.host img {
+		width: 200px;
+		height: auto;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) nav[data-reveal] {
+			opacity: 1;
+			transform: none;
+		}
+
+		:global(.js) .links li {
+			opacity: 0;
+			transform: translateY(0.5rem);
+			transition:
+				opacity 500ms var(--ease-out),
+				transform 500ms var(--ease-out);
+			transition-delay: calc(100ms + var(--d) * 70ms);
+		}
+
+		:global(.js) .is-in .links li {
+			opacity: 1;
+			transform: none;
+		}
 	}
 </style>

@@ -70,7 +70,6 @@ export type PhotoKey = keyof typeof photos;
 // Fotografia no cabeçalho de algumas páginas interiores
 export const pagePhotos: Partial<Record<RouteKey, PhotoKey>> = {
 	about: 'estudantesComputador',
-	cfp: 'programacao',
 	program: 'sessaoApresentacao',
 	venue: 'gaiaMargem',
 };
