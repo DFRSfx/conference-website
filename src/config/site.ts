@@ -23,6 +23,7 @@ export const site = {
 		en: 'Student organising committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course',
 	},
 	host: { name: 'ISLA Gaia', url: 'https://www.islagaia.pt' },
+	coHost: null as { name: string; url: string } | null,
 	// A definir pela organização
 	email: 'a22609978@mail.islagaia.pt' as string | null,
 	phone: null as string | null,
