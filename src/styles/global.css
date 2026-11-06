@@ -378,7 +378,8 @@ summary,
 	pointer-events: none;
 }
 
-/* Rede de hexágonos do cartaz: fundo de zonas azul-profundo, a desvanecer para a esquerda */
+/* Rede de hexágonos do cartaz: fundo de zonas azul-profundo, a desvanecer para a esquerda.
+   O desvanecimento é um gradiente da cor do fundo, não uma máscara: é muito mais leve de compor. */
 .hex-field {
 	position: relative;
 	isolation: isolate;
@@ -390,10 +391,9 @@ summary,
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='194' viewBox='0 0 168 194'%3E%3Cg fill='none' stroke='%2355c9f5' stroke-width='1.6'%3E%3Cpath d='M42 2 126 2 168 97 126 192 42 192 0 97Z'/%3E%3C/g%3E%3Cg fill='%2355c9f5'%3E%3Ccircle cx='42' cy='2' r='4'/%3E%3Ccircle cx='126' cy='2' r='4'/%3E%3Ccircle cx='168' cy='97' r='4'/%3E%3Ccircle cx='126' cy='192' r='4'/%3E%3Ccircle cx='42' cy='192' r='4'/%3E%3Ccircle cx='0' cy='97' r='4'/%3E%3C/g%3E%3C/svg%3E");
-	background-size: 168px 194px;
+	background-image: linear-gradient(105deg, var(--c-ink) 40%, transparent 90%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='194' viewBox='0 0 168 194'%3E%3Cg fill='none' stroke='%2355c9f5' stroke-width='1.6'%3E%3Cpath d='M42 2 126 2 168 97 126 192 42 192 0 97Z'/%3E%3C/g%3E%3Cg fill='%2355c9f5'%3E%3Ccircle cx='42' cy='2' r='4'/%3E%3Ccircle cx='126' cy='2' r='4'/%3E%3Ccircle cx='168' cy='97' r='4'/%3E%3Ccircle cx='126' cy='192' r='4'/%3E%3Ccircle cx='42' cy='192' r='4'/%3E%3Ccircle cx='0' cy='97' r='4'/%3E%3C/g%3E%3C/svg%3E");
+	background-size: 100% 100%, 168px 194px;
 	opacity: 0.4;
-	mask-image: linear-gradient(105deg, transparent 40%, #000 90%);
 }
 
 /* Cabeçalhos de secção com link "ver tudo" à direita */
