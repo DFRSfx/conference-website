@@ -30,7 +30,7 @@ const photo = photoKey && photos[photoKey];
 
 <BaseLayout routeKey={routeKey}>
 	<slot name="head" slot="head" />
-	<div class:list={['page-head', { 'has-photo': photo }]}>
+	<div class:list={['page-head hex-field', { 'has-photo': photo }]}>
 		<div class="container head-grid">
 			<div>
 				<nav aria-label={tr('breadcrumb')}>
@@ -43,29 +43,29 @@ const photo = photoKey && photos[photoKey];
 				<h1>{title}</h1>
 				{lead && <p class="lead">{lead}</p>}
 			</div>
-			{
-				photo && (
-					<figure class="head-photo photo-outline">
-						<Picture
-							src={photo.src}
-							alt={photo.alt[lang]}
-							formats={['avif', 'webp']}
-							width={1600}
-							height={540}
-							fit="cover"
-							sizes="(min-width: 76rem) 76rem, 100vw"
-							loading="eager"
-							fetchpriority="high"
-						/>
-						<figcaption>
-							{photo.caption[lang]}.{' '}
-							<a href={photo.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {photo.author}</a>
-						</figcaption>
-					</figure>
-				)
-			}
 		</div>
 	</div>
+	{
+		photo && (
+			<figure class="container head-photo">
+				<Picture
+					src={photo.src}
+					alt={photo.alt[lang]}
+					formats={['avif', 'webp']}
+					width={1600}
+					height={540}
+					fit="cover"
+					sizes="(min-width: 96rem) 96rem, 100vw"
+					loading="eager"
+					fetchpriority="high"
+				/>
+				<figcaption>
+					{photo.caption[lang]}.{' '}
+					<a href={photo.url} rel="noopener">{lang === 'pt' ? 'Foto' : 'Photo'}: {photo.author}</a>
+				</figcaption>
+			</figure>
+		)
+	}
 
 	<div class="container page-body">
 		<slot />
@@ -103,18 +103,23 @@ const photo = photoKey && photos[photoKey];
 	}
 
 	.page-head {
-		padding-block: var(--s-7) var(--s-6);
+		--c-text-strong: #ffffff;
+		--c-text-muted: var(--c-on-ink-muted);
+		--c-focus: var(--c-on-ink-focus);
+		--c-rule-strong: var(--c-on-ink-muted);
+		padding-block: var(--s-7);
+		background: var(--c-ink);
+		color: var(--c-on-ink);
 	}
 
-	/* Páginas com foto: a foto fica numa faixa larga por baixo do título, nunca ao lado */
+	/* Páginas com foto: a foto sobe sobre a faixa azul, para o cabeçalho e o conteúdo ficarem ligados */
 	.has-photo {
-		padding-block-end: 0;
+		padding-block-end: var(--s-9);
 	}
 
-	.head-grid {
-		display: grid;
-		gap: var(--s-6) var(--s-8);
-		align-items: center;
+	.head-photo {
+		position: relative;
+		margin-block-start: calc(var(--s-8) * -1);
 	}
 
 	.head-photo :global(img) {
@@ -188,7 +193,7 @@ const photo = photoKey && photos[photoKey];
 	}
 
 	.page-body {
-		padding-block: var(--s-5) var(--s-8);
+		padding-block: var(--s-7) var(--s-8);
 	}
 
 	.page-pager {
