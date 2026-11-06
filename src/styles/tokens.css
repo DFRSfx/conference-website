@@ -1,11 +1,19 @@
 /*
- * Alinhado com o site do ISLA Gaia (islagaia.pt): Roboto no texto e títulos, Work Sans em etiquetas,
- * vermelho #a50624 como cor de marca. Fontes servidas pelo próprio site (public/fonts, licença OFL).
+ * Identidade ISCCT (logótipo e cartaz): azul-marinho #0d1b2b, ciano do globo, Montserrat nos títulos,
+ * Roboto no texto, Work Sans em etiquetas. Fontes servidas pelo próprio site (public/fonts, licença OFL).
  */
 
 @font-face {
 	font-family: 'Roboto';
 	src: url('/fonts/roboto-var.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Montserrat';
+	src: url('/fonts/montserrat-var.woff2') format('woff2');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
@@ -30,32 +38,33 @@
 
 	/* Superfícies e Fundo */
 	--c-bg: #ffffff;               /* Branco luminoso suave */
-	--c-surface: #f7f7f7;          /* Superfície neutra suavemente aquecida pelo 505 C 40% */
-	--c-surface-warm: #efefef;     /* Painéis e cartões com subtil tom quente */
-	--c-text: #292929;             /* PANTONE Black C 90% (10.3:1 contraste com branco) */
-	--c-text-strong: #1a1a1a;      /* Títulos com ênfase máxima */
-	--c-text-muted: #5f5f5f;       /* Leitura secundária confortável (7.1:1 contraste) */
-	--c-border: #e9e9e9;           /* Divisória neutra sutil */
-	--c-border-warm: #dcdcdc;      /* Borda quente afinada */
-	--c-rule-strong: #8f8f8f;      /* PANTONE Black C 45% (4.1:1 para eixos e controlos) */
+	--c-surface: #f3f6f9;          /* Superfície neutra suavemente aquecida pelo 505 C 40% */
+	--c-surface-warm: #e7eef4;     /* Painéis e cartões com subtil tom quente */
+	--c-text: #1f2a37;             /* PANTONE Black C 90% (10.3:1 contraste com branco) */
+	--c-text-strong: #0d1b2b;      /* Títulos com ênfase máxima */
+	--c-text-muted: #556270;       /* Leitura secundária confortável (7.1:1 contraste) */
+	--c-border: #e2e8ee;           /* Divisória neutra sutil */
+	--c-border-warm: #cfdbe5;      /* Borda quente afinada */
+	--c-rule-strong: #8796a5;      /* PANTONE Black C 45% (4.1:1 para eixos e controlos) */
 
 	/* Primário e Marcação */
-	--c-primary: #a50624;          /* Vermelho do site do ISLA Gaia (7.4:1 sobre branco) */
-	--c-primary-hover: #82041c;    /* Carmim escuro para hover */
-	--c-primary-soft: #fcf2f4;     /* Toque carmim muito suave para fundos/hover */
+	--c-primary: #0a6cc2;          /* Azul do gradiente do logótipo, escurecido para 5.3:1 sobre branco */
+	--c-primary-hover: #08528f;    /* Carmim escuro para hover */
+	--c-primary-soft: #e8f4fc;     /* Toque carmim muito suave para fundos/hover */
 	--c-accent: #ba9183;           /* PANTONE 505 C 40% */
-	--c-on-primary: #ffffff;       /* 7.4:1 sobre o vermelho */
-	--c-marker: #a50624;           /* Indicador "hoje / agora" */
+	--c-on-primary: #ffffff;       /* 5.3:1 sobre o azul */
+	--c-cyan: #22d0f2;             /* Ciano do globo: só sobre azul-marinho */
+	--c-marker: #0a6cc2;           /* Indicador "hoje / agora" */
 	--c-on-marker: #ffffff;
-	--c-focus: #a50624;
+	--c-focus: #0a6cc2;
 
 	/* Superfícies escuras (oradores, rodapé, secções densas) */
-	--c-ink: #1f1f1f;              /* Ardósia profunda derivada do Black C 90% */
-	--c-ink-panel: #414142;        /* PANTONE Black C 90% */
+	--c-ink: #0d1b2b;              /* Ardósia profunda derivada do Black C 90% */
+	--c-ink-panel: #152a40;        /* PANTONE Black C 90% */
 	--c-on-ink: #ffffff;           /* 13.9:1 */
 	--c-on-ink-muted: #d0d2d5;     /* 10.1:1 */
-	--c-on-ink-link: #f0a3b1;      /* Tom legível baseado no PANTONE 505 C 40% */
-	--c-on-ink-rule: rgba(157, 159, 162, 0.35);
+	--c-on-ink-link: #5fdcf7;      /* Tom legível baseado no PANTONE 505 C 40% */
+	--c-on-ink-rule: rgba(95, 220, 247, 0.22);
 	--c-on-ink-focus: #ffffff;
 	--c-on-brand: #ffffff;
 	--c-on-brand-muted: rgba(255, 255, 255, 0.9);
@@ -68,7 +77,7 @@
 
 	/* Tipografia */
 	--font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-	--font-display: var(--font-sans);
+	--font-display: 'Montserrat', 'Roboto', system-ui, sans-serif;
 	--font-meta: 'Work Sans', 'Roboto', Arial, sans-serif;
 
 	--fs--1: 0.875rem;

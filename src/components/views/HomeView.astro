@@ -314,13 +314,56 @@ const jsonLd = {
 	}
 
 	/* ---------- Hero: branco, linhas finas; o vermelho fica para o que importa ---------- */
+	/* Hero azul-marinho do cartaz: as cores claras são redefinidas aqui e repostas no painel .next */
 	.hero {
+		--c-bg: var(--c-ink);
+		--c-text: #ffffff;
+		--c-text-strong: #ffffff;
+		--c-text-muted: var(--c-on-ink-muted);
+		--c-border: rgba(255, 255, 255, 0.16);
+		--c-primary: var(--c-cyan);
+		--c-primary-hover: #7fe6fa;
+		--c-on-primary: var(--c-ink);
+		--c-surface: rgba(255, 255, 255, 0.1);
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 		padding-block: var(--s-8) var(--s-7);
+		background: var(--c-ink);
+		color: var(--c-text);
+	}
+
+	/* Rede de hexágonos do cartaz, à direita, a derivar devagar */
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='194' viewBox='0 0 168 194'%3E%3Cg fill='none' stroke='%2343a9e6' stroke-width='1.6'%3E%3Cpath d='M42 2 126 2 168 97 126 192 42 192 0 97Z'/%3E%3C/g%3E%3Cg fill='%2343a9e6'%3E%3Ccircle cx='42' cy='2' r='4'/%3E%3Ccircle cx='126' cy='2' r='4'/%3E%3Ccircle cx='168' cy='97' r='4'/%3E%3Ccircle cx='126' cy='192' r='4'/%3E%3Ccircle cx='42' cy='192' r='4'/%3E%3Ccircle cx='0' cy='97' r='4'/%3E%3C/g%3E%3C/svg%3E");
+		background-size: 168px 194px;
+		opacity: 0.55;
+		mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
+		animation: drift 60s linear infinite;
+	}
+
+	@keyframes drift {
+		to { background-position: 168px -194px; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero::before {
+			animation: none;
+		}
+	}
+
+	.hero .btn--secondary {
+		border-color: rgba(255, 255, 255, 0.7);
 	}
 
 	.hero h1 {
 		font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem);
-		font-weight: 300;
+		font-family: var(--font-display);
+		font-weight: 600;
 		line-height: 1.04;
 		letter-spacing: -0.03em;
 		max-width: 17ch;
@@ -414,6 +457,14 @@ const jsonLd = {
 
 	/* Próxima etapa: o único bloco com cor, porque muda com o calendário */
 	.next {
+		--c-bg: #ffffff;
+		--c-text: #1f2a37;
+		--c-text-strong: #0d1b2b;
+		--c-text-muted: #556270;
+		--c-border: #e2e8ee;
+		--c-primary: #0a6cc2;
+		--c-on-primary: #ffffff;
+		--c-surface: #f3f6f9;
 		align-self: start;
 		display: grid;
 		gap: var(--s-2);
@@ -440,13 +491,13 @@ const jsonLd = {
 		height: 0.5rem;
 		border-radius: 50%;
 		background: var(--c-primary);
-		box-shadow: 0 0 0 0 rgba(165, 6, 36, 0.45);
+		box-shadow: 0 0 0 0 rgba(10, 108, 194, 0.45);
 		animation: pulse 2.4s var(--ease-out) infinite;
 	}
 
 	@keyframes pulse {
-		0% { box-shadow: 0 0 0 0 rgba(165, 6, 36, 0.45); }
-		70%, 100% { box-shadow: 0 0 0 0.6rem rgba(165, 6, 36, 0); }
+		0% { box-shadow: 0 0 0 0 rgba(10, 108, 194, 0.45); }
+		70%, 100% { box-shadow: 0 0 0 0.6rem rgba(10, 108, 194, 0); }
 	}
 
 	.next-title {
@@ -469,7 +520,8 @@ const jsonLd = {
 		padding-block: var(--s-3);
 		border-block: 1px solid var(--c-border);
 		font-size: var(--fs-3);
-		font-weight: 300;
+		font-family: var(--font-display);
+		font-weight: 600;
 		letter-spacing: -0.02em;
 		color: var(--c-primary);
 		font-variant-numeric: tabular-nums;
@@ -619,7 +671,8 @@ const jsonLd = {
 
 	.band h2 {
 		font-size: var(--fs-3);
-		font-weight: 300;
+		font-family: var(--font-display);
+		font-weight: 600;
 		letter-spacing: -0.015em;
 	}
 
@@ -741,7 +794,8 @@ const jsonLd = {
 		gap: var(--s-6);
 		padding-inline-end: var(--s-6);
 		font-size: var(--fs-3);
-		font-weight: 300;
+		font-family: var(--font-display);
+		font-weight: 600;
 		letter-spacing: -0.015em;
 		white-space: nowrap;
 		color: var(--c-on-ink-muted);

@@ -46,9 +46,9 @@ const tr = t(lang);
 
 		<div class="f-host">
 			<h2 class="f-heading">{lang === 'pt' ? 'Instituição de acolhimento' : 'Host institution'}</h2>
-			<p>
-				<a href={site.host.url} rel="noopener">{site.host.name}</a>
-			</p>
+			<a class="host-logo" href={site.host.url} rel="noopener">
+				<img src="/logos/isla-gaia.svg" alt={site.host.name} width="160" height="72" decoding="async" />
+			</a>
 			{
 				site.coHost && (
 					<p>
@@ -133,6 +133,28 @@ const tr = t(lang);
 		margin-block-start: var(--s-7);
 		padding-block-start: var(--s-5);
 		border-block-start: 1px solid var(--c-on-ink-rule);
+	}
+
+	/* Logótipo do ISLA numa placa branca: as cores institucionais não leem sobre o azul-escuro */
+	.host-logo {
+		display: inline-block;
+		margin-block: var(--s-2) var(--s-3);
+		padding: var(--s-3) var(--s-4);
+		background: #ffffff;
+		border-radius: var(--radius);
+		transition: transform 200ms var(--ease-out);
+	}
+
+	.host-logo img {
+		display: block;
+		width: 160px;
+		height: auto;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.host-logo:hover {
+			transform: translateY(-2px);
+		}
 	}
 
 	.brand {
