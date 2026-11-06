@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Timeline from '../Timeline.astro';
 import Carousel from '../Carousel.astro';
+import ParallaxHero from '../ParallaxHero.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
 import { defaultLang, hiddenRoutes, localizePath, routes, type Lang, type RouteKey } from '../../i18n/routes';
@@ -197,6 +198,8 @@ const jsonLd = {
 			setTimeout(() => bar.classList.add('go'), 1100);
 		})();
 	</script>
+
+	<ParallaxHero title="ISCCT 2026" subtitle={copy.intro} tag="Vila Nova de Gaia • 2 Dez 2026" />
 
 	{
 		dates.length >= 2 && (
