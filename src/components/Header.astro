@@ -11,10 +11,9 @@ interface Props {
 
 const { lang, routeKey } = Astro.props;
 const tr = t(lang);
-const label = (key: RouteKey) => pageMeta[key].title[lang];
 const current = (key: RouteKey) => (key === routeKey ? 'page' : undefined);
+
 // Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
-// Na própria página da chamada, o botão aponta para o passo seguinte (as normas), não para si mesmo
 const cta = site.links.submit
 	? { href: site.links.submit, label: tr('cta.submit') }
 	: routeKey === 'cfp'
@@ -23,54 +22,305 @@ const cta = site.links.submit
 
 const targetPath = (targetLang: Lang) =>
 	routeKey ? localizePath(routeKey, targetLang) : localizePath('home', targetLang);
+
+// Dados ricos para os mega-menus (inspirado em 21st.dev/bundled/618)
+const richMenus = {
+	pt: {
+		conference: [
+			{
+				title: 'Apresentação',
+				items: [
+					{
+						key: 'about' as RouteKey,
+						title: 'Sobre a conferência',
+						desc: 'Origem, missão e modelo científico de estudantes',
+						icon: 'book',
+					},
+					{
+						key: 'topics' as RouteKey,
+						title: 'Temas & Tópicos',
+						desc: 'Área científica: Computação e Tecnologia',
+						icon: 'cpu',
+					},
+				],
+			},
+			{
+				title: 'Pessoas & Rede',
+				items: [
+					{
+						key: 'committees' as RouteKey,
+						title: 'Comissões',
+						desc: 'Equipas executivas de estudantes e tutoria docente',
+						icon: 'users',
+					},
+					{
+						key: 'partners' as RouteKey,
+						title: 'Parceiros',
+						desc: 'ISLA Gaia e instituições colaboradoras',
+						icon: 'shield',
+					},
+				],
+			},
+		],
+		submissions: [
+			{
+				title: 'Submeter Artigo',
+				items: [
+					{
+						key: 'cfp' as RouteKey,
+						title: 'Chamada de trabalhos',
+						desc: 'Áreas temáticas e orientações para autores',
+						icon: 'file-text',
+					},
+					{
+						key: 'submission' as RouteKey,
+						title: 'Normas de submissão',
+						desc: 'Formatos, modelos e processo de revisão por pares',
+						icon: 'check-square',
+					},
+				],
+			},
+			{
+				title: 'Calendário',
+				items: [
+					{
+						key: 'dates' as RouteKey,
+						title: 'Datas importantes',
+						desc: 'Prazos de submissão, decisões e câmara pronta',
+						icon: 'calendar',
+					},
+				],
+			},
+		],
+		participate: [
+			{
+				title: 'No Local',
+				items: [
+					{
+						key: 'venue' as RouteKey,
+						title: 'Local da conferência',
+						desc: 'Auditório do ISLA Gaia, Vila Nova de Gaia',
+						icon: 'map-pin',
+					},
+				],
+			},
+			{
+				title: 'Informações',
+				items: [
+					{
+						key: 'faq' as RouteKey,
+						title: 'Perguntas frequentes',
+						desc: 'Respostas a dúvidas de submissão e participação',
+						icon: 'help-circle',
+					},
+					{
+						key: 'contact' as RouteKey,
+						title: 'Contactos',
+						desc: 'Fale com a comissão organizadora de estudantes',
+						icon: 'mail',
+					},
+				],
+			},
+		],
+	},
+	en: {
+		conference: [
+			{
+				title: 'Overview',
+				items: [
+					{
+						key: 'about' as RouteKey,
+						title: 'About the conference',
+						desc: 'Origin, mission and student academic model',
+						icon: 'book',
+					},
+					{
+						key: 'topics' as RouteKey,
+						title: 'Topics & Tracks',
+						desc: 'Scientific focus: Computing and Technology',
+						icon: 'cpu',
+					},
+				],
+			},
+			{
+				title: 'People & Network',
+				items: [
+					{
+						key: 'committees' as RouteKey,
+						title: 'Committees',
+						desc: 'Student executive teams and faculty advisory',
+						icon: 'users',
+					},
+					{
+						key: 'partners' as RouteKey,
+						title: 'Partners',
+						desc: 'ISLA Gaia and supporting institutions',
+						icon: 'shield',
+					},
+				],
+			},
+		],
+		submissions: [
+			{
+				title: 'Submit Paper',
+				items: [
+					{
+						key: 'cfp' as RouteKey,
+						title: 'Call for papers',
+						desc: 'Tracks, topics and guidelines for authors',
+						icon: 'file-text',
+					},
+					{
+						key: 'submission' as RouteKey,
+						title: 'Submission guidelines',
+						desc: 'Formatting, templates and peer-review workflow',
+						icon: 'check-square',
+					},
+				],
+			},
+			{
+				title: 'Schedule',
+				items: [
+					{
+						key: 'dates' as RouteKey,
+						title: 'Important dates',
+						desc: 'Submission deadlines, decisions and camera-ready',
+						icon: 'calendar',
+					},
+				],
+			},
+		],
+		participate: [
+			{
+				title: 'At the Venue',
+				items: [
+					{
+						key: 'venue' as RouteKey,
+						title: 'Conference venue',
+						desc: 'ISLA Gaia auditorium, Vila Nova de Gaia',
+						icon: 'map-pin',
+					},
+				],
+			},
+			{
+				title: 'Information',
+				items: [
+					{
+						key: 'faq' as RouteKey,
+						title: 'FAQ',
+						desc: 'Answers to common submission and attendee questions',
+						icon: 'help-circle',
+					},
+					{
+						key: 'contact' as RouteKey,
+						title: 'Contact',
+						desc: 'Get in touch with the student organizing committee',
+						icon: 'mail',
+					},
+				],
+			},
+		],
+	},
+}[lang];
 ---
 
 <header class="site-header">
 	<div class="container bar">
-		<!-- Logótipo completo oficial ISCCT -->
+		<!-- Logótipo oficial completo ISCCT -->
 		<a class="brand" href={localizePath('home', lang)} aria-current={current('home')} aria-label={site.name}>
 			<Logo height={42} />
 		</a>
 
-		<!-- Desktop: navegação limpa e minimalista -->
+		<!-- Desktop: Navegação fluida com pílula deslizante e mega-menus animados (21st.dev/bundled/618) -->
 		<nav class="nav-desktop" aria-label={tr('nav.label')}>
-			<ul role="list" class="nav-list">
-				{
-					nav.map((entry) =>
-						typeof entry === 'string' ? (
-							<li>
-								<a class="nav-link" href={localizePath(entry, lang)} aria-current={current(entry)}>
-									<span>{label(entry)}</span>
-								</a>
-							</li>
-						) : (
-							<li>
-								<details class="nav-group" name="nav-group">
-									<summary class:list={['nav-link', { active: routeKey && entry.items.includes(routeKey) }]}>
-										<span>{tr(`nav.${entry.label}`)}</span>
-										<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<path d="m6 9 6 6 6-6"></path>
-										</svg>
-									</summary>
-									<ul role="list" class="nav-panel">
-										{entry.items.map((key) => (
-											<li>
-												<a href={localizePath(key, lang)} aria-current={current(key)}>
-													<span>{label(key)}</span>
-												</a>
-											</li>
-										))}
-									</ul>
-								</details>
-							</li>
-						),
-					)
-				}
-			</ul>
+			<div class="nav-track">
+				<div class="nav-hover-pill" aria-hidden="true" />
+				<ul role="list" class="nav-list">
+					{
+						nav.map((entry) =>
+							typeof entry === 'string' ? (
+								<li>
+									<a class="nav-link" href={localizePath(entry, lang)} aria-current={current(entry)}>
+										<span>{pageMeta[entry].title[lang]}</span>
+									</a>
+								</li>
+							) : (
+								<li>
+									<details class="nav-group" name="nav-group">
+										<summary class:list={['nav-link', { active: routeKey && entry.items.includes(routeKey) }]}>
+											<span>{tr(`nav.${entry.label}`)}</span>
+											<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="m6 9 6 6 6-6"></path>
+											</svg>
+										</summary>
+
+										<!-- Mega-menu flutuante com colunas, ícones e descrições -->
+										<div class="nav-dropdown-wrapper">
+											<div class="nav-panel-card">
+												<div class="mega-grid">
+													{richMenus[entry.label].map((col) => (
+														<div class="mega-col">
+															<h3 class="col-title">{col.title}</h3>
+															<ul class="col-list" role="list">
+																{col.items.map((item) => (
+																	<li>
+																		<a href={localizePath(item.key, lang)} class="mega-link" aria-current={current(item.key)}>
+																			<div class="icon-box">
+																				{item.icon === 'book' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
+																				)}
+																				{item.icon === 'cpu' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2M9 2v2M20 15h2M20 9h2M9 20v2M15 20v2M2 9h2M2 15h2"></path></svg>
+																				)}
+																				{item.icon === 'users' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+																				)}
+																				{item.icon === 'shield' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+																				)}
+																				{item.icon === 'file-text' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+																				)}
+																				{item.icon === 'check-square' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+																				)}
+																				{item.icon === 'calendar' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+																				)}
+																				{item.icon === 'map-pin' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+																				)}
+																				{item.icon === 'help-circle' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+																				)}
+																				{item.icon === 'mail' && (
+																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+																				)}
+																			</div>
+																			<div class="link-text-stack">
+																				<span class="item-title">{item.title}</span>
+																				<span class="item-desc">{item.desc}</span>
+																			</div>
+																		</a>
+																	</li>
+																))}
+															</ul>
+														</div>
+													))}
+												</div>
+											</div>
+										</div>
+									</details>
+								</li>
+							),
+						)
+					}
+				</ul>
+			</div>
 		</nav>
 
 		<div class="actions">
-			<!-- Seletor de Idioma refinado -->
+			<!-- Seletor de Idioma: Pílula minimalista coordenada com o botão de ação -->
 			<details class="lang-dropdown" name="lang-dropdown">
 				<summary class="lang-btn" aria-label="Select language">
 					<img
@@ -179,11 +429,22 @@ const targetPath = (targetLang: Lang) =>
 				</ul>
 			</details>
 
-			<!-- Botão de Ação Interativo com Ícone Deslizante (Slide Animation) -->
-			<a class="nav-cta-btn group" href={cta.href}>
-				<span class="cta-text">{cta.label}</span>
-				<div class="cta-circle">
-					<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cta-arrow" aria-hidden="true">
+			<!-- Botão Interativo com Ícone Deslizante (21st.dev/larsen66 com cores invertidas: Dark navy pill + White disc) -->
+			<a class="cta-pill group" href={cta.href}>
+				<span class="cta-label">{cta.label}</span>
+				<div class="cta-circle" aria-hidden="true">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="15"
+						height="15"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="cta-arrow"
+					>
 						<path d="M7 7h10v10"></path>
 						<path d="M7 17 17 7"></path>
 					</svg>
@@ -202,10 +463,21 @@ const targetPath = (targetLang: Lang) =>
 				</summary>
 				<nav aria-label={tr('nav.label')}>
 					<div class="m-actions">
-						<a class="nav-cta-btn m-cta" href={cta.href}>
-							<span class="cta-text">{cta.label}</span>
-							<div class="cta-circle">
-								<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cta-arrow" aria-hidden="true">
+						<a class="cta-pill group m-cta" href={cta.href}>
+							<span class="cta-label">{cta.label}</span>
+							<div class="cta-circle" aria-hidden="true">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="15"
+									height="15"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="cta-arrow"
+								>
 									<path d="M7 7h10v10"></path>
 									<path d="M7 17 17 7"></path>
 								</svg>
@@ -216,7 +488,7 @@ const targetPath = (targetLang: Lang) =>
 						nav.map((entry) =>
 							typeof entry === 'string' ? (
 								<a class="m-link m-solo" href={localizePath(entry, lang)} aria-current={current(entry)}>
-									{label(entry)}
+									{pageMeta[entry].title[lang]}
 								</a>
 							) : (
 								<section class="m-group">
@@ -225,7 +497,7 @@ const targetPath = (targetLang: Lang) =>
 										{entry.items.map((key) => (
 											<li>
 												<a class="m-link" href={localizePath(key, lang)} aria-current={current(key)}>
-													{label(key)}
+													{pageMeta[key].title[lang]}
 												</a>
 											</li>
 										))}
@@ -241,6 +513,7 @@ const targetPath = (targetLang: Lang) =>
 </header>
 
 <script is:inline>
+	// Fechar menus ao carregar tecla Escape ou clicar fora
 	document.addEventListener('keydown', (e) => {
 		if (e.key !== 'Escape') return;
 		const open = document.querySelector('.site-header details[open]');
@@ -249,6 +522,28 @@ const targetPath = (targetLang: Lang) =>
 	const closeOutside = (target) => document.querySelectorAll('.site-header details[open]').forEach((d) => { if (!d.contains(target)) d.open = false; });
 	document.addEventListener('click', (e) => closeOutside(e.target));
 	document.addEventListener('focusin', (e) => closeOutside(e.target));
+
+	// Indicador flutuante deslizante (sliding pill background inspirado em 21st.dev/bundled/618)
+	(() => {
+		const track = document.querySelector('.nav-track');
+		const pill = document.querySelector('.nav-hover-pill');
+		if (!track || !pill) return;
+
+		const links = track.querySelectorAll('.nav-link');
+		links.forEach((link) => {
+			link.addEventListener('mouseenter', () => {
+				const trackRect = track.getBoundingClientRect();
+				const linkRect = link.getBoundingClientRect();
+				pill.style.opacity = '1';
+				pill.style.width = `${linkRect.width}px`;
+				pill.style.transform = `translateX(${linkRect.left - trackRect.left}px)`;
+			});
+		});
+
+		track.addEventListener('mouseleave', () => {
+			pill.style.opacity = '0';
+		});
+	})();
 </script>
 
 <style>
@@ -294,12 +589,36 @@ const targetPath = (targetLang: Lang) =>
 		object-fit: contain;
 	}
 
-	/* ---------- Desktop Navigation Minimalista ---------- */
+	/* ---------- Desktop Navigation com Sliding Background ---------- */
 	.nav-desktop {
 		display: none;
 	}
 
+	.nav-track {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.nav-hover-pill {
+		position: absolute;
+		top: 2px;
+		bottom: 2px;
+		left: 0;
+		border-radius: 0.5rem;
+		background: rgba(10, 108, 194, 0.08);
+		pointer-events: none;
+		opacity: 0;
+		transition:
+			transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+			width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 180ms ease;
+		z-index: 0;
+	}
+
 	.nav-list {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
@@ -313,8 +632,8 @@ const targetPath = (targetLang: Lang) =>
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
-		padding: 0.375rem 0.75rem;
-		border-radius: 0.375rem;
+		padding: 0.4375rem 0.8125rem;
+		border-radius: 0.5rem;
 		background: transparent;
 		border: none;
 		font-family: var(--font-display);
@@ -325,15 +644,12 @@ const targetPath = (targetLang: Lang) =>
 		white-space: nowrap;
 		cursor: pointer;
 		user-select: none;
-		transition:
-			color 200ms ease,
-			background-color 200ms ease;
+		transition: color 200ms ease;
 	}
 
 	.nav-link:hover,
 	.nav-group[open] > .nav-link {
 		color: #0d1b2a;
-		background-color: rgba(13, 27, 42, 0.04);
 	}
 
 	.nav-link[aria-current='page'],
@@ -366,60 +682,138 @@ const targetPath = (targetLang: Lang) =>
 		display: none;
 	}
 
-	/* Dropdown */
-	.nav-panel {
+	/* ---------- Mega-Menu Dropdown (21st.dev/bundled/618) ---------- */
+	.nav-dropdown-wrapper {
 		position: absolute;
-		inset-block-start: calc(100% + 0.5rem);
-		inset-inline-start: 0;
-		min-width: 14rem;
-		padding: 0.375rem;
+		inset-block-start: calc(100% + 0.35rem);
+		inset-inline-start: 50%;
+		transform: translateX(-50%);
+		z-index: 60;
+		padding-top: 0.5rem;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+		transform: translateX(-50%) translateY(-6px) scale(0.98);
+	}
+
+	/* Abre por clique (<details open>) ou ao passar o rato (hover) */
+	.nav-group[open] .nav-dropdown-wrapper,
+	@media (hover: hover) and (pointer: fine) {
+		.nav-group:hover .nav-dropdown-wrapper {
+			opacity: 1;
+			pointer-events: auto;
+			transform: translateX(-50%) translateY(0) scale(1);
+		}
+	}
+
+	.nav-panel-card {
 		background: #ffffff;
 		border: 1px solid rgba(13, 27, 42, 0.09);
-		border-radius: 0.75rem;
+		border-radius: 1rem;
+		padding: 1.25rem;
 		box-shadow:
-			0 16px 36px -8px rgba(13, 27, 42, 0.14),
+			0 24px 50px -12px rgba(13, 27, 42, 0.16),
 			0 4px 12px -2px rgba(13, 27, 42, 0.04);
+		width: max-content;
+	}
+
+	.mega-grid {
+		display: flex;
+		gap: 2.25rem;
+	}
+
+	.mega-col {
+		min-width: 14.5rem;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.col-title {
+		margin: 0 0 0.875rem 0.5rem;
+		font-family: var(--font-display);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: #8796a5;
+	}
+
+	.col-list {
 		list-style: none;
+		padding: 0;
 		margin: 0;
-		z-index: 60;
-		animation: popIn 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
 	}
 
-	@keyframes popIn {
-		from {
-			opacity: 0;
-			transform: translateY(-4px) scale(0.98);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0) scale(1);
-		}
+	.mega-link {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.625rem 0.6875rem;
+		border-radius: 0.625rem;
+		text-decoration: none;
+		transition: background-color 160ms ease;
 	}
 
-	.nav-panel a {
+	.mega-link:hover {
+		background-color: #f8fafc;
+	}
+
+	.mega-link[aria-current='page'] {
+		background-color: var(--c-primary-soft);
+	}
+
+	.icon-box {
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.5rem;
+		border: 1px solid rgba(13, 27, 42, 0.08);
+		background-color: #ffffff;
+		color: #334155;
 		display: flex;
 		align-items: center;
-		padding: 0.5rem 0.75rem;
-		border-radius: 0.5rem;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: #334155;
-		text-decoration: none;
-		transition: background-color 140ms ease, color 140ms ease;
+		justify-content: center;
+		flex-shrink: 0;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+		transition:
+			background-color 160ms ease,
+			color 160ms ease,
+			border-color 160ms ease;
 	}
 
-	.nav-panel a:hover {
-		background: #f1f5f9;
-		color: var(--c-primary);
+	.mega-link:hover .icon-box {
+		background-color: var(--c-primary);
+		color: #ffffff;
+		border-color: var(--c-primary);
 	}
 
-	.nav-panel a[aria-current='page'] {
-		color: var(--c-primary);
+	.link-text-stack {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		line-height: 1.25;
+	}
+
+	.item-title {
+		font-size: 0.84375rem;
 		font-weight: 600;
-		background: var(--c-primary-soft);
+		color: #1e293b;
+		transition: color 160ms ease;
 	}
 
-	/* ---------- Ações (Idioma + CTA) ---------- */
+	.mega-link:hover .item-title {
+		color: var(--c-primary);
+	}
+
+	.item-desc {
+		font-size: 0.75rem;
+		color: #64748b;
+		line-height: 1.35;
+	}
+
+	/* ---------- Ações (Idioma + Botão) ---------- */
 	.actions {
 		display: flex;
 		align-items: center;
@@ -427,22 +821,22 @@ const targetPath = (targetLang: Lang) =>
 		flex-shrink: 0;
 	}
 
-	/* Seletor de Idioma */
+	/* Seletor de Idioma: pílula refinada (rounded-full) */
 	.lang-dropdown {
 		position: relative;
 	}
 
 	.lang-btn {
-		height: 2.375rem;
+		height: 2.625rem; /* 42px */
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4375rem;
-		padding-inline: 0.6875rem;
+		gap: 0.5rem;
+		padding-inline: 0.9375rem;
 		border-radius: 9999px;
 		background: #ffffff;
 		border: 1px solid #cbd5e1;
 		color: #334155;
-		font-size: 0.75rem;
+		font-size: 0.78125rem;
 		font-weight: 600;
 		letter-spacing: 0.025em;
 		cursor: pointer;
@@ -451,22 +845,24 @@ const targetPath = (targetLang: Lang) =>
 		transition:
 			border-color 150ms ease,
 			color 150ms ease,
-			background-color 150ms ease;
+			background-color 150ms ease,
+			box-shadow 150ms ease;
 	}
 
 	.lang-btn:hover,
 	.lang-dropdown[open] > .lang-btn {
-		border-color: rgba(10, 108, 194, 0.4);
+		border-color: rgba(10, 108, 194, 0.45);
 		color: var(--c-primary);
 		background-color: #f8fafc;
+		box-shadow: 0 2px 6px rgba(10, 108, 194, 0.08);
 	}
 
 	.flag-icon {
-		width: 1rem;
-		height: 0.75rem;
+		width: 1.125rem;
+		height: 0.8125rem;
 		border-radius: 2px;
 		object-fit: cover;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 		flex-shrink: 0;
 	}
 
@@ -489,7 +885,7 @@ const targetPath = (targetLang: Lang) =>
 		padding: 0.3125rem;
 		background: #ffffff;
 		border: 1px solid rgba(13, 27, 42, 0.09);
-		border-radius: 0.625rem;
+		border-radius: 0.75rem;
 		box-shadow:
 			0 16px 32px -6px rgba(13, 27, 42, 0.14),
 			0 4px 10px -2px rgba(13, 27, 42, 0.04);
@@ -516,7 +912,7 @@ const targetPath = (targetLang: Lang) =>
 		justify-content: space-between;
 		gap: 0.75rem;
 		padding: 0.4375rem 0.6875rem;
-		border-radius: 0.375rem;
+		border-radius: 0.5rem;
 		font-size: 0.75rem;
 		font-weight: 500;
 		color: #334155;
@@ -546,76 +942,96 @@ const targetPath = (targetLang: Lang) =>
 		flex-shrink: 0;
 	}
 
-	/* ---------- Botão CTA com Animação Deslizante do Ícone ---------- */
-	.nav-cta-btn {
-		position: relative;
+	/* ---------- Botão CTA Interativo com Ícone Deslizante (21st.dev/larsen66) ---------- */
+	/* Cores invertidas da print de fundo escuro: Pill em Ardósia Profunda (#0D1B2A), Texto Branco, Disco Branco com Seta (#0D1B2A) */
+	.cta-pill {
 		display: none;
 		align-items: center;
 		justify-content: center;
-		white-space: nowrap;
-		height: 2.375rem;
-		padding-inline-start: 1.125rem;
-		padding-inline-end: 2.5rem;
+		position: relative;
+		height: 2.625rem; /* 42px */
+		padding-block: 0.25rem;
+		padding-inline-start: 1.375rem; /* 22px */
+		padding-inline-end: 3.125rem; /* 50px espaço para o círculo à direita */
 		border-radius: 9999px;
-		background-color: var(--c-cyan);
-		color: #0d1b2a;
+		background-color: var(--c-ink); /* #0D1B2A */
+		color: #ffffff;
 		font-family: var(--font-display);
 		font-size: 0.8125rem;
-		font-weight: 700;
+		font-weight: 600;
 		letter-spacing: 0.015em;
 		text-decoration: none;
-		overflow: hidden;
+		white-space: nowrap;
 		cursor: pointer;
-		box-shadow: 0 2px 10px rgba(0, 207, 239, 0.35);
+		overflow: hidden;
+		box-shadow: 0 1px 3px rgba(13, 27, 42, 0.16), 0 2px 6px rgba(13, 27, 42, 0.08);
 		transition:
-			padding-inline-start 450ms cubic-bezier(0.16, 1, 0.3, 1),
-			padding-inline-end 450ms cubic-bezier(0.16, 1, 0.3, 1),
-			background-color 200ms ease,
-			box-shadow 200ms ease;
+			padding-inline-start 700ms cubic-bezier(0.16, 1, 0.3, 1),
+			padding-inline-end 700ms cubic-bezier(0.16, 1, 0.3, 1),
+			background-color 280ms ease,
+			box-shadow 280ms ease,
+			transform 150ms ease;
 	}
 
 	@media (min-width: 40rem) {
-		.nav-cta-btn {
+		.cta-pill {
 			display: inline-flex;
 		}
 	}
 
-	.nav-cta-btn:hover {
-		padding-inline-start: 2.5rem;
-		padding-inline-end: 1.125rem;
-		background-color: var(--c-sky);
-		box-shadow: 0 4px 16px rgba(0, 207, 239, 0.5);
+	.cta-pill:hover {
+		background-color: #172d44; /* Ardósia enriquecida ao passar o rato */
+		padding-inline-start: 3.125rem; /* 50px espaço para o círculo à esquerda */
+		padding-inline-end: 1.375rem; /* 22px */
+		box-shadow: 0 4px 14px rgba(13, 27, 42, 0.28);
+		transform: translateY(-0.5px);
 	}
 
-	.cta-text {
+	.cta-pill:active {
+		transform: scale(0.98);
+	}
+
+	.cta-label {
 		position: relative;
 		z-index: 10;
-		transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+		color: #ffffff;
+		transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+		user-select: none;
 	}
 
 	.cta-circle {
 		position: absolute;
-		right: 3px;
-		width: 1.875rem;
-		height: 1.875rem;
+		right: 0.25rem; /* 4px da margem direita */
+		top: 50%;
+		transform: translateY(-50%);
+		width: 2.125rem; /* 34px */
+		height: 2.125rem;
 		border-radius: 9999px;
-		background-color: #0d1b2a;
-		color: #ffffff;
+		background-color: #ffffff;
+		color: var(--c-ink); /* #0D1B2A */
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 		transition:
-			right 450ms cubic-bezier(0.16, 1, 0.3, 1),
-			transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+			right 700ms cubic-bezier(0.16, 1, 0.3, 1),
+			transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+			background-color 280ms ease,
+			color 280ms ease;
 	}
 
-	.nav-cta-btn:hover .cta-circle {
-		right: calc(100% - 33px);
-		transform: rotate(45deg);
+	.cta-pill:hover .cta-circle {
+		/* Move suavemente da direita para a esquerda: calc(100% - 34px - 4px) */
+		right: calc(100% - 2.125rem - 0.25rem);
+		transform: translateY(-50%) rotate(45deg); /* Roda 45 graus, seta fica horizontal para a direita */
 	}
 
 	.cta-arrow {
-		transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+		width: 15px;
+		height: 15px;
+		stroke-width: 2.2;
+		color: var(--c-ink);
+		transition: color 200ms ease;
 	}
 
 	/* ---------- Mobile Navigation ---------- */
@@ -630,7 +1046,7 @@ const targetPath = (targetLang: Lang) =>
 		width: 2.375rem;
 		height: 2.375rem;
 		padding: 0;
-		border-radius: 9999px;
+		border-radius: 0.5rem; /* 8px */
 		background: #ffffff;
 		border: 1px solid #cbd5e1;
 		color: #334155;
