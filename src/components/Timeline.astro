@@ -1,7 +1,6 @@
 ---
 // Cronograma da conferência num eixo temporal à escala (como um diagrama de Gantt de um plano de investigação).
 // Horizontal em ecrãs largos, vertical em mobile: a mesma marcação, posição via --pos.
-// Animação rica com GSAP + ScrollTrigger no slide down / scroll into view.
 import type { Lang } from '../i18n/routes';
 import { formatDate, t } from '../i18n/ui';
 import { getDates } from '../lib/content';
@@ -38,7 +37,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 ---
 
-<div class="tl" style={`--today: ${today}%`} aria-hidden={decorative ? 'true' : undefined}>
+<div class="tl" data-reveal style={`--today: ${today}%`} aria-hidden={decorative ? 'true' : undefined}>
 	<div class="axis" aria-hidden="true">
 		<span class="axis-done"></span>
 		{months.map((m) => <span class="tick" style={`--pos: ${m.pos}%`}><span>{m.label}</span></span>)}
@@ -89,156 +88,6 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 	</ol>
 </div>
 
-<script>
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-	gsap.registerPlugin(ScrollTrigger);
-
-	function setupTimelineAnimations() {
-		// Respeita preferência do utilizador para redução de movimento
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			return;
-		}
-
-		const timelines = document.querySelectorAll<HTMLElement>('.tl');
-		timelines.forEach((tlElement) => {
-			// Evita inicialização repetida
-			if (tlElement.dataset.gsapInitialized === 'true') return;
-			tlElement.dataset.gsapInitialized = 'true';
-
-			const axis = tlElement.querySelector<HTMLElement>('.axis');
-			const axisDone = tlElement.querySelector<HTMLElement>('.axis-done');
-			const ticks = tlElement.querySelectorAll<HTMLElement>('.tick');
-			const events = tlElement.querySelectorAll<HTMLElement>('.event');
-			const today = tlElement.querySelector<HTMLElement>('.today');
-
-			const isMobile = window.innerWidth < 832;
-
-			// Cria Master Timeline com ScrollTrigger (acionado no scroll down)
-			const masterTl = gsap.timeline({
-				scrollTrigger: {
-					trigger: tlElement,
-					start: 'top 82%',
-					once: true,
-				},
-			});
-
-			// 1. O eixo desenha-se fluidamente com curva física suave
-			if (axis) {
-				masterTl.fromTo(
-					axis,
-					{
-						scaleX: isMobile ? 1 : 0,
-						scaleY: isMobile ? 0 : 1,
-						transformOrigin: isMobile ? 'top center' : 'left center',
-						opacity: 0.3,
-					},
-					{
-						scaleX: 1,
-						scaleY: 1,
-						opacity: 1,
-						duration: 0.9,
-						ease: 'power3.out',
-					}
-				);
-			}
-
-			// 2. A barra de progresso percorrida desenha-se
-			if (axisDone) {
-				masterTl.fromTo(
-					axisDone,
-					{
-						scaleX: isMobile ? 1 : 0,
-						scaleY: isMobile ? 0 : 1,
-						transformOrigin: isMobile ? 'top center' : 'left center',
-						opacity: 0,
-					},
-					{
-						scaleX: 1,
-						scaleY: 1,
-						opacity: 1,
-						duration: 0.7,
-						ease: 'power2.out',
-					},
-					'-=0.5'
-				);
-			}
-
-			// 3. Os marcadores de meses/ticks entram sequencialmente
-			if (ticks.length > 0) {
-				masterTl.fromTo(
-					ticks,
-					{ opacity: 0, y: isMobile ? 0 : 8 },
-					{ opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
-					'-=0.5'
-				);
-			}
-
-			// 4. Cada evento floresce com mola orgânica (mark) e faz slide down no texto (label)
-			events.forEach((ev, idx) => {
-				const mark = ev.querySelector<HTMLElement>('.mark');
-				const label = ev.querySelector<HTMLElement>('.label');
-				const isFlipped = ev.classList.contains('flip');
-
-				const evTl = gsap.timeline();
-
-				if (mark) {
-					evTl.fromTo(
-						mark,
-						{ scale: 0, opacity: 0 },
-						{ scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' }
-					);
-				}
-
-				if (label) {
-					// Slide down / slide in dependendo da orientação
-					const slideOffsetY = isMobile ? 10 : isFlipped ? 18 : -18;
-					evTl.fromTo(
-						label,
-						{
-							opacity: 0,
-							y: slideOffsetY,
-						},
-						{
-							opacity: 1,
-							y: 0,
-							duration: 0.55,
-							ease: 'power3.out',
-						},
-						'-=0.35'
-					);
-				}
-
-				masterTl.add(evTl, `-=${idx === 0 ? 0.35 : 0.4}`);
-			});
-
-			// 5. O indicador "Hoje / Atualizado a" faz slide down elegante do topo com leve bounce
-			if (today) {
-				masterTl.fromTo(
-					today,
-					{ opacity: 0, y: -24, scale: 0.9 },
-					{
-						opacity: 1,
-						y: 0,
-						scale: 1,
-						duration: 0.6,
-						ease: 'back.out(1.6)',
-					},
-					'-=0.3'
-				);
-			}
-		});
-	}
-
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', setupTimelineAnimations);
-	} else {
-		setupTimelineAnimations();
-	}
-	document.addEventListener('astro:page-load', setupTimelineAnimations);
-</script>
-
 <style>
 	/* ---------- Comum ---------- */
 	.tl {
@@ -255,7 +104,6 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		position: absolute;
 		background: var(--c-rule-strong);
 		transform-origin: 0 0;
-		will-change: transform, opacity;
 	}
 
 	.axis-done {

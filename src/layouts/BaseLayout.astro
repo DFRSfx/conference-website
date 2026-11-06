@@ -49,10 +49,6 @@ const tr = t(lang);
 			<slot />
 		</main>
 		<Footer {lang} {routeKey} />
-		<script>
-			import { initSmoothParallax } from '../scripts/smooth-parallax';
-			initSmoothParallax();
-		</script>
 		<script is:inline>
 			// Revelação ao scroll de [data-reveal]: sem JS ou com movimento reduzido, tudo aparece logo
 			(() => {

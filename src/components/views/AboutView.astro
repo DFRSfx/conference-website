@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ProcessSteps from '../ProcessSteps.astro';
-import StoryScroll from '../StoryScroll.astro';
 import { site } from '../../config/site';
 import { getPage } from '../../lib/content';
 import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
@@ -108,8 +107,6 @@ const copy = {
 			<div><dt>{copy.students}</dt><dd>{students}</dd></div>
 		</dl>
 	</section>
-
-	<StoryScroll {lang} />
 
 	<ProcessSteps lang={lang} horizontal />
 
