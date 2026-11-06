@@ -18,7 +18,6 @@ const tr = t(lang);
 		<div class="about">
 			<a class="brand" href={localizePath('home', lang)}>
 				<Logo size={40} onDark />
-				<span class="name">{site.name}</span>
 			</a>
 			<p class="muted small">{site.fullName[lang]}</p>
 			<p class="muted small">{site.city}</p>
@@ -82,19 +81,11 @@ const tr = t(lang);
 	.grid-footer {
 		display: grid;
 		gap: var(--s-6);
-		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
 	}
 
 	.about > * + * {
 		margin-block-start: var(--s-2);
-	}
-
-	.name {
-		font-weight: 700;
-		font-size: var(--fs-2);
-		letter-spacing: 0.02em;
-		line-height: var(--lh-tight);
-		color: var(--c-on-ink);
 	}
 
 	.f-heading {

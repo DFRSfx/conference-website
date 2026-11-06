@@ -107,7 +107,7 @@
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
 	--measure: 66ch;
-	--container: 76rem;
+	--container: 96rem;
 	--gutter: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 	--header-h: 4.25rem;
 }
