@@ -245,16 +245,16 @@ const richMenus = {
 									</a>
 								</li>
 							) : (
-								<li>
-									<details class="nav-group" name="nav-group">
-										<summary class:list={['nav-link', { active: routeKey && entry.items.includes(routeKey) }]}>
+								<li class="nav-item">
+									<div class="nav-group">
+										<button type="button" class:list={['nav-link', { active: routeKey && entry.items.includes(routeKey) }]} aria-expanded="false" aria-haspopup="true">
 											<span>{tr(`nav.${entry.label}`)}</span>
 											<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 												<path d="m6 9 6 6 6-6"></path>
 											</svg>
-										</summary>
+										</button>
 
-										<!-- Mega-menu flutuante com colunas, ícones e descrições -->
+										<!-- Mega-menu flutuante com colunas, ícones e descrições (Abre ao passar o rato / hover) -->
 										<div class="nav-dropdown-wrapper">
 											<div class="nav-panel-card">
 												<div class="mega-grid">
@@ -310,7 +310,7 @@ const richMenus = {
 												</div>
 											</div>
 										</div>
-									</details>
+									</div>
 								</li>
 							),
 						)
@@ -513,35 +513,56 @@ const richMenus = {
 </header>
 
 <script is:inline>
-	// Fechar menus ao carregar tecla Escape ou clicar fora
+	// Fechar detalhes nativos (como idioma) ao carregar tecla Escape ou clicar fora
 	document.addEventListener('keydown', (e) => {
 		if (e.key !== 'Escape') return;
 		const open = document.querySelector('.site-header details[open]');
-		if (open) { open.open = false; open.querySelector('summary').focus(); }
+		if (open) {
+			open.open = false;
+			open.querySelector('summary')?.focus();
+		}
 	});
-	const closeOutside = (target) => document.querySelectorAll('.site-header details[open]').forEach((d) => { if (!d.contains(target)) d.open = false; });
-	document.addEventListener('click', (e) => closeOutside(e.target));
-	document.addEventListener('focusin', (e) => closeOutside(e.target));
 
-	// Indicador flutuante deslizante (sliding pill background inspirado em 21st.dev/bundled/618)
+	const closeOutside = (target) => {
+		document.querySelectorAll('.site-header details[open]').forEach((d) => {
+			if (!d.contains(target)) d.open = false;
+		});
+	};
+	document.addEventListener('click', (e) => closeOutside(e.target));
+
+	// Indicador flutuante deslizante suave ao passar o rato (hover pill como 21st.dev/bundled/618)
 	(() => {
 		const track = document.querySelector('.nav-track');
 		const pill = document.querySelector('.nav-hover-pill');
 		if (!track || !pill) return;
 
-		const links = track.querySelectorAll('.nav-link');
-		links.forEach((link) => {
-			link.addEventListener('mouseenter', () => {
-				const trackRect = track.getBoundingClientRect();
-				const linkRect = link.getBoundingClientRect();
-				pill.style.opacity = '1';
-				pill.style.width = `${linkRect.width}px`;
-				pill.style.transform = `translateX(${linkRect.left - trackRect.left}px)`;
+		let leaveTimer;
+
+		const updatePill = (el) => {
+			if (!el) {
+				pill.style.opacity = '0';
+				return;
+			}
+			const trackRect = track.getBoundingClientRect();
+			const elRect = el.getBoundingClientRect();
+			pill.style.opacity = '1';
+			pill.style.width = `${elRect.width}px`;
+			pill.style.transform = `translateX(${elRect.left - trackRect.left}px)`;
+		};
+
+		const navItems = track.querySelectorAll('.nav-list > li');
+		navItems.forEach((item) => {
+			const link = item.querySelector('.nav-link');
+			item.addEventListener('mouseenter', () => {
+				clearTimeout(leaveTimer);
+				updatePill(link);
 			});
 		});
 
 		track.addEventListener('mouseleave', () => {
-			pill.style.opacity = '0';
+			leaveTimer = setTimeout(() => {
+				pill.style.opacity = '0';
+			}, 140);
 		});
 	})();
 </script>
@@ -664,12 +685,8 @@ const richMenus = {
 		flex-shrink: 0;
 	}
 
-	.nav-group[open] .chev,
-	.nav-link:hover .chev {
-		color: #0d1b2a;
-	}
-
-	.nav-group[open] .chev {
+	.nav-group:hover .chev,
+	.nav-group:focus-within .chev {
 		transform: rotate(180deg);
 		color: var(--c-primary);
 	}
@@ -678,32 +695,90 @@ const richMenus = {
 		position: relative;
 	}
 
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	/* ---------- Mega-Menu Dropdown (21st.dev/bundled/618) ---------- */
+	/* ---------- Mega-Menu Dropdown (Hover puro com ponte invisível e delay suave) ---------- */
 	.nav-dropdown-wrapper {
 		position: absolute;
-		inset-block-start: calc(100% + 0.35rem);
-		inset-inline-start: 50%;
-		transform: translateX(-50%);
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%) translateY(-6px) scale(0.98);
 		z-index: 60;
-		padding-top: 0.5rem;
+		padding-top: 0.75rem;
 		pointer-events: none;
 		opacity: 0;
-		transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-		transform: translateX(-50%) translateY(-6px) scale(0.98);
+		visibility: hidden;
+		/* Ao sair do hover, espera 140ms para permitir movimento diagonal confortável do cursor */
+		transition:
+			opacity 180ms ease 140ms,
+			transform 180ms cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+			visibility 180ms ease 140ms;
 	}
 
-	/* Abre por clique (<details open>) ou ao passar o rato (hover) */
-	.nav-group[open] .nav-dropdown-wrapper,
+	/* Ponte invisível que cobre o espaço vertical para o rato nunca perder o hover */
+	.nav-dropdown-wrapper::before {
+		content: '';
+		position: absolute;
+		top: -0.75rem;
+		left: 0;
+		right: 0;
+		height: 1.5rem;
+		background: transparent;
+	}
+
+	/* Ancoragem inteligente: primeiro grupo à esquerda, último à direita */
+	.nav-list > li:first-child .nav-dropdown-wrapper {
+		left: -1rem;
+		transform: translateY(-6px) scale(0.98);
+	}
+
+	.nav-list > li:last-child .nav-dropdown-wrapper {
+		left: auto;
+		right: -1rem;
+		transform: translateY(-6px) scale(0.98);
+	}
+
+	/* Abre imediatamente ao passar o rato (sem delay de abertura) */
 	@media (hover: hover) and (pointer: fine) {
+		.nav-item:hover .nav-dropdown-wrapper,
 		.nav-group:hover .nav-dropdown-wrapper {
 			opacity: 1;
+			visibility: visible;
 			pointer-events: auto;
 			transform: translateX(-50%) translateY(0) scale(1);
+			transition:
+				opacity 180ms ease 0s,
+				transform 180ms cubic-bezier(0.16, 1, 0.3, 1) 0s,
+				visibility 180ms ease 0s;
 		}
+
+		.nav-list > li:first-child:hover .nav-dropdown-wrapper,
+		.nav-list > li:first-child .nav-group:hover .nav-dropdown-wrapper {
+			transform: translateY(0) scale(1);
+		}
+
+		.nav-list > li:last-child:hover .nav-dropdown-wrapper,
+		.nav-list > li:last-child .nav-group:hover .nav-dropdown-wrapper {
+			transform: translateY(0) scale(1);
+		}
+	}
+
+	/* Suporte a navegação por teclado (Tab) */
+	.nav-group:focus-within .nav-dropdown-wrapper {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: translateX(-50%) translateY(0) scale(1);
+		transition:
+			opacity 180ms ease 0s,
+			transform 180ms cubic-bezier(0.16, 1, 0.3, 1) 0s,
+			visibility 180ms ease 0s;
+	}
+
+	.nav-list > li:first-child .nav-group:focus-within .nav-dropdown-wrapper {
+		transform: translateY(0) scale(1);
+	}
+
+	.nav-list > li:last-child .nav-group:focus-within .nav-dropdown-wrapper {
+		transform: translateY(0) scale(1);
 	}
 
 	.nav-panel-card {
