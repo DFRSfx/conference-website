@@ -256,4 +256,18 @@ const lead = {
 			transition: none;
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		summary {
+			-webkit-tap-highlight-color: transparent;
+			padding: var(--s-3) 0;
+			font-size: 1.0625rem;
+		}
+
+		summary:active {
+			color: var(--c-primary);
+		}
+	}
+
 </style>

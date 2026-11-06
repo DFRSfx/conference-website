@@ -343,4 +343,26 @@ const lead = {
 			break-inside: avoid-page;
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.day-nav {
+			padding-block: var(--s-2);
+		}
+
+		.day-nav a {
+			min-height: 2.75rem;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding-inline: var(--s-2);
+		}
+
+		.speaker .stack a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+	}
+
 </style>

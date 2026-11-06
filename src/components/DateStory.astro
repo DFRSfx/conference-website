@@ -77,7 +77,16 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 	<div class="stage hex-field">
 		<div class="container inner">
 			<header class="head">
-				<h2 id="story-title">{copy.title}</h2>
+				<div class="head-title-wrap">
+					<h2 id="story-title">{copy.title}</h2>
+					{
+						today > 0 && today < 100 && (
+							<span class="badge badge--now today-badge-mobile">
+								{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
+							</span>
+						)
+					}
+				</div>
 				<a href={localizePath('dates', lang)}>{tr('dates.all')}</a>
 			</header>
 
@@ -210,9 +219,20 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 	.head {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
 		gap: var(--s-2) var(--s-4);
+	}
+
+	.head-title-wrap {
+		display: flex;
+		align-items: center;
+		gap: var(--s-3);
+		flex-wrap: wrap;
+	}
+
+	.today-badge-mobile {
+		display: none;
 	}
 
 	.head a {
@@ -391,11 +411,15 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 		}
 	}
 
-	/* ---------- Vertical (mobile base) ---------- */
+	/* ---------- Vertical (mobile base - mobile-native) ---------- */
 	@media (max-width: 51.99rem) {
+		.today-badge-mobile {
+			display: inline-flex;
+		}
+
 		.tl {
-			height: 38rem;
-			margin-inline-start: 0.5rem;
+			height: 22rem; /* 352px escala vertical ergonómica */
+			margin-inline-start: 0.75rem;
 		}
 
 		.axis {
@@ -445,24 +469,24 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 
 		.label {
 			inset-inline-start: 1.5rem;
-			inset-block-start: -0.85rem;
-			width: auto;
-			max-width: 18rem;
+			inset-block-start: -0.75rem;
+			width: calc(100% - 2rem);
+			max-width: 20rem;
 			border-inline-start: 0;
 			padding-inline-start: 0;
 		}
 
-		.today {
-			inset-block-start: var(--pos);
-			inset-inline-end: 0;
-			translate: 0 -50%;
+		.when {
+			font-size: 1rem;
 		}
 
-		.today::before {
-			inset-inline-end: 100%;
-			inset-block-start: 50%;
-			width: 2.5rem;
-			height: 2px;
+		.what {
+			font-size: 0.8125rem;
+			line-height: 1.3;
+		}
+
+		.today {
+			display: none; /* Apresentado no cabeçalho em mobile para evitar sobreposição */
 		}
 	}
 
@@ -705,13 +729,40 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 			}
 
 			@media (max-width: 51.99rem) {
+				.stage {
+					padding-block: var(--s-4);
+				}
+
 				.story-details {
-					height: 8rem;
-					margin-block-start: var(--s-3);
+					height: 6.5rem;
+					margin-block-start: var(--s-2);
+				}
+
+				.detail {
+					grid-template-columns: auto 1fr;
+					align-items: center;
+					gap: var(--s-3);
+				}
+
+				.big {
+					font-size: clamp(2.5rem, 11vw, 3.5rem);
 				}
 
 				.detail-title {
 					display: none;
+				}
+
+				.detail-text {
+					font-size: 0.8125rem;
+					line-height: 1.35;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
+					overflow: hidden;
+				}
+
+				.hint {
+					font-size: 0.8125rem;
 				}
 			}
 

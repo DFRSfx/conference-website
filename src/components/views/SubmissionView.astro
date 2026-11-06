@@ -137,4 +137,28 @@ const facts: Fact[] = [
 		font-family: var(--font-display);
 		font-weight: 600;
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.help {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--s-4);
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.help .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+			width: 100%;
+			gap: var(--s-2);
+		}
+
+		.help .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+	}
+
 </style>

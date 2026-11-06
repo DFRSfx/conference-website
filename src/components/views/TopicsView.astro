@@ -316,4 +316,36 @@ const copy = {
 			transform: none;
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.field {
+			font-size: clamp(2.5rem, 12vw, 4rem);
+		}
+
+		.strip {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--s-4);
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.strip .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+			width: 100%;
+			gap: var(--s-2);
+		}
+
+		.strip .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+
+		.tba {
+			padding: var(--s-5) var(--s-4);
+		}
+	}
+
 </style>

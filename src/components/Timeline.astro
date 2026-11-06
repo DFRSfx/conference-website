@@ -234,67 +234,79 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 		}
 	}
 
-	/* ---------- Vertical (mobile) ---------- */
-	.tl {
-		height: 42rem;
-		margin-inline-start: 0.5rem;
-	}
+	/* ---------- Vertical (mobile - mobile-native) ---------- */
+	@media (max-width: 51.99rem) {
+		.tl {
+			height: 22rem;
+			margin-inline-start: 0.75rem;
+		}
 
-	.axis {
-		inset-block: 0;
-		inset-inline-start: 0;
-		width: var(--axis-w);
-	}
+		.axis {
+			inset-block: 0;
+			inset-inline-start: 0;
+			width: var(--axis-w);
+		}
 
-	.axis-done {
-		inset-inline: 0;
-		inset-block-start: 0;
-		height: var(--today);
-	}
+		.axis-done {
+			inset-inline: 0;
+			inset-block-start: 0;
+			height: var(--today);
+		}
 
-	.tick {
-		display: none;
-	}
+		.tick {
+			display: none;
+		}
 
-	.event {
-		inset-block-start: var(--pos);
-		inset-inline: 0;
-	}
+		.event {
+			inset-block-start: var(--pos);
+			inset-inline: 0;
+		}
 
-	.mark {
-		inset-inline-start: 1px;
-		translate: -50% -50%;
-	}
+		.mark {
+			inset-inline-start: 1px;
+			translate: -50% -50%;
+		}
 
-	.event.range {
-		block-size: var(--len);
-	}
+		.event.range {
+			block-size: var(--len);
+		}
 
-	.range .mark {
-		inset-block-start: 0;
-		width: 0.625rem;
-		height: 100%;
-		translate: -50% 0;
-	}
+		.range .mark {
+			inset-block-start: 0;
+			width: 0.625rem;
+			height: 100%;
+			translate: -50% 0;
+		}
 
-	.label {
-		inset-inline-start: 1.5rem;
-		inset-block-start: -0.85rem;
-		width: auto;
-		max-width: 20rem;
-	}
+		.label {
+			inset-inline-start: 1.5rem;
+			inset-block-start: -0.75rem;
+			width: calc(100% - 2rem);
+			max-width: 20rem;
+		}
 
-	.today {
-		inset-block-start: var(--pos);
-		inset-inline-end: 0;
-		translate: 0 -50%;
-	}
+		.when {
+			font-size: 1rem;
+		}
 
-	.today::before {
-		inset-inline-end: 100%;
-		inset-block-start: 50%;
-		width: 3rem;
-		height: 2px;
+		.what {
+			font-size: 0.8125rem;
+		}
+
+		.today {
+			inset-block-start: var(--pos);
+			inset-inline-start: 2rem;
+			inset-inline-end: auto;
+			translate: 0 -50%;
+		}
+
+		.today::before {
+			inset-inline-end: 100%;
+			inset-inline-start: auto;
+			inset-block-start: 50%;
+			width: 1.5rem;
+			height: 2px;
+		}
 	}
 
 	/* ---------- Horizontal ---------- */

@@ -367,4 +367,32 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 			grid-template-columns: 3rem 1fr;
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.block + .block {
+			margin-block-start: var(--s-6);
+		}
+
+		.teams {
+			gap: var(--s-3);
+		}
+
+		.team {
+			padding: var(--s-4);
+		}
+
+		.team h3 {
+			font-size: 1.0625rem;
+		}
+
+		.az a:active {
+			transform: scale(0.95);
+		}
+
+		.tba {
+			padding: var(--s-4);
+		}
+	}
+
 </style>

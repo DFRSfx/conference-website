@@ -158,4 +158,20 @@ const tr = t(lang);
 	.brand:hover {
 		text-decoration: none;
 	}
+
+	@media (max-width: 48rem) {
+		.grid-footer {
+			gap: var(--s-6);
+			grid-template-columns: 1fr;
+		}
+
+		.site-footer ul li a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem; /* Alvo tátil WCAG de 44px */
+			padding-block: var(--s-1);
+			font-size: 1.0625rem;
+		}
+	}
+
 </style>

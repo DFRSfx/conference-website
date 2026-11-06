@@ -51,11 +51,12 @@ const photo = photoKey && photos[photoKey];
 				<Picture
 					src={photo.src}
 					alt={photo.alt[lang]}
-					formats={['avif', 'webp']}
+					formats={['webp']}
+					widths={[480, 768, 1200, 1600]}
 					width={1600}
 					height={540}
 					fit="cover"
-					sizes="(min-width: 96rem) 96rem, 100vw"
+					sizes="(max-width: 48rem) 100vw, (min-width: 96rem) 96rem, 100vw"
 					loading="eager"
 					fetchpriority="high"
 				/>
@@ -234,4 +235,49 @@ const photo = photoKey && photos[photoKey];
 	.next {
 		text-align: end;
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.page-head {
+			padding-block: var(--s-5);
+		}
+
+		.has-photo {
+			padding-block-end: var(--s-7);
+		}
+
+		.head-photo {
+			margin-block-start: calc(var(--s-6) * -1);
+		}
+
+		h1 {
+			font-size: clamp(1.75rem, 8vw, 2.5rem);
+		}
+
+		.lead {
+			font-size: 1rem;
+			line-height: 1.45;
+			margin-block-start: var(--s-3);
+		}
+
+		.page-body {
+			padding-block: var(--s-5) var(--s-6);
+		}
+
+		.page-pager {
+			flex-direction: column;
+			gap: var(--s-3);
+			padding-block: var(--s-4) var(--s-6);
+		}
+
+		.pager-link {
+			min-height: 3rem;
+			padding-block: var(--s-2);
+		}
+
+		.next {
+			text-align: start;
+		}
+	}
+
 </style>

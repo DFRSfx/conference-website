@@ -114,10 +114,11 @@ const jsonLd = {
 			<Picture
 				src={heroPhoto.src}
 				alt={heroPhoto.alt[lang]}
-				formats={['avif', 'webp']}
+				formats={['webp']}
+				widths={[480, 768, 1200, 2000]}
 				width={2000}
 				height={3020}
-				sizes="100vw"
+				sizes="(max-width: 48rem) 100vw, 100vw"
 				loading="eager"
 				fetchpriority="high"
 			/>
@@ -182,11 +183,12 @@ const jsonLd = {
 			<Picture
 				src={placePhoto.src}
 				alt={placePhoto.alt[lang]}
-				formats={['avif', 'webp']}
+				formats={['webp']}
+				widths={[480, 768, 1200, 2000]}
 				width={2000}
 				height={1100}
 				fit="cover"
-				sizes="100vw"
+				sizes="(max-width: 48rem) 100vw, 100vw"
 				loading="lazy"
 			/>
 		</figure>
@@ -740,4 +742,158 @@ const jsonLd = {
 			color: var(--c-text-strong);
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 47.99rem) {
+		.hero {
+			padding-block-start: var(--s-5);
+			padding-block-end: var(--s-4);
+			min-height: calc(100svh - var(--header-h));
+			justify-content: flex-end;
+		}
+
+		.mark {
+			font-size: clamp(2.5rem, 14vw, 4.25rem);
+		}
+
+		.full {
+			font-size: 1.125rem;
+			margin-block-start: var(--s-2);
+		}
+
+		.intro {
+			font-size: 0.9375rem;
+			line-height: 1.45;
+		}
+
+		.hero-side > * + * {
+			margin-block-start: var(--s-3);
+		}
+
+		.hero-side .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: var(--s-2);
+			width: 100%;
+		}
+
+		.hero-side .btn {
+			width: 100%;
+			min-height: 3.25rem; /* Alvo tátil de 52px para polegar */
+			justify-content: center;
+			font-size: 1rem;
+		}
+
+		.facts {
+			grid-template-columns: 1fr 1fr;
+			gap: 0 var(--s-4);
+			margin-block-start: var(--s-4);
+		}
+
+		.facts > div:nth-child(3) {
+			grid-column: 1 / -1;
+			border-block-start: 1px solid rgba(255, 255, 255, 0.15);
+		}
+
+		.facts dt {
+			font-size: 0.75rem;
+		}
+
+		.facts dd {
+			font-size: 0.9375rem;
+		}
+
+		.credit {
+			display: none;
+		}
+
+		/* Why section */
+		.why {
+			padding-block: var(--s-7);
+		}
+
+		.why-grid {
+			gap: var(--s-5);
+		}
+
+		.why h2 {
+			font-size: clamp(1.625rem, 7vw, 2.25rem);
+			line-height: 1.15;
+		}
+
+		.numbers {
+			gap: var(--s-6);
+		}
+
+		.numbers dd {
+			font-size: 3rem;
+		}
+
+		.teams {
+			gap: var(--s-2);
+		}
+
+		.teams li {
+			padding: 0.35rem 0.75rem;
+			min-height: 2.25rem;
+			display: inline-flex;
+			align-items: center;
+			font-size: 0.8125rem;
+		}
+
+		.why-side a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			font-weight: 500;
+		}
+
+		/* Place section */
+		.place {
+			padding-block-end: var(--s-7);
+		}
+
+		.place-photo :global(img) {
+			aspect-ratio: 16 / 10;
+		}
+
+		.place-text {
+			gap: var(--s-3);
+			margin-block-start: var(--s-4);
+		}
+
+		.place h2 {
+			font-size: clamp(1.5rem, 6vw, 2rem);
+		}
+
+		.place-links a:first-child {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			font-size: 1rem;
+			font-weight: 500;
+		}
+
+		/* CTA section */
+		.cta {
+			padding-block: var(--s-7);
+		}
+
+		.cta h2 {
+			font-size: clamp(1.75rem, 7vw, 2.25rem);
+		}
+
+		.cta-inner {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--s-4);
+		}
+
+		.cta-inner .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+	}
+
 </style>

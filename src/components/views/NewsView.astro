@@ -69,4 +69,18 @@ const isKey = (k?: string): k is RouteKey => !!k && k in routes;
 		max-width: var(--measure);
 		color: var(--c-text-muted);
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.news li {
+			padding-block: var(--s-4);
+		}
+
+		.more a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+	}
+
 </style>

@@ -247,4 +247,39 @@ const shortcuts: RouteKey[] = ['faq', 'cfp', 'submission', 'dates', 'venue'];
 			transform: none;
 		}
 	}
+
+	/* ---------- Adaptações Mobile (mobile-native) ---------- */
+	@media (max-width: 48rem) {
+		.mail {
+			padding-block: var(--s-5) var(--s-6);
+		}
+
+		.address {
+			font-size: clamp(1.375rem, 6vw, 2.25rem);
+		}
+
+		.mail .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+			width: 100%;
+			gap: var(--s-2);
+		}
+
+		.mail .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+
+		.host {
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.host .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+	}
+
 </style>
