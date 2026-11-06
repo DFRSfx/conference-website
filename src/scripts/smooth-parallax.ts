@@ -23,6 +23,7 @@ export function initSmoothParallax(): () => void {
 		});
 
 		lenis.on('scroll', ScrollTrigger.update);
+		(window as any).__lenis = lenis;
 
 		rafCallback = (time: number) => {
 			lenis?.raf(time * 1000);

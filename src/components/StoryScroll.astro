@@ -1,0 +1,694 @@
+---
+import { defaultLang, localizePath, type Lang } from '../i18n/routes';
+
+interface Props {
+	lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+
+const cards = {
+	pt: [
+		{
+			num: '01',
+			kicker: 'A Origem',
+			title: 'Metodologias de Investigação',
+			subtitle: 'Mestrado em Engenharia Informática • ISLA Gaia',
+			lead: 'A unidade curricular de Metodologias de Investigação do Mestrado em Engenharia Informática do ISLA Gaia.',
+			body: 'O ponto de partida onde o rigor científico se cruza com a prática tecnológica avançada. A conferência não é uma simulação de sala de aula: os estudantes vivem todas as etapas do processo científico, transformando hipóteses em artigos e discussões em avanços reais.',
+			badges: ['ISLA Gaia', 'Mestrado em Eng.ª Informática', 'Metodologias de Investigação'],
+			highlight: 'Investigação Aplicada',
+			color: 'card--origin',
+		},
+		{
+			num: '02',
+			kicker: 'A Missão',
+			title: 'Conferência Científica Real',
+			subtitle: 'Padrões Internacionais de Publicação',
+			lead: 'Uma conferência científica académica com regras reais de publicação e revisão.',
+			body: 'Submissão formal, processo de revisão por pares com pareceres fundamentados, deliberações de aceitação e apresentação pública em sessões temáticas. Seguimos os mesmos requisitos de integridade, formatação e ética que regem as principais conferências internacionais.',
+			badges: ['Revisão por Pares', 'Sessões Orais', 'Atas da Conferência', 'Ética Académica'],
+			highlight: 'Rigor & Integridade',
+			color: 'card--mission',
+		},
+		{
+			num: '03',
+			kicker: 'Quem Organiza',
+			title: 'Estudantes no Comando',
+			subtitle: 'Tutoria Científica & Pedagógica Docente',
+			lead: 'Organização executiva pelos estudantes com tutoria científica e pedagógica docente.',
+			body: 'A organização executiva cabe integralmente à comissão de estudantes de Mestrado, que gerem os comités de programa, logística, divulgação e finanças. O docente orientador presta aconselhamento científico e garante o padrão pedagógico de excelência.',
+			badges: ['Comissão de Estudantes', 'Mentoria Docente', '5 Equipas Especializadas'],
+			highlight: 'Liderança & Autonomia',
+			color: 'card--org',
+		},
+		{
+			num: '04',
+			kicker: 'O Processo',
+			title: 'Os Quatro Pilares do Método',
+			subtitle: 'Da Ideia Inicial à Apresentação',
+			lead: 'Cada estudante percorre o ciclo integral da produção de conhecimento.',
+			body: 'O processo desdobra-se em quatro momentos estruturantes: Escrever um artigo científico original em Computação; Submeter dentro do prazo estipulado; Rever criticamente os trabalhos através de pareceres; e Apresentar os resultados aceites perante a comunidade.',
+			pillars: [
+				{ step: '01', verb: 'Escrever', desc: 'Trabalho científico original em Computação e Tecnologia' },
+				{ step: '02', verb: 'Submeter', desc: 'Submissão formal cumprindo regras de formatação e prazos' },
+				{ step: '03', verb: 'Rever', desc: 'Pareceres fundamentados e decisão editorial de aceitação' },
+				{ step: '04', verb: 'Apresentar', desc: 'Comunicação pública e debate nas sessões da conferência' },
+			],
+			highlight: 'Ciclo Científico Completo',
+			color: 'card--process',
+		},
+		{
+			num: '05',
+			kicker: 'O Encontro',
+			title: 'Vila Nova de Gaia',
+			subtitle: '2 de Dezembro de 2026 • Auditório do ISLA Gaia',
+			lead: 'O culminar de meses de investigação, partilha de ideias e debate tecnológico.',
+			body: 'Um dia intenso de apresentações orais, conferencistas convidados e discussão entre estudantes, docentes, investigadores e a indústria tecnológica da região do Grande Porto.',
+			ctaLabel: 'Ver Chamada de Trabalhos',
+			ctaHref: localizePath('cfp', lang),
+			secondaryLabel: 'Consultar Comissões',
+			secondaryHref: localizePath('committees', lang),
+			highlight: '2 Dezembro 2026',
+			color: 'card--event',
+		},
+	],
+	en: [
+		{
+			num: '01',
+			kicker: 'The Origin',
+			title: 'Research Methodologies',
+			subtitle: 'MSc in Computer Engineering • ISLA Gaia',
+			lead: 'The Research Methodologies curricular unit of the MSc in Computer Engineering at ISLA Gaia.',
+			body: 'The starting point where academic rigor intersects with advanced technology. This conference is not a classroom exercise: students actively conduct every stage of the scientific cycle, turning research into formal publications and debate.',
+			badges: ['ISLA Gaia', 'MSc Computer Engineering', 'Research Methodologies'],
+			highlight: 'Applied Research',
+			color: 'card--origin',
+		},
+		{
+			num: '02',
+			kicker: 'The Mission',
+			title: 'A Real Scientific Conference',
+			subtitle: 'International Standards of Academic Publishing',
+			lead: 'An academic scientific conference with authentic publication and peer-review rules.',
+			body: 'Formal paper submission, peer-review evaluations with technical recommendations, acceptance decisions, and presentation in oral tracks. We follow the exact principles of integrity, formatting, and ethics expected by the international research community.',
+			badges: ['Peer Review', 'Oral Sessions', 'Conference Proceedings', 'Academic Ethics'],
+			highlight: 'Rigor & Integrity',
+			color: 'card--mission',
+		},
+		{
+			num: '03',
+			kicker: 'Who Organises',
+			title: 'Student-Led Leadership',
+			subtitle: 'Academic & Pedagogical Faculty Advisory',
+			lead: 'Executive organisation entirely by the students, with faculty scientific mentorship.',
+			body: 'Executive management is carried out by the MSc student committee, managing programme chairs, logistics, dissemination, and editorial tracking. Faculty advisors provide continuous guidance and uphold academic excellence.',
+			badges: ['Student Committee', 'Faculty Mentorship', '5 Specialised Teams'],
+			highlight: 'Autonomy & Teamwork',
+			color: 'card--org',
+		},
+		{
+			num: '04',
+			kicker: 'The Scientific Process',
+			title: 'Four Pillars of the Method',
+			subtitle: 'From Concept to Oral Presentation',
+			lead: 'Every researcher progresses through the full cycle of academic scholarship.',
+			body: 'The journey comprises four core milestones: Write an original scientific article in Computing; Submit strictly on time; Review peers constructively; and Present approved findings before the audience.',
+			pillars: [
+				{ step: '01', verb: 'Write', desc: 'Original scientific research paper in Computing and Technology' },
+				{ step: '02', verb: 'Submit', desc: 'Formal submission following camera-ready templates' },
+				{ step: '03', verb: 'Review', desc: 'Evidence-based feedback and editorial peer-review' },
+				{ step: '04', verb: 'Present', desc: 'Oral communication and academic debate in themed tracks' },
+			],
+			highlight: 'Full Research Cycle',
+			color: 'card--process',
+		},
+		{
+			num: '05',
+			kicker: 'The Event',
+			title: 'Vila Nova de Gaia',
+			subtitle: '2 December 2026 • ISLA Gaia Auditorium',
+			lead: 'The culmination of months of research, discovery, and technological exchange.',
+			body: 'A full-day conference featuring oral research sessions, keynote speakers, and direct engagement between students, professors, and tech industry professionals in Greater Porto.',
+			ctaLabel: 'Call for Papers',
+			ctaHref: localizePath('cfp', lang),
+			secondaryLabel: 'Meet the Committees',
+			secondaryHref: localizePath('committees', lang),
+			highlight: '2 December 2026',
+			color: 'card--event',
+		},
+	],
+}[lang];
+---
+
+<div class="story-scroll-wrapper" data-story-scroll aria-label={lang === 'pt' ? 'Narrativa da Conferência' : 'Conference Narrative'}>
+	{
+		cards.map((card, idx) => (
+			<section class:list={['story-card-section', card.color]} data-flow-section style={`--card-idx: ${idx};`}>
+				<div class="story-card-inner flow-art-container" data-flow-inner>
+					<div class="card-glass-panel">
+						<!-- Ambient Glow & Watermark Number -->
+						<div class="card-ambient-glow" aria-hidden="true" />
+						<span class="watermark-number" aria-hidden="true">{card.num}</span>
+
+						<!-- Top Metadata Header -->
+						<div class="card-top-bar">
+							<div class="kicker-pill">
+								<span class="kicker-dot" aria-hidden="true" />
+								<span class="kicker-num">{card.num}</span>
+								<span class="kicker-sep">/</span>
+								<span class="kicker-text">{card.kicker}</span>
+							</div>
+							<div class="card-highlight-badge">
+								<span>{card.highlight}</span>
+							</div>
+						</div>
+
+						<!-- Core Narrative Body -->
+						<div class="card-body-content">
+							<div class="title-group">
+								<h2 class="card-title">{card.title}</h2>
+								<p class="card-subtitle">{card.subtitle}</p>
+							</div>
+
+							<p class="card-lead">{card.lead}</p>
+							<p class="card-body-text">{card.body}</p>
+
+							{card.pillars && (
+								<div class="pillars-grid">
+									{card.pillars.map((p) => (
+										<div class="pillar-box">
+											<div class="pillar-step">{p.step}</div>
+											<div class="pillar-verb">{p.verb}</div>
+											<div class="pillar-desc">{p.desc}</div>
+										</div>
+									))}
+								</div>
+							)}
+
+							{card.badges && (
+								<div class="badges-row">
+									{card.badges.map((b) => (
+										<span class="badge-item">{b}</span>
+									))}
+								</div>
+							)}
+
+							{card.ctaLabel && (
+								<div class="card-cta-group">
+									<a class="cta-pill-cyan" href={card.ctaHref}>
+										<span>{card.ctaLabel}</span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M5 12h14"></path>
+											<path d="m12 5 7 7-7 7"></path>
+										</svg>
+									</a>
+									<a class="btn-ghost-light" href={card.secondaryHref}>
+										<span>{card.secondaryLabel}</span>
+									</a>
+								</div>
+							)}
+						</div>
+
+						<!-- Bottom Status Footer -->
+						<div class="card-bottom-bar">
+							<div class="conference-stamp">
+								<span class="stamp-mark">ISCCT</span>
+								<span class="stamp-year">2026</span>
+							</div>
+							<div class="scroll-hint">
+								<span>{idx < cards.length - 1 ? (lang === 'pt' ? 'Continue a deslizar' : 'Scroll to explore') : (lang === 'pt' ? 'Fim da história' : 'End of narrative')}</span>
+								{idx < cards.length - 1 && (
+									<svg class="scroll-arrow-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M12 5v14M19 12l-7 7-7-7" />
+									</svg>
+								)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		))
+	}
+</div>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	function initFlowArt() {
+		const container = document.querySelector<HTMLElement>('[data-story-scroll]');
+		if (!container) return;
+
+		// Respeito rigoroso por acessibilidade (movimento reduzido)
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (prefersReducedMotion) return;
+
+		const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-flow-section]'));
+		if (sections.length === 0) return;
+
+		sections.forEach((section, i) => {
+			gsap.set(section, { zIndex: i + 1 });
+
+			const inner = section.querySelector<HTMLElement>('.flow-art-container');
+			if (!inner) return;
+
+			// A partir do 2º cartão: rotação em leque partindo do canto inferior esquerdo (bottom left)
+			if (i > 0) {
+				gsap.set(inner, { rotation: 26, transformOrigin: 'bottom left', opacity: 0.94 });
+				gsap.to(inner, {
+					rotation: 0,
+					opacity: 1,
+					ease: 'none',
+					scrollTrigger: {
+						trigger: section,
+						start: 'top bottom',
+						end: 'top 20%',
+						scrub: true,
+					},
+				});
+			}
+
+			// Fixa o cartão enquanto o próximo desliza e roda por cima
+			if (i < sections.length - 1) {
+				ScrollTrigger.create({
+					trigger: section,
+					start: 'bottom bottom',
+					end: 'bottom top',
+					pin: true,
+					pinSpacing: false,
+				});
+			}
+		});
+	}
+
+	// Inicia imediatamente ou após o DOM estar pronto
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initFlowArt);
+	} else {
+		initFlowArt();
+	}
+
+	// Suporte a transições de página Astro
+	document.addEventListener('astro:page-load', initFlowArt);
+</script>
+
+<style>
+	.story-scroll-wrapper {
+		position: relative;
+		width: 100vw;
+		margin-inline: calc(-50vw + 50%);
+		overflow: hidden;
+		background: var(--c-ink);
+	}
+
+	/* Cada cartão ocupa o ecrã completo */
+	.story-card-section {
+		position: relative;
+		min-height: 100vh;
+		min-height: 100svh;
+		width: 100%;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(1rem, 3vw, 2.5rem);
+		box-sizing: border-box;
+	}
+
+	/* O contentor que roda em leque */
+	.story-card-inner {
+		position: relative;
+		width: 100%;
+		max-width: 78rem;
+		min-height: calc(100vh - clamp(2rem, 6vw, 5rem));
+		min-height: calc(100svh - clamp(2rem, 6vw, 5rem));
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		will-change: transform;
+		transform-origin: bottom left;
+	}
+
+	/* Painel de vidro aeroespacial */
+	.card-glass-panel {
+		position: relative;
+		width: 100%;
+		min-height: 82vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: clamp(1.75rem, 4vw, 3.5rem);
+		border-radius: 1.5rem;
+		background: rgba(13, 27, 42, 0.88);
+		border: 1px solid rgba(85, 201, 245, 0.16);
+		box-shadow:
+			0 24px 60px -12px rgba(0, 0, 0, 0.6),
+			inset 0 1px 1px rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(24px);
+		-webkit-backdrop-filter: blur(24px);
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+
+	/* Gradientes temáticos por cartão */
+	.card--origin .card-glass-panel {
+		background: radial-gradient(circle at top right, rgba(10, 108, 194, 0.25), transparent 60%), #0d1b2a;
+		border-color: rgba(10, 108, 194, 0.3);
+	}
+
+	.card--mission .card-glass-panel {
+		background: radial-gradient(circle at top right, rgba(0, 207, 239, 0.22), transparent 60%), #0e1e30;
+		border-color: rgba(0, 207, 239, 0.35);
+	}
+
+	.card--org .card-glass-panel {
+		background: radial-gradient(circle at top right, rgba(85, 201, 245, 0.22), transparent 60%), #102236;
+		border-color: rgba(85, 201, 245, 0.3);
+	}
+
+	.card--process .card-glass-panel {
+		background: radial-gradient(circle at top right, rgba(10, 108, 194, 0.28), transparent 60%), #0c1826;
+		border-color: rgba(0, 207, 239, 0.25);
+	}
+
+	.card--event .card-glass-panel {
+		background: radial-gradient(circle at top right, rgba(0, 207, 239, 0.3), transparent 60%), #0d1b2a;
+		border-color: rgba(0, 207, 239, 0.45);
+	}
+
+	/* Glow e número de marca d'água monumental */
+	.card-ambient-glow {
+		position: absolute;
+		top: -20%;
+		right: -10%;
+		width: 38rem;
+		height: 38rem;
+		background: radial-gradient(circle, rgba(0, 207, 239, 0.12) 0%, transparent 70%);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.watermark-number {
+		position: absolute;
+		right: -0.05em;
+		bottom: -0.18em;
+		font-family: var(--font-display);
+		font-size: clamp(14rem, 26vw, 24rem);
+		font-weight: 900;
+		line-height: 1;
+		color: rgba(255, 255, 255, 0.025);
+		pointer-events: none;
+		user-select: none;
+		z-index: 0;
+		letter-spacing: -0.06em;
+	}
+
+	/* Barra Superior */
+	.card-top-bar {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-block-end: 2rem;
+	}
+
+	.kicker-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.375rem 0.875rem;
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		font-family: var(--font-display);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--c-cyan);
+	}
+
+	.kicker-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--c-cyan);
+		box-shadow: 0 0 8px var(--c-cyan);
+	}
+
+	.kicker-sep {
+		opacity: 0.4;
+	}
+
+	.card-highlight-badge {
+		font-family: var(--font-meta);
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: rgba(255, 255, 255, 0.6);
+		letter-spacing: 0.04em;
+	}
+
+	/* Conteúdo Central */
+	.card-body-content {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		max-width: 58rem;
+		margin-block: auto;
+	}
+
+	.title-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.card-title {
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+		font-weight: 800;
+		line-height: 1.08;
+		letter-spacing: -0.035em;
+		color: #ffffff;
+		margin: 0;
+	}
+
+	.card-subtitle {
+		font-family: var(--font-display);
+		font-size: clamp(1rem, 2vw, 1.375rem);
+		font-weight: 500;
+		color: var(--c-sky);
+		margin: 0;
+		letter-spacing: -0.01em;
+	}
+
+	.card-lead {
+		font-size: clamp(1.125rem, 2vw, 1.5rem);
+		font-weight: 400;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.95);
+		margin: 0;
+		max-width: 44ch;
+	}
+
+	.card-body-text {
+		font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+		line-height: 1.7;
+		color: rgba(255, 255, 255, 0.72);
+		margin: 0;
+		max-width: 56ch;
+	}
+
+	/* Grid de Pilares (Slide 04) */
+	.pillars-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: 1rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.pillar-box {
+		padding: 1rem 1.125rem;
+		border-radius: 0.875rem;
+		background: rgba(255, 255, 255, 0.04);
+		border: 1px solid rgba(255, 255, 255, 0.09);
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		transition: background-color 200ms ease, border-color 200ms ease;
+	}
+
+	.pillar-box:hover {
+		background: rgba(0, 207, 239, 0.08);
+		border-color: rgba(0, 207, 239, 0.3);
+	}
+
+	.pillar-step {
+		font-family: var(--font-display);
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--c-cyan);
+	}
+
+	.pillar-verb {
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: #ffffff;
+	}
+
+	.pillar-desc {
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, 0.65);
+	}
+
+	/* Badges */
+	.badges-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block-start: 0.5rem;
+	}
+
+	.badge-item {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.35rem 0.8rem;
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	/* Botões no Cartão Final */
+	.card-cta-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-block-start: 1rem;
+	}
+
+	.cta-pill-cyan {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2.875rem;
+		padding-inline: 1.5rem;
+		border-radius: 9999px;
+		background: var(--c-cyan);
+		color: var(--c-ink);
+		font-family: var(--font-display);
+		font-size: 0.9375rem;
+		font-weight: 700;
+		letter-spacing: 0.015em;
+		text-decoration: none;
+		box-shadow: 0 4px 18px rgba(0, 207, 239, 0.45);
+		transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+	}
+
+	.cta-pill-cyan:hover {
+		background: var(--c-sky);
+		transform: translateY(-2px);
+		box-shadow: 0 6px 24px rgba(0, 207, 239, 0.6);
+	}
+
+	.btn-ghost-light {
+		display: inline-flex;
+		align-items: center;
+		height: 2.875rem;
+		padding-inline: 1.5rem;
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		color: #ffffff;
+		font-family: var(--font-display);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color 160ms ease, border-color 160ms ease;
+	}
+
+	.btn-ghost-light:hover {
+		background: rgba(255, 255, 255, 0.15);
+		border-color: rgba(255, 255, 255, 0.3);
+	}
+
+	/* Barra Inferior */
+	.card-bottom-bar {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-block-start: 2rem;
+		padding-block-start: 1rem;
+		border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.conference-stamp {
+		font-family: var(--font-display);
+		font-size: 0.875rem;
+		letter-spacing: 0.02em;
+	}
+
+	.stamp-mark {
+		font-weight: 800;
+		color: #ffffff;
+	}
+
+	.stamp-year {
+		font-weight: 500;
+		color: var(--c-cyan);
+		margin-inline-start: 1px;
+	}
+
+	.scroll-hint {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		font-family: var(--font-meta);
+		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.45);
+		letter-spacing: 0.04em;
+	}
+
+	.scroll-arrow-down {
+		animation: bounceSubtle 1.8s infinite ease-in-out;
+	}
+
+	@keyframes bounceSubtle {
+		0%, 100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(3px);
+		}
+	}
+
+	@media (max-width: 48rem) {
+		.card-glass-panel {
+			min-height: 86vh;
+			padding: 1.5rem 1.25rem;
+		}
+
+		.pillars-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.watermark-number {
+			font-size: 10rem;
+			bottom: -0.1em;
+		}
+	}
+</style>
