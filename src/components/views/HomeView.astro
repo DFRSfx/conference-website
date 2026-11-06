@@ -511,7 +511,8 @@ const jsonLd = {
 		text-wrap: pretty;
 	}
 
-	/* Frase que acende ao entrar no ecrã. Opacity anima fora do thread principal; a 0.5 mantém 3:1 */
+	/* Frase que acende já bem à vista: começa com o topo a 3/4 do ecrã e acaba antes de lhe chegar ao cimo.
+	   Opacity anima fora do thread principal; a 0.5 mantém 3:1 */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
 			.why h2 {
@@ -521,7 +522,7 @@ const jsonLd = {
 			.word {
 				animation: word-on linear both;
 				animation-timeline: --statement;
-				animation-range: entry calc(15% + var(--p0) * 70%) entry calc(15% + var(--p1) * 70%);
+				animation-range: cover calc(15% + var(--p0) * 42%) cover calc(15% + var(--p1) * 42%);
 			}
 		}
 	}
