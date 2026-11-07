@@ -511,9 +511,33 @@ const richMenus = {
 </header>
 
 <script is:inline>
-	// Fechar detalhes nativos (como idioma) ao carregar tecla Escape ou clicar fora
+	// Submenus do desktop abrem por CSS (hover/focus-within); aqui só se mantém o aria-expanded
+	// a par do que está visível e se permite fechá-los com Escape (data-closed)
+	const navGroups = document.querySelectorAll('.site-header .nav-group');
+	const syncGroup = (group) => {
+		const open = !group.hasAttribute('data-closed') && (group.matches(':hover') || group.matches(':focus-within'));
+		group.querySelector('button')?.setAttribute('aria-expanded', String(open));
+	};
+	navGroups.forEach((group) => {
+		const reset = () => (group.removeAttribute('data-closed'), syncGroup(group));
+		group.addEventListener('mouseenter', () => syncGroup(group));
+		group.addEventListener('focusin', () => syncGroup(group));
+		group.addEventListener('mouseleave', reset);
+		group.addEventListener('focusout', (e) => !group.contains(e.relatedTarget) && reset());
+		// Enter/clique volta a abrir depois de Escape (não fecha: num toque o foco já abriu o submenu)
+		group.querySelector('button')?.addEventListener('click', reset);
+	});
+
+	// Fechar submenus e detalhes nativos (como idioma) ao carregar tecla Escape ou clicar fora
 	document.addEventListener('keydown', (e) => {
 		if (e.key !== 'Escape') return;
+		const group = [...navGroups].find((g) => g.querySelector('button')?.getAttribute('aria-expanded') === 'true');
+		if (group) {
+			group.setAttribute('data-closed', '');
+			syncGroup(group);
+			group.querySelector('button')?.focus();
+			return;
+		}
 		const open = document.querySelector('.site-header details[open]');
 		if (open) {
 			open.open = false;
@@ -775,6 +799,17 @@ const richMenus = {
 
 	.nav-list > li:last-child .nav-group:focus-within .nav-dropdown-wrapper {
 		transform: translateY(0) scale(1);
+	}
+
+	/* Fechado com Escape: sobrepõe-se ao hover e ao foco até o rato ou o foco saírem do grupo */
+	.nav-group[data-closed] .nav-dropdown-wrapper {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.nav-group[data-closed] .chev {
+		transform: none;
 	}
 
 	.nav-panel-card {
