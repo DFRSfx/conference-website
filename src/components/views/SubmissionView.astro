@@ -24,6 +24,14 @@ const copy = {
 		deadline: 'Prazo',
 		deadlineText: 'A data ainda pode mudar.',
 		dates: 'Datas importantes',
+		templatesTitle: 'Modelos de Artigo (Templates)',
+		templatesDesc: 'Descarrega o modelo oficial em formato Word (.docx) para preparar a tua submissão. Escolhe a versão no idioma do artigo:',
+		templatePtTitle: 'Modelo em Português (PT)',
+		templatePtDesc: 'Template oficial com estrutura e normas de formatação em português.',
+		templateEnTitle: 'Template em Inglês (EN)',
+		templateEnDesc: 'Official template with structure and formatting guidelines in English.',
+		downloadPt: 'Descarregar Modelo (PT)',
+		downloadEn: 'Download Template (EN)',
 		status: (n: number) => `${n} pontos ainda por definir`,
 		statusText: 'Cada ponto é definido pela equipa indicada. Quando ficar decidido, sai desta lista e passa para as regras acima.',
 		help: 'Ainda tens dúvidas?',
@@ -41,6 +49,14 @@ const copy = {
 		deadline: 'Deadline',
 		deadlineText: 'The date may still change.',
 		dates: 'Important dates',
+		templatesTitle: 'Paper Templates',
+		templatesDesc: 'Download the official Word (.docx) template to prepare your submission. Choose the version for your paper’s language:',
+		templatePtTitle: 'Portuguese Template (PT)',
+		templatePtDesc: 'Official template with structure and formatting guidelines in Portuguese.',
+		templateEnTitle: 'English Template (EN)',
+		templateEnDesc: 'Official template with structure and formatting guidelines in English.',
+		downloadPt: 'Download Template (PT)',
+		downloadEn: 'Download Template (EN)',
 		status: (n: number) => `${n} points still to be defined`,
 		statusText: 'Each point is set by the team shown. Once decided, it leaves this list and moves into the rules above.',
 		help: 'Still have questions?',
@@ -68,6 +84,79 @@ const facts: Fact[] = [
 <PageLayout routeKey="submission" lead={lead}>
 	<FactRow facts={facts} />
 
+	<!-- Secção de Modelos / Templates de Artigo -->
+	<section class="templates" aria-labelledby="templates-h" data-reveal>
+		<div class="templates-header">
+			<h2 id="templates-h">{copy.templatesTitle}</h2>
+			<p class="muted">{copy.templatesDesc}</p>
+		</div>
+		<div class="templates-grid">
+			<article class="template-card">
+				<div class="template-icon" aria-hidden="true">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+						<polyline points="14 2 14 8 20 8"></polyline>
+						<line x1="16" y1="13" x2="8" y2="13"></line>
+						<line x1="16" y1="17" x2="8" y2="17"></line>
+						<line x1="10" y1="9" x2="8" y2="9"></line>
+					</svg>
+				</div>
+				<div class="template-content">
+					<div class="template-badge-row">
+						<span class="badge badge--lang">PT</span>
+						<span class="muted meta-doc">Word (.docx) · 73 KB</span>
+					</div>
+					<h3>{copy.templatePtTitle}</h3>
+					<p class="muted">{copy.templatePtDesc}</p>
+					<a
+						class="btn btn--primary download-btn"
+						href="/documentos/ISLA_Student_Conference_Paper_Template_v3_PT.docx"
+						download="ISLA_Student_Conference_Paper_Template_v3_PT.docx"
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+							<polyline points="7 10 12 15 17 10"></polyline>
+							<line x1="12" y1="15" x2="12" y2="3"></line>
+						</svg>
+						<span>{copy.downloadPt}</span>
+					</a>
+				</div>
+			</article>
+
+			<article class="template-card">
+				<div class="template-icon" aria-hidden="true">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+						<polyline points="14 2 14 8 20 8"></polyline>
+						<line x1="16" y1="13" x2="8" y2="13"></line>
+						<line x1="16" y1="17" x2="8" y2="17"></line>
+						<line x1="10" y1="9" x2="8" y2="9"></line>
+					</svg>
+				</div>
+				<div class="template-content">
+					<div class="template-badge-row">
+						<span class="badge badge--lang">EN</span>
+						<span class="muted meta-doc">Word (.docx) · 73 KB</span>
+					</div>
+					<h3>{copy.templateEnTitle}</h3>
+					<p class="muted">{copy.templateEnDesc}</p>
+					<a
+						class="btn btn--primary download-btn"
+						href="/documentos/ISLA_Student_Conference_Paper_Template_v3_EN.docx"
+						download="ISLA_Student_Conference_Paper_Template_v3_EN.docx"
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+							<polyline points="7 10 12 15 17 10"></polyline>
+							<line x1="12" y1="15" x2="12" y2="3"></line>
+						</svg>
+						<span>{copy.downloadEn}</span>
+					</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
 	{
 		submissionPending.length > 0 && (
 			<section class="status" aria-labelledby="status-h">
@@ -91,6 +180,140 @@ const facts: Fact[] = [
 </PageLayout>
 
 <style>
+	/* ---------- Secção de Modelos / Templates ---------- */
+	.templates {
+		margin-block-start: var(--s-8);
+	}
+
+	.templates-header {
+		margin-block-end: var(--s-5);
+	}
+
+	.templates-header h2 {
+		font-size: var(--fs-2);
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		margin-block-end: var(--s-2);
+	}
+
+	.templates-header p {
+		max-width: 56ch;
+		font-size: var(--fs-0);
+	}
+
+	.templates-grid {
+		display: grid;
+		gap: var(--s-5);
+		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+	}
+
+	.template-card {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: var(--s-4);
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+		transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.template-card:hover {
+			border-color: var(--c-primary);
+			box-shadow: 0 8px 24px rgba(13, 27, 42, 0.06);
+			transform: translateY(-2px);
+		}
+	}
+
+	.template-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: var(--radius-sm);
+		background: var(--c-primary-soft);
+		color: var(--c-primary);
+		flex-shrink: 0;
+	}
+
+	.template-content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-2);
+	}
+
+	.template-badge-row {
+		display: flex;
+		align-items: center;
+		gap: var(--s-3);
+	}
+
+	.badge--lang {
+		font-weight: 700;
+		background: var(--c-text-strong);
+		color: #ffffff;
+		padding-inline: var(--s-2);
+		letter-spacing: 0.04em;
+	}
+
+	.meta-doc {
+		font-size: var(--fs--1);
+		font-family: var(--font-meta);
+	}
+
+	.template-content h3 {
+		font-size: var(--fs-1);
+		font-weight: 600;
+		color: var(--c-text-strong);
+		margin: 0;
+	}
+
+	.template-content p {
+		font-size: var(--fs--1);
+		line-height: var(--lh-snug);
+		margin-block-end: var(--s-3);
+	}
+
+	.download-btn {
+		margin-top: auto;
+		width: fit-content;
+		min-height: 2.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-2);
+	}
+
+	@media (max-width: 48rem) {
+		.templates {
+			margin-block-start: var(--s-6);
+		}
+
+		.templates-grid {
+			grid-template-columns: 1fr;
+			gap: var(--s-4);
+		}
+
+		.template-card {
+			grid-template-columns: 1fr;
+			padding: var(--s-5) var(--s-4);
+			gap: var(--s-3);
+		}
+
+		.template-icon {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+
+		.download-btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+	}
+
 	.status {
 		display: grid;
 		gap: 0 var(--s-8);
