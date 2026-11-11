@@ -8,8 +8,6 @@ export interface PendingItem {
 }
 
 export const submissionPending: PendingItem[] = [
-	{ label: { pt: 'Tipos de submissão e limite de páginas', en: 'Submission types and page limits' }, team: 'publication-quality' },
-	{ label: { pt: 'Processo e critérios de revisão', en: 'Review process and criteria' }, team: 'scientific-programme' },
 	{ label: { pt: 'Ligação e abertura da plataforma de submissão', en: 'Submission platform opening and link' }, team: 'technology-website' },
 	{ label: { pt: 'Publicação dos trabalhos aceites', en: 'Publication of accepted papers' } },
 ];
