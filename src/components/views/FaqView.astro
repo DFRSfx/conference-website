@@ -37,10 +37,10 @@ const byLang: Record<Lang, Group[]> = {
 					'Onde se submete?',
 					site.links.submit
 						? `No EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
-						: 'Está prevista a utilização do EasyChair. A ligação é publicada no site quando a plataforma abrir.',
+						: 'A submissão eletrónica será realizada através da plataforma oficial (acessível via iscct.islagaia.net). A abertura do sistema e a ligação direta ao EasyChair / plataforma de submissão serão disponibilizadas assim que confirmadas.',
 				],
 				['Que tipo de trabalhos são aceites?', `Trabalhos científicos em Informática, com foco em Computação e Tecnologia. As áreas secundárias serão definidas pelo Comité de Programa Científico. Ver ${link('topics', 'temas')}.`],
-				['Há modelo (template) e limite de páginas?', `Sim. Os modelos oficiais em formato Word (.docx) em português e inglês já se encontram disponíveis para descarregar nas ${link('submission', 'normas de submissão')}. O limite de páginas e os tipos de submissão estão a ser finalizados pela equipa Qualidade de Publicação.`],
+				['Há modelo (template) e limite de páginas?', `Sim. Os modelos oficiais em formato Word (.docx) em português e inglês (versão V3) já se encontram disponíveis para descarregar nas ${link('submission', 'normas de submissão')}. As referências bibliográficas devem seguir a norma APA 7 e a declaração de utilização de ferramentas de IA é de preenchimento obrigatório. O limite de páginas e os tipos de submissão estão a ser finalizados pela equipa Publicação e Qualidade.`],
 			],
 		},
 		{
@@ -53,7 +53,7 @@ const byLang: Record<Lang, Group[]> = {
 						? `A data proposta para os pareceres e a notificação das decisões é ${fmt(notification.data.date)}.`
 						: `A data será publicada em ${link('dates', 'datas importantes')}.`,
 				],
-				['Como são revistos os trabalhos?', 'O processo e os critérios de revisão estão a ser definidos pela equipa Programa Científico e serão publicados nas normas de submissão.'],
+				['Como são revistos os trabalhos?', 'O processo e os critérios de revisão foram estruturados pela equipa Programa Científico (2 revisores por artigo, regras de conflito de interesses e 6 critérios de pontuação) e constam das normas de submissão.'],
 				[
 					'O que acontece depois da aceitação?',
 					`Os autores preparam a versão final${cameraReady ? ` (data proposta: ${fmt(cameraReady.data.date)})` : ''} e apresentam o trabalho numa sessão no dia da conferência.`,
@@ -68,7 +68,7 @@ const byLang: Record<Lang, Group[]> = {
 				['Quando e onde é a conferência?', `A ${day}, no ${site.venue.name.pt}, em ${site.city}. Ver ${link('venue', 'local')}.`],
 				['Preciso de me inscrever para assistir?', 'As condições de inscrição ainda não estão definidas e serão anunciadas no site.'],
 				['Qual é o programa?', 'O programa será publicado quando estiver definido.'],
-				['Em que língua decorre a conferência?', 'A política de línguas (português e inglês) ainda está em discussão.'],
+				['Em que língua decorre a conferência?', 'A conferência é bilingue (português e inglês). Cada submissão deve obrigatoriamente incluir duas versões do mesmo artigo: uma em português e outra em inglês, com conteúdo idêntico, utilizando os templates oficiais.'],
 			],
 		},
 		{
@@ -96,10 +96,10 @@ const byLang: Record<Lang, Group[]> = {
 					'Where do I submit?',
 					site.links.submit
 						? `On EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
-						: 'EasyChair is planned. The link is posted on the site when the platform opens.',
+						: 'Electronic submissions will be made through the official conference website (accessible via iscct.islagaia.net). The opening of the system and direct link to EasyChair / submission platform will be made available once confirmed.',
 				],
 				['What kind of papers are accepted?', `Scientific papers in Computer Science, focused on Computing and Technology. Secondary areas will be set by the Scientific Programme Committee. See ${link('topics', 'topics')}.`],
-				['Is there a template or page limit?', `Yes. Official Word (.docx) templates in Portuguese and English are now available for download in the ${link('submission', 'submission guidelines')}. Page limits and submission types are being finalized by the Publication Quality team.`],
+				['Is there a template or page limit?', `Yes. Official Word (.docx) templates in Portuguese and English (V3 version) are now available for download in the ${link('submission', 'submission guidelines')}. Bibliographical references must follow the APA 7 standard, and the AI-use declaration is mandatory. Page limits and submission types are being finalized by the Publication and Quality team.`],
 			],
 		},
 		{
@@ -112,7 +112,7 @@ const byLang: Record<Lang, Group[]> = {
 						? `The proposed date for reviews and decision notification is ${fmt(notification.data.date)}.`
 						: `The date will be posted under ${link('dates', 'important dates')}.`,
 				],
-				['How are papers reviewed?', 'The review process and criteria are being set by the Scientific Programme team and will be published in the submission guidelines.'],
+				['How are papers reviewed?', 'The review process and criteria were structured by the Scientific Programme team (2 reviewers per paper, conflict-of-interest rules, and 6 scoring criteria) and are detailed in the submission guidelines.'],
 				[
 					'What happens after acceptance?',
 					`Authors prepare the final version${cameraReady ? ` (proposed date: ${fmt(cameraReady.data.date)})` : ''} and present the paper in a session on the conference day.`,
@@ -127,7 +127,7 @@ const byLang: Record<Lang, Group[]> = {
 				['When and where is the conference?', `On ${day}, in the ${site.venue.name.en}, ${site.city}. See ${link('venue', 'venue')}.`],
 				['Do I need to register to attend?', 'Registration terms are not yet decided and will be announced on the site.'],
 				['What is the programme?', 'The programme will be published once it is set.'],
-				['What language is the conference in?', 'The language policy (Portuguese and English) is still under discussion.'],
+				['What language is the conference in?', 'The conference is bilingual (Portuguese and English). Each submission must include two distinct versions of the same paper: one in Portuguese and one in English, with identical content, using the official templates.'],
 			],
 		},
 		{
