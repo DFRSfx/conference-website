@@ -8,6 +8,7 @@ import ponteLuisI from '../assets/photos/ponte-luis-i.jpg';
 import serraDoPilar from '../assets/photos/serra-do-pilar.jpg';
 import estudantesComputador from '../assets/photos/estudantes-computador.jpg';
 import islaGaia from '../assets/photos/isla-gaia.webp';
+import auditorio from '../assets/photos/auditorio.jpg';
 import type { ImageMetadata } from 'astro';
 import type { RouteKey } from '../i18n/routes';
 
@@ -71,6 +72,13 @@ export const photos = {
 		author: 'ISLA Gaia',
 		url: 'https://www.islagaia.pt',
 	}),
+	auditorio: photo({
+		src: auditorio,
+		alt: { pt: 'Entrada do Auditório Professor Doutor Manuel de Almeida Damásio no ISLA Gaia', en: 'Entrance to the Professor Doutor Manuel de Almeida Damásio Auditorium at ISLA Gaia' },
+		caption: { pt: 'Auditório do ISLA Gaia, Vila Nova de Gaia', en: 'ISLA Gaia auditorium, Vila Nova de Gaia' },
+		author: 'ISLA Gaia',
+		url: 'https://www.islagaia.pt',
+	}),
 };
 
 export type PhotoKey = keyof typeof photos;
@@ -79,5 +87,5 @@ export type PhotoKey = keyof typeof photos;
 export const pagePhotos: Partial<Record<RouteKey, PhotoKey>> = {
 	about: 'estudantesComputador',
 	program: 'sessaoApresentacao',
-	venue: 'gaiaMargem',
+	venue: 'auditorio',
 };
