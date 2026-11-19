@@ -8,6 +8,5 @@ export interface PendingItem {
 }
 
 export const submissionPending: PendingItem[] = [
-	{ label: { pt: 'Ligação e abertura da plataforma de submissão', en: 'Submission platform opening and link' }, team: 'technology-website' },
 	{ label: { pt: 'Publicação dos trabalhos aceites', en: 'Publication of accepted papers' } },
 ];
