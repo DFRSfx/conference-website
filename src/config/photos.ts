@@ -7,6 +7,7 @@ import gaiaMargem from '../assets/photos/gaia-margem.jpg';
 import ponteLuisI from '../assets/photos/ponte-luis-i.jpg';
 import serraDoPilar from '../assets/photos/serra-do-pilar.jpg';
 import estudantesComputador from '../assets/photos/estudantes-computador.jpg';
+import islaGaia from '../assets/photos/isla-gaia.webp';
 import type { ImageMetadata } from 'astro';
 import type { RouteKey } from '../i18n/routes';
 
@@ -62,6 +63,13 @@ export const photos = {
 		caption: { pt: 'Trabalho de estudantes (ilustrativa)', en: 'Student work (illustrative)' },
 		author: 'Mimi Thian',
 		url: 'https://unsplash.com/photos/slWBjTGhREQ',
+	}),
+	islaGaia: photo({
+		src: islaGaia,
+		alt: { pt: 'Campus do ISLA Gaia em Vila Nova de Gaia', en: 'ISLA Gaia campus in Vila Nova de Gaia' },
+		caption: { pt: 'ISLA Gaia, Vila Nova de Gaia', en: 'ISLA Gaia, Vila Nova de Gaia' },
+		author: 'ISLA Gaia',
+		url: 'https://www.islagaia.pt',
 	}),
 };
 
