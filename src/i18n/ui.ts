@@ -7,8 +7,8 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 	home: {
 		title: { pt: 'Início', en: 'Home' },
 		description: {
-			pt: 'ISCCT2026, conferência académica de estudantes sobre Computação e Tecnologia. 2 de dezembro de 2026, Auditório do ISLA Gaia, Vila Nova de Gaia.',
-			en: 'ISCCT2026, a student academic conference on Computing and Technology. 2 December 2026, ISLA Gaia auditorium, Vila Nova de Gaia.',
+			pt: 'ISCCT2026, conferência académica de estudantes sobre Computação e Tecnologia. 16 de dezembro de 2026, Auditório do ISLA Gaia, Vila Nova de Gaia.',
+			en: 'ISCCT2026, a student academic conference on Computing and Technology. 16 December 2026, ISLA Gaia auditorium, Vila Nova de Gaia.',
 		},
 	},
 	about: {

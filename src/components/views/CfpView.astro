@@ -28,9 +28,9 @@ type Card = { label: string; title: string; text: string; link?: { key: 'topics'
 const byLang: Record<Lang, { cards: Card[]; submit: string; today: string; one: string; many: string }> = {
 	pt: {
 		cards: [
-			{ label: 'O quê', title: 'Trabalhos científicos', text: 'Em Informática, com foco em Computação e Tecnologia. Os aceites são apresentados em sessões a 2 de dezembro.', link: { key: 'topics', text: 'Temas' } },
+			{ label: 'O quê', title: 'Trabalhos científicos', text: 'Em Informática, com foco em Computação e Tecnologia. Os aceites são apresentados em sessões a 16 de dezembro.', link: { key: 'topics', text: 'Temas' } },
 			{ label: 'Quem', title: 'A turma de Metodologias de Investigação', text: 'Estudantes do Mestrado em Engenharia Informática do ISLA Gaia.' },
-			{ label: 'Como', title: site.links.submit ? 'No EasyChair' : 'No EasyChair (previsto)', text: site.links.submit ? 'A plataforma está aberta.' : 'A ligação é publicada aqui quando a plataforma abrir.', link: { key: 'submission', text: 'Normas de submissão' } },
+			{ label: 'Como', title: site.links.submit ? 'No HotCRP' : 'No HotCRP (previsto)', text: site.links.submit ? 'A plataforma está aberta.' : 'A ligação é publicada aqui quando a plataforma abrir.', link: { key: 'submission', text: 'Normas de submissão' } },
 			{ label: 'Até quando', title: deadline ? formatDate(deadline.data.date, lang) : tr('tba'), text: deadline?.data.tentative ? 'Data proposta pela organização; ainda pode mudar.' : '', link: { key: 'dates', text: 'Datas importantes' } },
 		],
 		submit: 'Submeter artigo',
@@ -40,9 +40,9 @@ const byLang: Record<Lang, { cards: Card[]; submit: string; today: string; one: 
 	},
 	en: {
 		cards: [
-			{ label: 'What', title: 'Scientific papers', text: 'In Computer Science, focused on Computing and Technology. Accepted papers are presented in sessions on 2 December.', link: { key: 'topics', text: 'Topics' } },
+			{ label: 'What', title: 'Scientific papers', text: 'In Computer Science, focused on Computing and Technology. Accepted papers are presented in sessions on 16 December.', link: { key: 'topics', text: 'Topics' } },
 			{ label: 'Who', title: 'The Research Methodologies class', text: 'Students of the MSc in Computer Engineering at ISLA Gaia.' },
-			{ label: 'How', title: site.links.submit ? 'On EasyChair' : 'On EasyChair (planned)', text: site.links.submit ? 'The platform is open.' : 'The link is posted here once the platform opens.', link: { key: 'submission', text: 'Submission guidelines' } },
+			{ label: 'How', title: site.links.submit ? 'On HotCRP' : 'On HotCRP (planned)', text: site.links.submit ? 'The platform is open.' : 'The link is posted here once the platform opens.', link: { key: 'submission', text: 'Submission guidelines' } },
 			{ label: 'Deadline', title: deadline ? formatDate(deadline.data.date, lang) : tr('tba'), text: deadline?.data.tentative ? 'Proposed by the organisers; it may still change.' : '', link: { key: 'dates', text: 'Important dates' } },
 		],
 		submit: 'Submit paper',

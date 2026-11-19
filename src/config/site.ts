@@ -6,8 +6,8 @@ export const site = {
 		pt: 'International Student Conference on Computing and Technology',
 		en: 'International Student Conference on Computing and Technology',
 	},
-	start: '2026-12-02',
-	end: '2026-12-02',
+	start: '2026-12-16',
+	end: '2026-12-16',
 	city: 'Vila Nova de Gaia',
 	country: { pt: 'Portugal', en: 'Portugal' },
 	venue: {
@@ -28,7 +28,7 @@ export const site = {
 	email: 'a22609978@mail.islagaia.pt' as string | null,
 	phone: null as string | null,
 	links: {
-		submit: null as string | null, // EasyChair (previsto)
+		submit: 'https://submissions.iscct.islagaia.net' as string | null,
 	},
 	ogImage: '/og/default.png',
 } as const;

@@ -2,30 +2,26 @@
 	{
 		"id": "cfp-open",
 		"date": "2026-11-05",
-		"label": { "pt": "Abertura da chamada de trabalhos", "en": "Call for papers opens" },
-		"tentative": true
+		"label": { "pt": "Abertura da chamada de trabalhos", "en": "Call for papers opens" }
 	},
 	{
 		"id": "submission",
-		"date": "2026-11-12",
-		"label": { "pt": "Prazo de submissão", "en": "Submission deadline" },
-		"tentative": true
+		"date": "2026-11-26",
+		"label": { "pt": "Prazo de submissão", "en": "Submission deadline" }
 	},
 	{
 		"id": "notification",
-		"date": "2026-11-19",
-		"label": { "pt": "Pareceres e notificação de decisões", "en": "Reviews and decision notification" },
-		"tentative": true
+		"date": "2026-12-03",
+		"label": { "pt": "Pareceres e notificação de decisões", "en": "Reviews and decision notification" }
 	},
 	{
 		"id": "camera-ready",
-		"date": "2026-11-26",
-		"label": { "pt": "Versões finais", "en": "Final versions" },
-		"tentative": true
+		"date": "2026-12-10",
+		"label": { "pt": "Versões finais", "en": "Final versions" }
 	},
 	{
 		"id": "conference",
-		"date": "2026-12-02",
+		"date": "2026-12-16",
 		"label": { "pt": "Conferência", "en": "Conference" },
 		"highlight": true
 	}

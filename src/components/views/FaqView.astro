@@ -30,14 +30,16 @@ const byLang: Record<Lang, Group[]> = {
 				[
 					'Até quando posso submeter?',
 					deadline
-						? `A organização propõe ${fmt(deadline.data.date)} como prazo de submissão. A data ainda pode mudar; a versão em vigor está em ${link('dates', 'datas importantes')}.`
+						? deadline.data.tentative
+							? `A organização propõe ${fmt(deadline.data.date)} como prazo de submissão. A data ainda pode mudar; a versão em vigor está em ${link('dates', 'datas importantes')}.`
+							: `O prazo de submissão é ${fmt(deadline.data.date)}. Ver todas as ${link('dates', 'datas importantes')}.`
 						: `O prazo será publicado em ${link('dates', 'datas importantes')}.`,
 				],
 				[
 					'Onde se submete?',
 					site.links.submit
-						? `No EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
-						: 'A submissão eletrónica será realizada através da plataforma oficial (acessível via iscct.islagaia.net). A abertura do sistema e a ligação direta ao EasyChair / plataforma de submissão serão disponibilizadas assim que confirmadas.',
+						? `No HotCRP: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
+						: 'A submissão eletrónica será realizada através da plataforma oficial (acessível via iscct.islagaia.net). A abertura do sistema e a ligação direta ao HotCRP / plataforma de submissão serão disponibilizadas assim que confirmadas.',
 				],
 				['Que tipo de trabalhos são aceites?', `Trabalhos científicos em Informática, com foco em Computação e Tecnologia. As áreas secundárias serão definidas pelo Comité de Programa Científico. Ver ${link('topics', 'temas')}.`],
 				['Há modelo (template) e limite de páginas?', `Sim. Os modelos oficiais em formato Word (.docx) em português e inglês (versão V3) já se encontram disponíveis para descarregar nas ${link('submission', 'normas de submissão')}. As submissões destinam-se a short papers com limite de 4 a 6 páginas (A4, incluindo figuras, tabelas e referências em norma APA 7) e resumo entre 150 e 250 palavras. A declaração de uso de IA é obrigatória.`],
@@ -50,13 +52,15 @@ const byLang: Record<Lang, Group[]> = {
 				[
 					'Quando sei se o meu trabalho foi aceite?',
 					notification
-						? `A data proposta para os pareceres e a notificação das decisões é ${fmt(notification.data.date)}.`
+						? notification.data.tentative
+							? `A data proposta para os pareceres e a notificação das decisões é ${fmt(notification.data.date)}.`
+							: `Os pareceres e a notificação das decisões decorrem a ${fmt(notification.data.date)}.`
 						: `A data será publicada em ${link('dates', 'datas importantes')}.`,
 				],
 				['Como são revistos os trabalhos?', 'O processo e os critérios de revisão foram estruturados pela equipa Programa Científico (2 revisores por artigo, regras de conflito de interesses e 6 critérios de pontuação) e constam das normas de submissão.'],
 				[
 					'O que acontece depois da aceitação?',
-					`Os autores preparam a versão final${cameraReady ? ` (data proposta: ${fmt(cameraReady.data.date)})` : ''} e apresentam o trabalho numa sessão no dia da conferência.`,
+					`Os autores preparam a versão final${cameraReady ? ` (${cameraReady.data.tentative ? 'data proposta: ' : 'até '}${fmt(cameraReady.data.date)})` : ''} e apresentam o trabalho numa sessão no dia da conferência.`,
 				],
 				['Os trabalhos aceites são publicados?', 'A forma de publicação ainda não está definida e será anunciada no site.'],
 			],
@@ -89,14 +93,16 @@ const byLang: Record<Lang, Group[]> = {
 				[
 					'What is the deadline?',
 					deadline
-						? `The organisers propose ${fmt(deadline.data.date)} as the submission deadline. It may still change; the current version is under ${link('dates', 'important dates')}.`
+						? deadline.data.tentative
+							? `The organisers propose ${fmt(deadline.data.date)} as the submission deadline. It may still change; the current version is under ${link('dates', 'important dates')}.`
+							: `The submission deadline is ${fmt(deadline.data.date)}. See all ${link('dates', 'important dates')}.`
 						: `The deadline will be posted under ${link('dates', 'important dates')}.`,
 				],
 				[
 					'Where do I submit?',
 					site.links.submit
-						? `On EasyChair: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
-						: 'Electronic submissions will be made through the official conference website (accessible via iscct.islagaia.net). The opening of the system and direct link to EasyChair / submission platform will be made available once confirmed.',
+						? `On HotCRP: <a href="${site.links.submit}" rel="noopener">${site.links.submit}</a>.`
+						: 'Electronic submissions will be made through the official conference website (accessible via iscct.islagaia.net). The opening of the system and direct link to HotCRP / submission platform will be made available once confirmed.',
 				],
 				['What kind of papers are accepted?', `Scientific papers in Computer Science, focused on Computing and Technology. Secondary areas will be set by the Scientific Programme Committee. See ${link('topics', 'topics')}.`],
 				['Is there a template or page limit?', `Yes. The official templates are designed for short papers with a limit of 4 to 6 pages (A4, including figures, tables, and APA 7 references) and an abstract between 150 and 250 words. The AI-use declaration is mandatory. Official Word (.docx) templates in Portuguese and English (V3) are available for download under ${link('submission', 'submission guidelines')}.`],
@@ -109,13 +115,15 @@ const byLang: Record<Lang, Group[]> = {
 				[
 					'When will I know if my paper is accepted?',
 					notification
-						? `The proposed date for reviews and decision notification is ${fmt(notification.data.date)}.`
+						? notification.data.tentative
+							? `The proposed date for reviews and decision notification is ${fmt(notification.data.date)}.`
+							: `Reviews and decision notification take place on ${fmt(notification.data.date)}.`
 						: `The date will be posted under ${link('dates', 'important dates')}.`,
 				],
 				['How are papers reviewed?', 'The review process and criteria were structured by the Scientific Programme team (2 reviewers per paper, conflict-of-interest rules, and 6 scoring criteria) and are detailed in the submission guidelines.'],
 				[
 					'What happens after acceptance?',
-					`Authors prepare the final version${cameraReady ? ` (proposed date: ${fmt(cameraReady.data.date)})` : ''} and present the paper in a session on the conference day.`,
+					`Authors prepare the final version${cameraReady ? ` (${cameraReady.data.tentative ? 'proposed date: ' : 'by '}${fmt(cameraReady.data.date)})` : ''} and present the paper in a session on the conference day.`,
 				],
 				['Are accepted papers published?', 'How accepted papers will be published is not yet decided and will be announced on the site.'],
 			],

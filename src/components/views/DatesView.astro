@@ -8,15 +8,21 @@ import { getDates } from '../../lib/content';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
+const dates = await getDates();
 // O cronograma só faz sentido com vários marcos; até lá, a lista basta
-const showTimeline = (await getDates()).length >= 2;
+const showTimeline = dates.length >= 2;
+const hasTentative = dates.some((d) => d.data.tentative);
 const copy = {
 	pt: {
-		lead: 'A conferência realiza-se a 2 de dezembro de 2026. As datas até lá são uma proposta da organização e podem mudar; esta página é atualizada quando forem confirmadas.',
+		lead: hasTentative
+			? 'A conferência realiza-se a 16 de dezembro de 2026. As datas até lá são uma proposta da organização e podem mudar; esta página é atualizada quando forem confirmadas.'
+			: 'A conferência realiza-se a 16 de dezembro de 2026. Calendário confirmado pela organização.',
 		pending: 'Datas marcadas como proposta ainda não estão confirmadas.',
 	},
 	en: {
-		lead: 'The conference takes place on 2 December 2026. The dates before it are a proposal by the organisers and may change; this page is updated once they are confirmed.',
+		lead: hasTentative
+			? 'The conference takes place on 16 December 2026. The dates before it are a proposal by the organisers and may change; this page is updated once they are confirmed.'
+			: 'The conference takes place on 16 December 2026. Schedule confirmed by the organisers.',
 		pending: 'Dates marked as proposed are not yet confirmed.',
 	},
 }[lang];
@@ -26,10 +32,14 @@ const copy = {
 	{showTimeline && <Timeline lang={lang} decorative />}
 	<div class:list={['detail', { spaced: showTimeline }]}>
 		<DateList lang={lang} />
-		<p class="pending">
-			<span class="badge badge--tentative">{tr('dates.tentative')}</span>
-			<span>{copy.pending}</span>
-		</p>
+		{
+			hasTentative && (
+				<p class="pending">
+					<span class="badge badge--tentative">{tr('dates.tentative')}</span>
+					<span>{copy.pending}</span>
+				</p>
+			)
+		}
 		<p class="ics">
 			<a class="btn btn--secondary" href="/datas.ics" download>{tr('dates.ics')}</a>
 		</p>

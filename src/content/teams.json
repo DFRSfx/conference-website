@@ -34,8 +34,8 @@
 		"order": 4,
 		"name": { "pt": "Tecnologia e Website", "en": "Technology and Website" },
 		"role": {
-			"pt": "Website da conferência e ligação ao EasyChair",
-			"en": "Conference website and EasyChair link"
+			"pt": "Website da conferência e ligação ao HotCRP",
+			"en": "Conference website and HotCRP link"
 		},
 		"members": ["Dário Soares", "Rui Machado", "Nuno Camacho", "Andrei Pliukhaev", "Gustavo Silva", "Martim Santos"]
 	},

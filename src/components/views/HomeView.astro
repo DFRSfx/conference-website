@@ -21,7 +21,7 @@ const keynotes = (await getCollection('speakers'))
 const teams = (await getCollection('teams')).sort((a, b) => a.data.order - b.data.order);
 const students = new Set(teams.flatMap((team) => team.data.members)).size;
 
-// Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
+// Submeter quando a plataforma (HotCRP) abrir; até lá, a chamada de trabalhos
 const primary = site.links.submit
 	? { href: site.links.submit, label: tr('cta.submit') }
 	: { href: localizePath('cfp', lang), label: tr('cta.cfp') };

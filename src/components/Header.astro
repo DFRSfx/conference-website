@@ -13,7 +13,7 @@ const { lang, routeKey } = Astro.props;
 const tr = t(lang);
 const current = (key: RouteKey) => (key === routeKey ? 'page' : undefined);
 
-// Submeter quando a plataforma (EasyChair) abrir; até lá, a chamada de trabalhos
+// Submeter quando a plataforma (HotCRP) abrir; até lá, a chamada de trabalhos
 const cta = site.links.submit
 	? { href: site.links.submit, label: tr('cta.submit') }
 	: routeKey === 'cfp'

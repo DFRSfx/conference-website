@@ -9,8 +9,8 @@ const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const next = (await getDates()).find((d) => d.status === 'next');
 const copy = {
-	pt: { platform: 'Submissões no EasyChair (previsto). A ligação é publicada quando abrir.' },
-	en: { platform: 'Submissions on EasyChair (planned). The link is posted once it opens.' },
+	pt: { platform: 'Submissões no HotCRP (previsto). A ligação é publicada quando abrir.' },
+	en: { platform: 'Submissions on HotCRP (planned). The link is posted once it opens.' },
 }[lang];
 ---
 
