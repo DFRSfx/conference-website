@@ -114,11 +114,11 @@ const jsonLd = {
 			<Picture
 				src={heroPhoto.src}
 				alt={heroPhoto.alt[lang]}
-				formats={['webp']}
-				widths={[480, 768, 1200, 2000]}
-				width={2000}
-				height={3020}
-				sizes="(max-width: 48rem) 100vw, 100vw"
+				formats={['avif', 'webp']}
+				widths={[480, 768, 1280]}
+				width={1280}
+				height={720}
+				sizes="100vw"
 				loading="eager"
 				fetchpriority="high"
 			/>
@@ -183,7 +183,7 @@ const jsonLd = {
 			<Picture
 				src={placePhoto.src}
 				alt={placePhoto.alt[lang]}
-				formats={['webp']}
+				formats={['avif', 'webp']}
 				widths={[480, 768, 1200, 2000]}
 				width={2000}
 				height={1100}

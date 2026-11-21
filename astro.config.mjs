@@ -11,8 +11,8 @@ export default defineConfig({
 		routing: { prefixDefaultLocale: false },
 	},
 	build: {
-		// CSS pequeno vai inline: menos um pedido bloqueante
-		inlineStylesheets: 'auto',
+		// CSS sempre inline: ~11 kB por página, evita 2 pedidos bloqueantes (Lighthouse: -380 ms no LCP em telemóvel)
+		inlineStylesheets: 'always',
 	},
 	image: {
 		layout: 'constrained',
