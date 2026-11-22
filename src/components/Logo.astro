@@ -1,5 +1,9 @@
 ---
 // Logótipo completo ISCCT (globo + tipografia oficial)
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/logos/logo-white.png';
+import logoDark from '../assets/logos/logo-dark.png';
+
 interface Props {
 	size?: number;
 	height?: number;
@@ -7,8 +11,9 @@ interface Props {
 }
 
 const { size, height = size ?? 40, onDark = false } = Astro.props;
-const src = onDark ? '/logos/logo-white.png' : '/logos/logo-dark.png';
-const width = Math.round(height * (492 / 154));
+const src = onDark ? logoWhite : logoDark;
+const width = Math.round(height * (src.width / src.height));
 ---
 
-<img class="logo" src={src} alt="ISCCT 2026" width={width} height={height} decoding="async" />
+<!-- WebP a 1x e 2x do tamanho mostrado: o PNG original (492×154, ~45 kB) ia inteiro para todas as páginas -->
+<Image class="logo" src={src} alt="ISCCT 2026" width={width} height={height} format="webp" layout="fixed" loading="eager" decoding="async" />
