@@ -63,6 +63,10 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 		title: { pt: 'Local', en: 'Venue' },
 		description: { pt: 'Auditório do ISLA Gaia, Vila Nova de Gaia.', en: 'ISLA Gaia auditorium, Vila Nova de Gaia.' },
 	},
+	accessibility: {
+		title: { pt: 'Declaração de acessibilidade', en: 'Accessibility statement' },
+		description: { pt: 'Conformidade do site da ISCCT2026 com as WCAG 2.2 nível AA, barreiras conhecidas e como reportar problemas.', en: 'How the ISCCT2026 website conforms to WCAG 2.2 level AA, known barriers and how to report problems.' },
+	},
 	faq: {
 		title: { pt: 'Perguntas frequentes', en: 'Frequently asked questions' },
 		description: { pt: 'Respostas curtas sobre a ISCCT2026: quem pode submeter, prazos, local e o que ainda falta anunciar.', en: 'Short answers about ISCCT2026: who can submit, deadlines, venue and what is still to be announced.' },

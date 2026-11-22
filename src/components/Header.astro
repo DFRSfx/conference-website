@@ -265,7 +265,7 @@ const richMenus = {
 																{col.items.map((item) => (
 																	<li>
 																		<a href={localizePath(item.key, lang)} class="mega-link" aria-current={current(item.key)}>
-																			<div class="icon-box">
+																			<div class="icon-box" aria-hidden="true">
 																				{item.icon === 'book' && (
 																					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
 																				)}
@@ -322,7 +322,7 @@ const richMenus = {
 		<div class="actions">
 			<!-- Seletor de Idioma: Pílula minimalista coordenada com o botão de ação -->
 			<details class="lang-dropdown" name="lang-dropdown">
-				<summary class="lang-btn" aria-label="Select language">
+				<summary class="lang-btn" aria-label={`${lang.toUpperCase()}, ${lang === 'pt' ? 'escolher língua' : 'select language'}`}>
 					<img
 						src={`https://portalcientifico.islagaia.pt/logo/flags/${lang}.svg`}
 						alt=""
