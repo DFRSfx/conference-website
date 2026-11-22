@@ -20,6 +20,7 @@ export const routes = {
 	venue: { pt: 'local', en: 'venue' },
 	contact: { pt: 'contactos', en: 'contact' },
 	faq: { pt: 'perguntas-frequentes', en: 'faq' },
+	accessibility: { pt: 'acessibilidade', en: 'accessibility' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

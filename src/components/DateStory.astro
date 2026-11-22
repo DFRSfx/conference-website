@@ -123,7 +123,6 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 										style={`--pos: ${p}%; --len: ${range}%; --i: ${i}; ${stepVars(i)}`}
 										aria-current={d.status === 'next' ? 'step' : undefined}
 										tabindex="0"
-										role="article"
 										aria-label={`${short(d.data.date)}: ${d.data.label[lang]}`}
 										data-step={i}
 									>
@@ -859,7 +858,7 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 			}
 
 			.hint svg {
-				animation: nudge 1600ms var(--ease-in-out) infinite alternate;
+				animation: nudge 1600ms var(--ease-in-out) 3 alternate;
 			}
 		}
 	}

@@ -1,0 +1,449 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import FactRow, { type Fact } from '../FactRow.astro';
+import { accessibility as a11y, criteria, fixedIssues, knownIssues, type Status } from '../../config/accessibility';
+import { site } from '../../config/site';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import { formatDate, t } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const tr = t(lang);
+const evaluated = formatDate(new Date(a11y.evaluated), lang);
+const count = (s: Status) => criteria.filter((c) => c.status === s).length;
+const contact = a11y.contactEmail;
+
+const copy = {
+	pt: {
+		lead: `A organização da ${site.name} quer que este site possa ser usado por todas as pessoas. Esta declaração diz em que medida o site cumpre as normas de acessibilidade e o que ainda falta corrigir.`,
+		standard: 'Norma',
+		status: 'Estado',
+		statusValue: { full: 'Totalmente conforme', partial: 'Parcialmente conforme', none: 'Não conforme' }[a11y.conformance],
+		statusText: 'Uma barreira conhecida, descrita abaixo.',
+		date: 'Data da avaliação',
+		scopeTitle: 'Âmbito',
+		scope: `Todas as páginas do site ${site.name}, em português e em inglês. Ficam fora do âmbito a plataforma de submissão HotCRP, que é de terceiros, os modelos de artigo em Word e os sites externos para onde há ligações.`,
+		standardsTitle: 'Normas de referência',
+		standards: 'A avaliação segue as WCAG 2.2, níveis A e AA, do W3C. Os requisitos para a web da norma europeia EN 301 549 (v3.2.1, secção 9) correspondem às WCAG 2.1 nível AA, e os da Section 508 (EUA) às WCAG 2.0 nível AA; as WCAG 2.2 nível AA incluem ambos.',
+		knownTitle: 'Conteúdo não acessível',
+		knownFix: 'Correção prevista',
+		knownNone: 'Não são conhecidas barreiras de acessibilidade no âmbito desta declaração. Se encontrar alguma, diga-nos.',
+		fixedTitle: 'Problemas já corrigidos',
+		tableTitle: 'Resultados por critério',
+		tableNote: 'Os nomes dos critérios estão na versão original em inglês, como nas WCAG.',
+		summary: (p: number, f: number, na: number) => `${p} cumpridos, ${f} não cumpridos, ${na} não aplicáveis, num total de ${criteria.length} critérios de nível A e AA.`,
+		filterLabel: 'Mostrar',
+		filters: { all: 'Todos', pass: 'Cumpridos', fail: 'Não cumpridos', na: 'Não aplicáveis' },
+		cols: ['Critério', 'Nível', 'Resultado', 'Observações'],
+		results: { pass: 'Cumpre', fail: 'Não cumpre', na: 'Não aplicável' },
+		methodTitle: 'Como foi avaliado',
+		method: [
+			'Autoavaliação pela organização, a 22 de novembro de 2026.',
+			'Verificação da estrutura de todas as 33 páginas: língua, título, hierarquia de títulos, texto alternativo, nomes de ligações e botões, identificadores únicos, regiões e ligação para saltar o menu.',
+			'Medição do contraste de cor e da área dos alvos de toque nas páginas-modelo, em ecrã de computador.',
+			'Adaptação a 320 px de largura (zoom de 400 %) e aumento do espaçamento de texto.',
+			'Navegação por teclado no cabeçalho e nos menus, e revisão do código das animações, do foco e da preferência de movimento reduzido.',
+			'Auditoria automática com o Lighthouse 12.6 (motor axe-core) nas 35 páginas: 100 em 100 em todas, depois das correções.',
+			'Leitura da árvore de acessibilidade do browser, que é a informação que os leitores de ecrã recebem.',
+		],
+		limitsTitle: 'Limites da avaliação',
+		limits: ['Não houve testes com leitores de ecrã (por exemplo VoiceOver ou NVDA).', 'Ferramentas automáticas detetam apenas parte dos problemas; os restantes critérios foram verificados manualmente.'],
+		userTesting: 'Testes com pessoas com deficiência',
+		userTestingValue: a11y.userTesting === null ? null : a11y.userTesting ? 'Sim' : 'Não foram feitos',
+		evaluatedBy: 'Avaliado por',
+		feedbackTitle: 'Reportar um problema',
+		feedback: 'Se encontrar uma barreira neste site ou precisar da informação noutro formato, contacte a organização.',
+		email: 'Email',
+		response: 'Prazo de resposta',
+		responseValue: a11y.responseDays ? `${a11y.responseDays} dias úteis` : null,
+	},
+	en: {
+		lead: `The ${site.name} organisers want this website to be usable by everyone. This statement explains how far the site meets accessibility standards and what is still to be fixed.`,
+		standard: 'Standard',
+		status: 'Status',
+		statusValue: { full: 'Fully conformant', partial: 'Partially conformant', none: 'Not conformant' }[a11y.conformance],
+		statusText: 'One known barrier, described below.',
+		date: 'Evaluation date',
+		scopeTitle: 'Scope',
+		scope: `Every page of the ${site.name} website, in Portuguese and English. Out of scope: the HotCRP submission platform, which is run by a third party, the Word paper templates and external websites linked from the site.`,
+		standardsTitle: 'Reference standards',
+		standards: 'The evaluation follows W3C WCAG 2.2, levels A and AA. The web requirements of the European standard EN 301 549 (v3.2.1, clause 9) match WCAG 2.1 level AA, and those of Section 508 (US) match WCAG 2.0 level AA; WCAG 2.2 level AA includes both.',
+		knownTitle: 'Non-accessible content',
+		knownFix: 'Planned fix',
+		knownNone: 'No accessibility barriers are known within the scope of this statement. If you find one, please tell us.',
+		fixedTitle: 'Issues already fixed',
+		tableTitle: 'Results by criterion',
+		tableNote: '',
+		summary: (p: number, f: number, na: number) => `${p} met, ${f} not met, ${na} not applicable, out of ${criteria.length} level A and AA criteria.`,
+		filterLabel: 'Show',
+		filters: { all: 'All', pass: 'Met', fail: 'Not met', na: 'Not applicable' },
+		cols: ['Criterion', 'Level', 'Result', 'Notes'],
+		results: { pass: 'Meets', fail: 'Does not meet', na: 'Not applicable' },
+		methodTitle: 'How it was evaluated',
+		method: [
+			'Self-evaluation by the organisers, on 22 November 2026.',
+			'Structure check of all 33 pages: language, title, heading hierarchy, alternative text, link and button names, unique identifiers, landmarks and the skip link.',
+			'Colour contrast and touch target size measured on the template pages, on a desktop screen.',
+			'Reflow at 320 px wide (400% zoom) and increased text spacing.',
+			'Keyboard navigation of the header and menus, and code review of animations, focus and the reduced-motion preference.',
+			'Automated audit with Lighthouse 12.6 (axe-core engine) on all 35 pages: 100 out of 100 on every page after the fixes.',
+			'Review of the browser accessibility tree, which is what screen readers receive.',
+		],
+		limitsTitle: 'Limits of the evaluation',
+		limits: ['No testing with screen readers (such as VoiceOver or NVDA) was done.', 'Automated tools only detect some issues; the remaining criteria were checked manually.'],
+		userTesting: 'Testing with disabled people',
+		userTestingValue: a11y.userTesting === null ? null : a11y.userTesting ? 'Yes' : 'Not done',
+		evaluatedBy: 'Evaluated by',
+		feedbackTitle: 'Report a problem',
+		feedback: 'If you find a barrier on this site or need information in another format, contact the organisers.',
+		email: 'Email',
+		response: 'Response time',
+		responseValue: a11y.responseDays ? `${a11y.responseDays} working days` : null,
+	},
+}[lang];
+
+const facts: Fact[] = [
+	{ label: copy.standard, title: `${a11y.standard} ${a11y.level}` },
+	{ label: copy.status, title: copy.statusValue, text: a11y.conformance === 'partial' ? copy.statusText : undefined, key: true },
+	{ label: copy.date, title: evaluated },
+];
+---
+
+<PageLayout routeKey="accessibility" lead={copy.lead}>
+	<FactRow facts={facts} />
+
+	<div class="cols">
+		<section aria-labelledby="scope-h">
+			<h2 id="scope-h">{copy.scopeTitle}</h2>
+			<p>{copy.scope}</p>
+		</section>
+		<section aria-labelledby="std-h">
+			<h2 id="std-h">{copy.standardsTitle}</h2>
+			<p>{copy.standards}</p>
+		</section>
+	</div>
+
+	<section class="block" aria-labelledby="known-h">
+		<h2 id="known-h">{copy.knownTitle}</h2>
+		{knownIssues.length === 0 && <p>{copy.knownNone}</p>}
+		<ul role="list" class="issues" hidden={knownIssues.length === 0}>
+			{
+				knownIssues.map((i) => (
+					<li class="issue fail">
+						<span class="crit">{i.criterion}</span>
+						<div>
+							<p>{i.text[lang]}</p>
+							<p class="muted">
+								{copy.knownFix}: {i.fix[lang]}
+							</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="block" aria-labelledby="fixed-h">
+		<h2 id="fixed-h">{copy.fixedTitle}</h2>
+		<ul role="list" class="issues">
+			{
+				fixedIssues.map((i) => (
+					<li class="issue">
+						<span class="crit">{i.criterion}</span>
+						<p>{i.text[lang]}</p>
+						<time datetime={i.when} class="muted">{formatDate(new Date(i.when), lang, { day: 'numeric', month: 'short' })}</time>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="block" aria-labelledby="table-h">
+		<h2 id="table-h">{copy.tableTitle}</h2>
+		<p class="muted">{copy.summary(count('pass'), count('fail'), count('na'))} {copy.tableNote}</p>
+		<fieldset class="filters" hidden>
+			<legend>{copy.filterLabel}</legend>
+			{
+				(['all', 'pass', 'fail', 'na'] as const).map((f) => (
+					<label>
+						<input type="radio" name="a11y-filter" value={f} checked={f === 'all'} />
+						{copy.filters[f]}
+					</label>
+				))
+			}
+		</fieldset>
+		<div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+			<table>
+				<thead>
+					<tr>{copy.cols.map((c) => <th scope="col">{c}</th>)}</tr>
+				</thead>
+				<tbody>
+					{
+						criteria.map((c) => (
+							<tr data-status={c.status}>
+								<th scope="row">
+									<span class="crit-id">{c.id}</span> <span lang="en">{c.name}</span>
+								</th>
+								<td>{c.level}</td>
+								<td>
+									<span class:list={['result', c.status]}>{copy.results[c.status]}</span>
+								</td>
+								<td class="note">{c.note?.[lang]}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<div class="cols block">
+		<section aria-labelledby="method-h">
+			<h2 id="method-h">{copy.methodTitle}</h2>
+			<ul class="list">
+				{copy.method.map((m) => <li>{m}</li>)}
+			</ul>
+			<h3>{copy.limitsTitle}</h3>
+			<ul class="list">
+				{copy.limits.map((m) => <li>{m}</li>)}
+			</ul>
+			<dl class="meta">
+				<div>
+					<dt>{copy.evaluatedBy}</dt>
+					<dd>{a11y.evaluatedBy ? a11y.evaluatedBy[lang] : <span class="badge badge--tentative">{tr('tba')}</span>}</dd>
+				</div>
+				<div>
+					<dt>{copy.userTesting}</dt>
+					<dd>{copy.userTestingValue ?? <span class="badge badge--tentative">{tr('tba')}</span>}</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="feedback" aria-labelledby="fb-h">
+			<h2 id="fb-h">{copy.feedbackTitle}</h2>
+			<p>{copy.feedback}</p>
+			<dl class="meta">
+				<div>
+					<dt>{copy.email}</dt>
+					<dd>{contact ? <a href={`mailto:${contact}`}>{contact}</a> : <span class="badge badge--tentative">{tr('tba')}</span>}</dd>
+				</div>
+				<div>
+					<dt>{copy.response}</dt>
+					<dd>{copy.responseValue ?? <span class="badge badge--tentative">{tr('tba')}</span>}</dd>
+				</div>
+			</dl>
+			<p><a href={localizePath('contact', lang)}>{tr('footer.contact')}</a></p>
+		</section>
+	</div>
+</PageLayout>
+
+<script is:inline>
+	// Filtro da tabela: sem JS a tabela aparece completa e o filtro fica escondido
+	(() => {
+		const set = document.querySelector('.filters');
+		if (!set) return;
+		set.hidden = false;
+		const rows = document.querySelectorAll('tr[data-status]');
+		set.addEventListener('change', (e) => {
+			const v = e.target.value;
+			rows.forEach((r) => (r.hidden = v !== 'all' && r.dataset.status !== v));
+		});
+	})();
+</script>
+
+<style>
+	h2 {
+		font-size: var(--fs-2);
+		margin-block-end: var(--s-3);
+	}
+
+	h3 {
+		margin-block: var(--s-5) var(--s-2);
+		font-size: var(--fs-1);
+	}
+
+	p {
+		max-width: var(--measure);
+	}
+
+	.block {
+		margin-block-start: var(--s-8);
+	}
+
+	.cols {
+		display: grid;
+		gap: var(--s-6) var(--s-8);
+		margin-block-start: var(--s-7);
+	}
+
+	@media (min-width: 56rem) {
+		.cols {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+
+	.issues {
+		list-style: none;
+		padding: 0;
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.issue {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+		gap: var(--s-2) var(--s-4);
+		align-items: baseline;
+		padding-block: var(--s-3);
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.issue.fail {
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+	}
+
+	.issue p + p {
+		margin-block-start: var(--s-1);
+	}
+
+	.crit,
+	.crit-id {
+		font-family: var(--font-meta);
+		font-variant-numeric: tabular-nums;
+		color: var(--c-text-muted);
+	}
+
+	.issue time {
+		font-size: var(--fs--1);
+		white-space: nowrap;
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s-2);
+		margin-block: var(--s-4);
+		padding: 0;
+		border: 0;
+	}
+
+	.filters legend {
+		float: left;
+		margin-inline-end: var(--s-2);
+		font-weight: 500;
+	}
+
+	.filters label {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-2);
+		min-height: 2.75rem;
+		padding-inline: var(--s-4);
+		border: 1px solid var(--c-border);
+		border-radius: 999px;
+		cursor: pointer;
+	}
+
+	.filters label:has(input:checked) {
+		border-color: var(--c-primary);
+		background: var(--c-primary-soft);
+		color: var(--c-primary);
+	}
+
+	.filters label:has(input:focus-visible) {
+		outline: 2px solid var(--c-focus);
+		outline-offset: 2px;
+	}
+
+	.filters input {
+		accent-color: var(--c-primary);
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--fs--1);
+	}
+
+	th,
+	td {
+		padding: var(--s-3);
+		text-align: start;
+		vertical-align: top;
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	thead th {
+		font-family: var(--font-meta);
+		font-weight: 500;
+		color: var(--c-text-muted);
+	}
+
+	tbody th {
+		font-weight: 500;
+		min-width: 14rem;
+	}
+
+	.result {
+		display: inline-block;
+		padding: 0.1rem var(--s-2);
+		border-radius: var(--radius-sm);
+		white-space: nowrap;
+		font-weight: 500;
+	}
+
+	.result.pass {
+		background: #e6f4ea;
+		color: #1d6b34;
+	}
+
+	.result.fail {
+		background: #fdecea;
+		color: #a3261b;
+	}
+
+	.result.na {
+		background: var(--c-surface);
+		color: var(--c-text-muted);
+	}
+
+	.note {
+		min-width: 16rem;
+		color: var(--c-text-muted);
+	}
+
+	.list {
+		padding-inline-start: 1.2em;
+	}
+
+	.list li + li {
+		margin-block-start: var(--s-2);
+	}
+
+	.meta {
+		display: grid;
+		gap: var(--s-3);
+		margin-block-start: var(--s-5);
+	}
+
+	.meta dt {
+		font-family: var(--font-meta);
+		font-size: var(--fs--1);
+		color: var(--c-text-muted);
+	}
+
+	.meta dd {
+		margin: 0;
+		font-weight: 500;
+	}
+
+	.feedback {
+		align-self: start;
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+	}
+
+	.feedback > * + * {
+		margin-block-start: var(--s-4);
+	}
+</style>
