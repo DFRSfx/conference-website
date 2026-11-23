@@ -277,6 +277,7 @@ const jsonLd = {
 <style>
 	/* ---------- Hero: o nome da conferência pousado sobre o Douro ---------- */
 	.hero {
+		--c-bg: var(--c-ink);
 		--c-text: #ffffff;
 		--c-text-strong: #ffffff;
 		--c-text-muted: #e4edf4;
@@ -385,6 +386,12 @@ const jsonLd = {
 
 	.hero .btn--secondary {
 		border-color: rgba(255, 255, 255, 0.75);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.hero .btn--secondary:hover {
+			border-color: #ffffff;
+		}
 	}
 
 	.facts {
