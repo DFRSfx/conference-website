@@ -26,19 +26,19 @@ const copy = {
 		langRuleText: 'Cada submissão inclui 2 versões com conteúdo idêntico (uma em português e outra em inglês).',
 		refRule: 'Referências e IA',
 		refRuleTitle: 'Norma APA 7 · Declaração IA',
-		refRuleText: 'Citações segundo APA 7. Declaração de utilização de ferramentas de IA obrigatória (incluída no template V3).',
+		refRuleText: 'Estilo de citação APA 7 (lista de referências em Times New Roman 10, espaçamento 1,5). Declaração de uso de IA obrigatória (incluída no template V5).',
 		platform: 'Plataforma',
 		platformTitle: site.links.submit ? 'HotCRP' : 'iscct.islagaia.net',
 		platformText: site.links.submit ? 'Submissões abertas.' : 'Submissões eletrónicas através do portal da conferência. Ligação direta disponibilizada na abertura.',
 		deadline: 'Prazo',
 		deadlineText: 'A data ainda pode mudar.',
 		dates: 'Datas importantes',
-		templatesTitle: 'Modelos de Artigo (Templates V3)',
-		templatesDesc: 'Descarrega o modelo oficial em formato Word (.docx) para preparar a tua submissão. Cada trabalho inclui obrigatoriamente a versão em português e em inglês:',
+		templatesTitle: 'Modelos de Artigo (Templates V5)',
+		templatesDesc: 'Descarrega o modelo oficial em formato Word (.docx) para preparar a tua submissão (versões PT e EN). Antes de submeter, substitui as instruções e remove os elementos de exemplo não utilizados; a primeira submissão para revisão tem de ser anonimizada (incluindo metadados do ficheiro) e a versão camera-ready inclui os nomes dos autores.',
 		templatePtTitle: 'Modelo em Português (PT)',
-		templatePtDesc: 'Template oficial com estrutura, normas APA 7 e declaração de uso de IA em português.',
+		templatePtDesc: 'Template oficial V5 com estrutura, exemplos (tabela, figura, equação), normas APA 7 e declaração de uso de IA em português.',
 		templateEnTitle: 'Template em Inglês (EN)',
-		templateEnDesc: 'Official template with structure, APA 7 referencing and AI-use declaration in English.',
+		templateEnDesc: 'Official V5 template with structure, examples (table, figure, equation), APA 7 referencing and AI-use declaration in English.',
 		downloadPt: 'Descarregar Modelo (PT)',
 		downloadEn: 'Download Template (EN)',
 		status: (n: number) => (n === 1 ? '1 ponto ainda por definir' : `${n} pontos ainda por definir`),
@@ -60,19 +60,19 @@ const copy = {
 		langRuleText: 'Each submission includes 2 versions with identical content (one in Portuguese and one in English).',
 		refRule: 'References & AI',
 		refRuleTitle: 'APA 7 Style · AI Declaration',
-		refRuleText: 'Citations in APA 7 style. AI-tool usage declaration is mandatory (included in V3 template).',
+		refRuleText: 'APA 7 citation style (reference list in Times New Roman 10, 1.5 spacing). AI-tool usage declaration is mandatory (included in the V5 template).',
 		platform: 'Platform',
 		platformTitle: site.links.submit ? 'HotCRP' : 'iscct.islagaia.net',
 		platformText: site.links.submit ? 'Submissions open.' : 'Electronic submissions via conference portal. Direct platform link posted upon opening.',
 		deadline: 'Deadline',
 		deadlineText: 'The date may still change.',
 		dates: 'Important dates',
-		templatesTitle: 'Paper Templates (V3)',
-		templatesDesc: 'Download the official Word (.docx) template to prepare your submission. Each submission must include both Portuguese and English versions:',
+		templatesTitle: 'Paper Templates (V5)',
+		templatesDesc: 'Download the official Word (.docx) template to prepare your submission (PT and EN versions). Before submitting, replace the instructions and remove any unused example elements; the initial submission for review must be anonymised (including file metadata) and the camera-ready version includes the author names.',
 		templatePtTitle: 'Portuguese Template (PT)',
-		templatePtDesc: 'Official template with structure, APA 7 referencing and AI-use declaration in Portuguese.',
+		templatePtDesc: 'Official V5 template with structure, examples (table, figure, equation), APA 7 referencing and AI-use declaration in Portuguese.',
 		templateEnTitle: 'English Template (EN)',
-		templateEnDesc: 'Official template with structure, APA 7 referencing and AI-use declaration in English.',
+		templateEnDesc: 'Official V5 template with structure, examples (table, figure, equation), APA 7 referencing and AI-use declaration in English.',
 		downloadPt: 'Download Template (PT)',
 		downloadEn: 'Download Template (EN)',
 		status: (n: number) => (n === 1 ? '1 point still to be defined' : `${n} points still to be defined`),
@@ -131,14 +131,14 @@ const facts: Fact[] = [
 				<div class="template-content">
 					<div class="template-badge-row">
 						<span class="badge badge--lang">PT</span>
-						<span class="muted meta-doc">Word (.docx) · 73 KB</span>
+						<span class="muted meta-doc">Word (.docx) · 106 KB</span>
 					</div>
 					<h3>{copy.templatePtTitle}</h3>
 					<p class="muted">{copy.templatePtDesc}</p>
 					<a
 						class="btn btn--primary download-btn"
-						href="/documentos/ISLA_Student_Conference_Paper_Template_v3_PT.docx"
-						download="ISLA_Student_Conference_Paper_Template_v3_PT.docx"
+						href="/documentos/ISLA_Student_Conference_Paper_Template_v5_PT.docx"
+						download="ISLA_Student_Conference_Paper_Template_v5_PT.docx"
 					>
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -163,14 +163,14 @@ const facts: Fact[] = [
 				<div class="template-content">
 					<div class="template-badge-row">
 						<span class="badge badge--lang">EN</span>
-						<span class="muted meta-doc">Word (.docx) · 73 KB</span>
+						<span class="muted meta-doc">Word (.docx) · 106 KB</span>
 					</div>
 					<h3>{copy.templateEnTitle}</h3>
 					<p class="muted">{copy.templateEnDesc}</p>
 					<a
 						class="btn btn--primary download-btn"
-						href="/documentos/ISLA_Student_Conference_Paper_Template_v3_EN.docx"
-						download="ISLA_Student_Conference_Paper_Template_v3_EN.docx"
+						href="/documentos/ISLA_Student_Conference_Paper_Template_v5_EN.docx"
+						download="ISLA_Student_Conference_Paper_Template_v5_EN.docx"
 					>
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
