@@ -19,8 +19,8 @@ export const site = {
 		en: 'Computer Science: Computing and Technology',
 	},
 	organizer: {
-		pt: 'Comissão organizadora de estudantes do Mestrado em Engenharia Informática do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação',
-		en: 'Student organising committee of the MSc in Computer Engineering at ISLA Gaia, as part of the Research Methodologies course',
+		pt: 'Comissão organizadora de estudantes dos Mestrados em Engenharia Informática e em Engenharia de Tecnologias e Sistemas Web do ISLA Gaia, no âmbito da unidade curricular de Metodologias de Investigação',
+		en: 'Student organising committee of the MSc programmes in Computer Engineering and Web Technologies and Systems Engineering at ISLA Gaia, as part of the Research Methodologies course',
 	},
 	host: { name: 'ISLA Gaia', url: 'https://www.islagaia.pt' },
 	coHost: null as { name: string; url: string } | null,
