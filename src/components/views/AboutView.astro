@@ -5,10 +5,9 @@ import ProcessSteps from '../ProcessSteps.astro';
 import { site } from '../../config/site';
 import { getPage } from '../../lib/content';
 import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
-import { formatDate, t } from '../../i18n/ui';
+import { formatDate } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
-const tr = t(lang);
 const { lead } = await getPage('about', lang);
 const teams = await getCollection('teams');
 const students = new Set(teams.flatMap((team) => team.data.members)).size;
@@ -37,7 +36,7 @@ const copy = {
 		students: 'estudantes',
 		orgMore: 'Ver as comissões',
 		langTitle: 'Línguas',
-		langText: 'A política de línguas da conferência (português e inglês) ainda está em discussão e será anunciada aqui.',
+		langText: 'A conferência é bilingue: decorre em português e em inglês.',
 	},
 	en: {
 		statement: 'ISCCT2026 is an academic conference with submission and review of scientific papers and presentations in sessions. It is organised by the students themselves.',
@@ -61,7 +60,7 @@ const copy = {
 		students: 'students',
 		orgMore: 'See the committees',
 		langTitle: 'Languages',
-		langText: 'The conference language policy (Portuguese and English) is still under discussion and will be announced here.',
+		langText: 'The conference is bilingual: it runs in both Portuguese and English.',
 	},
 }[lang];
 ---
@@ -111,7 +110,7 @@ const copy = {
 	<ProcessSteps lang={lang} horizontal />
 
 	<aside class="langs" data-reveal>
-		<h2>{copy.langTitle} <span class="badge badge--tentative">{tr('tba')}</span></h2>
+		<h2>{copy.langTitle}</h2>
 		<p>{copy.langText}</p>
 	</aside>
 </PageLayout>
@@ -250,7 +249,7 @@ const copy = {
 
 	.langs {
 		padding: var(--s-5) var(--s-6);
-		border: 1px dashed var(--c-rule-strong);
+		border: 1px solid var(--c-rule-strong);
 		border-radius: var(--radius);
 	}
 
