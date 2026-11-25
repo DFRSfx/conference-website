@@ -1,1 +1,119 @@
-[]
+[
+	{
+		"id": "ai-and-data",
+		"order": 1,
+		"dimension": {
+			"pt": "Inteligência Artificial e Dados (IA e Dados)",
+			"en": "Artificial Intelligence and Data (AI and Data)"
+		},
+		"intro": {
+			"pt": "Utilização da inteligência artificial para permitir que os computadores aprendam, raciocinem e analisem informações.",
+			"en": "Using artificial intelligence to make computers learn, think, and analyze information."
+		},
+		"items": [
+			{ "pt": "ChatGPT", "en": "ChatGPT" },
+			{ "pt": "Análise de dados", "en": "Data analysis" }
+		]
+	},
+	{
+		"id": "software-information-systems",
+		"order": 2,
+		"dimension": {
+			"pt": "Software e Sistemas de Informação",
+			"en": "Software and Information Systems"
+		},
+		"intro": {
+			"pt": "Criação e gestão de programas informáticos e sistemas que ajudam pessoas e empresas a realizar as suas atividades.",
+			"en": "Creating and managing computer programs that help people and businesses work."
+		},
+		"items": [
+			{ "pt": "Software bancário", "en": "Banking systems" },
+			{ "pt": "Sistemas de gestão escolar", "en": "School management systems" }
+		]
+	},
+	{
+		"id": "web-and-mobile",
+		"order": 3,
+		"dimension": {
+			"pt": "Tecnologias Web e Mobile",
+			"en": "Web and Mobile"
+		},
+		"intro": {
+			"pt": "Desenvolvimento de websites e aplicações móveis para comunicação e acesso a serviços online.",
+			"en": "Developing websites and mobile applications for communication and online services."
+		},
+		"items": [
+			{ "pt": "Websites", "en": "Websites" },
+			{ "pt": "Instagram", "en": "Instagram" },
+			{ "pt": "Aplicações móveis", "en": "Mobile apps" }
+		]
+	},
+	{
+		"id": "networks-and-cloud",
+		"order": 4,
+		"dimension": {
+			"pt": "Redes e Computação em Nuvem",
+			"en": "Networks and Cloud"
+		},
+		"intro": {
+			"pt": "Ligação de computadores e dispositivos para partilhar informações e armazenar dados online.",
+			"en": "Connecting computers and devices to share information and store data online."
+		},
+		"items": [
+			{ "pt": "Wi-Fi", "en": "Wi-Fi" },
+			{ "pt": "Google Drive", "en": "Google Drive" },
+			{ "pt": "Armazenamento na nuvem", "en": "Cloud storage" }
+		]
+	},
+	{
+		"id": "cybersecurity",
+		"order": 5,
+		"dimension": {
+			"pt": "Cibersegurança",
+			"en": "Cybersecurity"
+		},
+		"intro": {
+			"pt": "Proteção de computadores, redes e informações pessoais contra hackers e ciberataques.",
+			"en": "Protecting computers, networks, and personal information against hackers and cyberattacks."
+		},
+		"items": [
+			{ "pt": "Palavras-passe", "en": "Passwords" },
+			{ "pt": "Antivírus", "en": "Antivirus" },
+			{ "pt": "Proteção de dados", "en": "Data protection" }
+		]
+	},
+	{
+		"id": "iot",
+		"order": 6,
+		"dimension": {
+			"pt": "Internet das Coisas (IoT)",
+			"en": "Internet of Things (IoT)"
+		},
+		"intro": {
+			"pt": "Ligação de dispositivos físicos à Internet, permitindo-lhes recolher e trocar informações.",
+			"en": "Connecting physical devices to the internet so they can collect and exchange information."
+		},
+		"items": [
+			{ "pt": "Relógios inteligentes", "en": "Smartwatches" },
+			{ "pt": "Televisões inteligentes", "en": "Smart TVs" },
+			{ "pt": "Casas inteligentes", "en": "Smart homes" }
+		]
+	},
+	{
+		"id": "digital-transformation-ethics",
+		"order": 7,
+		"dimension": {
+			"pt": "Transformação Digital e Ética",
+			"en": "Digital Transformation and Ethics"
+		},
+		"intro": {
+			"pt": "Utilização das tecnologias digitais para melhorar as empresas e o quotidiano, respeitando a privacidade e os princípios de utilização responsável da tecnologia.",
+			"en": "Using digital technology to improve businesses and daily life while respecting privacy and responsible technology use."
+		},
+		"items": [
+			{ "pt": "Ensino online", "en": "Online education" },
+			{ "pt": "Banca digital", "en": "Digital banking" },
+			{ "pt": "Proteção de dados pessoais", "en": "Data privacy" }
+		]
+	}
+]

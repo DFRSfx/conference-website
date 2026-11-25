@@ -20,6 +20,21 @@ const copy = {
 		focus: 'com foco em',
 		secondary: 'Áreas secundárias',
 		secondaryText: 'As áreas secundárias e os tópicos específicos serão definidos pelo Comité de Programa Científico e publicados nesta página.',
+		examples: 'Exemplos',
+		scopeTitle: 'Enquadramento da Conferência e Público-Alvo',
+		scopeParagraphs: [
+			'A International Students Conference on Computing and Technology é uma conferência académica dirigida aos estudantes da ISLA Gaia que frequentam cursos nas áreas da tecnologia e especializações relacionadas. Pretende proporcionar um ambiente académico onde os estudantes possam explorar os seus interesses, aprofundar os seus conhecimentos e contactar com diferentes áreas da computação e da tecnologia.',
+			'A conferência destina-se também a estudantes de diferentes áreas académicas, bem como a docentes, investigadores e profissionais interessados na computação e na tecnologia.',
+			'A conferência pretende explorar o papel da computação e da tecnologia no mundo atual, com enfoque nos desenvolvimentos tecnológicos, na inovação digital, na gestão da informação, nos sistemas inteligentes, na conectividade e nos desafios de uma sociedade cada vez mais digital. Procura destacar a importância da tecnologia na resolução de problemas reais, na melhoria do quotidiano e na construção do futuro.',
+		],
+		aimsTitle: 'Objetivos Gerais e Específicos',
+		aimsItems: [
+			'Incentivar atividades de investigação e o desenvolvimento de contributos científicos nas áreas da ciência da computação e das tecnologias de informação.',
+			'Explorar os desenvolvimentos recentes, as tecnologias emergentes e as abordagens inovadoras no domínio da computação.',
+			'Proporcionar um espaço académico para a apresentação e discussão de resultados de investigação originais, estudos experimentais e projetos tecnológicos.',
+			'Analisar os desafios atuais e as questões de investigação nas áreas da computação, das tecnologias digitais e dos sistemas de informação.',
+			'Incentivar o desenvolvimento de métodos, aplicações e soluções tecnológicas inovadoras para a resolução de problemas do mundo real.',
+		],
 		who: 'Equipa responsável',
 		deadline: 'Prazo de submissão',
 		cfp: 'Chamada de trabalhos',
@@ -30,6 +45,21 @@ const copy = {
 		focus: 'focused on',
 		secondary: 'Secondary areas',
 		secondaryText: 'Secondary areas and specific topics will be set by the Scientific Programme Committee and published on this page.',
+		examples: 'Examples',
+		scopeTitle: 'Conference Overview & Target Audience',
+		scopeParagraphs: [
+			'The International Students Conference on Computing and Technology is a student-oriented academic conference organized for students at ISLA Gaia who are pursuing studies in technology-related fields and specializations. It aims to create an academic environment where students can explore their interests, develop their knowledge, and engage with different aspects of computing and technology.',
+			'The conference is open to students from different academic backgrounds, as well as academic staff, researchers, and professionals interested in computing and technology.',
+			"The conference aims to explore the role of computing and technology in today's world, focusing on technological developments, digital innovation, information management, intelligent systems, connectivity, and the challenges of an increasingly digital society. It seeks to highlight the importance of technology in solving real-world problems, improving everyday life, and shaping the future.",
+		],
+		aimsTitle: 'Aims & Objectives',
+		aimsItems: [
+			'Encourage research activities and the development of scientific contributions in computer science and information technology.',
+			'Explore recent developments, emerging technologies, and innovative approaches in computing.',
+			'Provide an academic forum for presenting and discussing original research findings, experimental studies, and technological projects.',
+			'Examine contemporary challenges and research questions in computing, digital technologies, and information systems.',
+			'Encourage the development of innovative methods, applications, and technological solutions to real-world problems.',
+		],
 		who: 'Team in charge',
 		deadline: 'Submission deadline',
 		cfp: 'Call for papers',
@@ -54,11 +84,14 @@ const copy = {
 						<section class="topic" style={`--d:${i}`}>
 							<h3>{topic.data.dimension[lang]}</h3>
 							{topic.data.intro && <p class="muted">{topic.data.intro[lang]}</p>}
-							<ul role="list" class="chips">
-								{topic.data.items.map((item) => (
-									<li>{item[lang]}</li>
-								))}
-							</ul>
+							<div class="topic-examples">
+								<span class="eyebrow">{copy.examples}</span>
+								<ul role="list" class="chips">
+									{topic.data.items.map((item) => (
+										<li>{item[lang]}</li>
+									))}
+								</ul>
+							</div>
 						</section>
 					))}
 				</div>
@@ -86,6 +119,19 @@ const copy = {
 				</div>
 			)
 		}
+	</section>
+
+	<section class="scope-grid" aria-label={copy.scopeTitle} data-reveal>
+		<article class="scope-card">
+			<h2>{copy.scopeTitle}</h2>
+			{copy.scopeParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+		</article>
+		<article class="scope-card">
+			<h2>{copy.aimsTitle}</h2>
+			<ul class="aims-list">
+				{copy.aimsItems.map((item) => <li>{item}</li>)}
+			</ul>
+		</article>
 	</section>
 
 	<section class="strip" aria-label={copy.deadline} data-reveal>
@@ -233,6 +279,52 @@ const copy = {
 		border-radius: 1rem;
 		background: var(--c-surface);
 		font-size: var(--fs--1);
+	}
+
+	.topic-examples {
+		display: grid;
+		gap: var(--s-2);
+		margin-top: auto;
+		padding-block-start: var(--s-2);
+	}
+
+	.scope-grid {
+		display: grid;
+		gap: var(--s-5);
+		margin-block-start: var(--s-8);
+		grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+	}
+
+	.scope-card {
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+		display: grid;
+		align-content: start;
+		gap: var(--s-3);
+	}
+
+	.scope-card h2 {
+		font-size: var(--fs-2);
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--c-text-strong);
+	}
+
+	.scope-card p {
+		line-height: 1.65;
+	}
+
+	.aims-list {
+		margin: 0;
+		padding-inline-start: 1.25rem;
+		display: grid;
+		gap: var(--s-2);
+	}
+
+	.aims-list li {
+		line-height: 1.6;
 	}
 
 	.strip {
