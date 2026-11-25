@@ -39,6 +39,10 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 		title: { pt: 'Normas de submissão', en: 'Submission guidelines' },
 		description: { pt: 'Plataforma e normas de submissão da ISCCT2026.', en: 'ISCCT2026 submission platform and guidelines.' },
 	},
+	review: {
+		title: { pt: 'Normas de revisão', en: 'Reviewer guidelines' },
+		description: { pt: 'Critérios, responsabilidades, confidencialidade e procedimento da revisão por pares da ISCCT2026.', en: 'Peer-review criteria, responsibilities, confidentiality and procedure for ISCCT2026.' },
+	},
 	publications: {
 		title: { pt: 'Publicações', en: 'Publications' },
 		description: { pt: 'Publicação dos trabalhos aceites na ISCCT2026.', en: 'Publication of accepted ISCCT2026 papers.' },

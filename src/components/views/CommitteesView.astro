@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
-import { defaultLang, type Lang } from '../../i18n/routes';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import { site } from '../../config/site';
 import { initials } from '../../lib/content';
@@ -30,11 +30,13 @@ const copy = {
 		members: 'membros',
 		advice: 'O docente da unidade curricular presta aconselhamento científico e pedagógico; a organização executiva cabe aos estudantes.',
 		scientificTba: 'Os revisores que formam o Comité de Programa Científico serão anunciados. Não confundir com a equipa Programa Científico, acima, que organiza a chamada de trabalhos e a revisão.',
+		reviewLink: 'Consultar normas de revisão',
 	},
 	en: {
 		members: 'members',
 		advice: 'The course lecturer provides scientific and pedagogical advice; executive organisation is in the hands of the students.',
 		scientificTba: 'The reviewers who form the Scientific Programme Committee will be announced. Not to be confused with the Scientific Programme team above, which runs the call for papers and the review.',
+		reviewLink: 'Read reviewer guidelines',
 	},
 }[lang];
 
@@ -108,6 +110,9 @@ const letters = [...new Set(scientific.map((m) => letter(m.data.name)))];
 
 	<section aria-labelledby="scientific-h" class="block">
 		<h2 id="scientific-h">{groupLabels.scientific[lang]}</h2>
+		<p class="note">
+			<a href={localizePath('review', lang)}>{copy.reviewLink}</a>
+		</p>
 		{
 			scientific.length === 0 ? (
 				<div class="tba" data-reveal>

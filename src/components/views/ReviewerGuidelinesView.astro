@@ -1,0 +1,654 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { site } from '../../config/site';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+
+const content = {
+	pt: {
+		lead: 'Orientações, critérios de avaliação e boas práticas para os revisores do Comité de Programa Científico da ISCCT2026.',
+		copyBtn: 'Copiar normas',
+		copiedBtn: 'Normas copiadas!',
+		copyHint: 'Copia todo o conteúdo destas normas para a área de transferência.',
+		purpose: {
+			title: '1. Objetivo da Revisão',
+			text: 'O processo de revisão por pares tem como objetivo avaliar a qualidade, originalidade, contribuição científica e apresentação geral dos artigos de investigação submetidos. Espera-se que os revisores forneçam feedback justo, objetivo e construtivo para ajudar os autores a melhorar a sua investigação.',
+		},
+		responsibilities: {
+			title: '2. Responsabilidades do Revisor',
+			items: [
+				'Ler cuidadosamente o artigo de investigação atribuído antes de submeter uma avaliação.',
+				'Avaliar o artigo de forma independente e objetiva.',
+				'Manter a confidencialidade relativamente ao artigo submetido e ao seu conteúdo.',
+				'Fornecer feedback construtivo destacando tanto os pontos fortes como os pontos fracos.',
+				'Concluir a revisão dentro do prazo especificado.',
+				'Evitar opiniões pessoais, discriminação ou enviesamento durante a avaliação.',
+				'Não partilhar, distribuir nem discutir os artigos atribuídos com pessoas não autorizadas.',
+			],
+		},
+		doubleBlind: {
+			title: '3. Política de Revisão Duplamente Cega (Double-Blind)',
+			intro: 'A conferência segue um processo de revisão por pares duplamente cega.',
+			items: [
+				'Os revisores não devem tentar identificar os autores do artigo submetido.',
+				'Os revisores não devem divulgar a sua identidade aos autores.',
+				'As identidades dos autores e dos revisores devem permanecer confidenciais durante todo o processo de revisão.',
+				'Se um revisor reconhecer um autor ou identificar um potencial conflito de interesses, deve informar o Comité de Programa Científico.',
+			],
+		},
+		criteria: {
+			title: '4. Critérios de Avaliação',
+			intro: 'Os revisores devem avaliar cada artigo com base nos seguintes critérios:',
+			col1: 'Critério',
+			col2: 'O que avaliar',
+			rows: [
+				{ name: 'Originalidade e Inovação', desc: 'O artigo apresenta ideias, abordagens ou resultados originais?' },
+				{ name: 'Relevância', desc: 'A investigação é relevante para o tema ou área científica da conferência?' },
+				{ name: 'Objetivos de Investigação', desc: 'O problema de investigação, os objetivos e as questões de investigação estão claramente definidos?' },
+				{ name: 'Metodologia', desc: 'Os métodos de investigação são apropriados, explicados de forma clara e cientificamente justificados?' },
+				{ name: 'Resultados e Discussão', desc: 'Os resultados são apresentados de forma clara e analisados adequadamente?' },
+				{ name: 'Contribuição Científica', desc: 'O artigo contribui com conhecimento significativo para a sua área de investigação?' },
+				{ name: 'Estrutura e Organização', desc: 'O artigo está organizado de forma lógica e bem estruturado?' },
+				{ name: 'Referências e Citações', desc: 'As fontes académicas relevantes são citadas de forma apropriada?' },
+				{ name: 'Linguagem e Apresentação', desc: 'O artigo está escrito de forma clara e em linguagem académica adequada?' },
+			],
+		},
+		procedure: {
+			title: '5. Procedimento de Revisão',
+			items: [
+				'Iniciar sessão na plataforma de submissão/revisão da conferência utilizando as credenciais atribuídas.',
+				'Aceder aos artigos que lhe foram atribuídos.',
+				'Ler cada artigo cuidadosamente e avaliá-lo de acordo com os critérios fornecidos.',
+				'Preencher o formulário de avaliação para cada artigo atribuído.',
+				'Fornecer comentários específicos explicando os pontos fortes e as áreas que necessitam de melhoria.',
+				'Submeter a revisão através da plataforma da conferência antes do prazo limite.',
+				'Garantir que todos os artigos atribuídos foram revistos e submetidos com sucesso.',
+			],
+		},
+		recommendation: {
+			title: '6. Recomendação',
+			intro: 'Após avaliar o artigo, os revisores devem selecionar uma das seguintes recomendações:',
+			items: [
+				{ label: 'Aceitar', desc: 'O artigo cumpre os requisitos da conferência e demonstra qualidade científica suficiente.' },
+				{ label: 'Aceitar com Revisões Menores', desc: 'O artigo é adequado para aceitação, sujeito a pequenas correções ou melhorias.' },
+				{ label: 'Revisões Maiores Necessárias', desc: 'O artigo tem potencial, mas requer melhorias substanciais antes de poder ser considerado para aceitação.' },
+				{ label: 'Rejeitar', desc: 'O artigo não cumpre os padrões científicos ou académicos exigidos.' },
+			],
+			note: 'A decisão final de aceitação será tomada pelo Comité de Programa Científico com base nas revisões e nos requisitos da conferência.',
+		},
+		ethics: {
+			title: '7. Confidencialidade e Ética na Investigação',
+			items: [
+				'Não copiar, reproduzir nem utilizar material não publicado dos artigos atribuídos.',
+				'Não carregar manuscritos confidenciais em ferramentas de IA acessíveis publicamente ou plataformas externas.',
+				'Reportar suspeitas de plágio, fabricação de dados ou outras más condutas de investigação ao Comité de Programa Científico.',
+				'Declarar qualquer conflito de interesses pessoal, académico ou profissional.',
+				'Manter uma comunicação respeitosa e profissional ao fornecer feedback.',
+			],
+		},
+		feedback: {
+			title: '8. Orientações para Fornecer Feedback',
+			intro: 'As revisões devem ser construtivas, específicas e academicamente apropriadas.',
+			goodTitle: 'Boas práticas',
+			goodItems: [
+				'Identificar pontos fortes e pontos fracos específicos.',
+				'Explicar por que razão uma determinada secção necessita de melhoria.',
+				'Sugerir formas práticas de melhorar a investigação.',
+				'Focar-se no conteúdo científico e não nas características pessoais do autor.',
+				'Manter um tom respeitoso e profissional.',
+			],
+			avoidTitle: 'A evitar',
+			avoidItems: [
+				'Comentários vagos como "investigação fraca" ou "não é suficientemente bom".',
+				'Críticas pessoais ou linguagem desrespeitosa.',
+				'Afirmações sem fundamentação nem explicações.',
+				'Fazer recomendações baseadas em preferências pessoais em vez de mérito científico.',
+			],
+		},
+		instructions: {
+			title: '9. Instruções Importantes',
+			items: [
+				'Cada artigo atribuído deve receber uma revisão independente.',
+				'Os revisores devem submeter as suas avaliações antes do prazo anunciado.',
+				'Os revisores não devem comunicar diretamente com os autores relativamente aos artigos atribuídos.',
+				'Qualquer problema técnico com a plataforma de revisão deve ser reportado ao Comité de Programa Científico.',
+				'Para esclarecimentos sobre o processo de revisão, os revisores devem contactar o Comité de Programa Científico.',
+			],
+		},
+		helpTitle: 'Ligações úteis',
+		submission: 'Normas de submissão',
+		committees: 'Comissões',
+		mail: 'Contactar organização',
+	},
+	en: {
+		lead: 'Guidelines, evaluation criteria, and best practices for reviewers of the ISCCT2026 Scientific Programme Committee.',
+		copyBtn: 'Copy guidelines',
+		copiedBtn: 'Guidelines copied!',
+		copyHint: 'Copy the full text of these guidelines to your clipboard.',
+		purpose: {
+			title: '1. Purpose of the Review',
+			text: 'The purpose of the peer-review process is to evaluate the quality, originality, scientific contribution, and overall presentation of submitted research papers. Reviewers are expected to provide fair, objective, and constructive feedback to help authors improve their research.',
+		},
+		responsibilities: {
+			title: '2. Reviewer Responsibilities',
+			items: [
+				'Carefully read the assigned research paper before submitting an evaluation.',
+				'Evaluate the paper independently and objectively.',
+				'Maintain confidentiality regarding the submitted paper and its contents.',
+				'Provide constructive feedback highlighting both strengths and weaknesses.',
+				'Complete the review within the specified deadline.',
+				'Avoid personal opinions, discrimination, or bias during the evaluation.',
+				'Do not share, distribute, or discuss assigned papers with unauthorized individuals.',
+			],
+		},
+		doubleBlind: {
+			title: '3. Double-Blind Review Policy',
+			intro: 'The conference follows a double-blind peer-review process.',
+			items: [
+				'Reviewers must not attempt to identify the authors of the submitted paper.',
+				'Reviewers must not disclose their identities to the authors.',
+				"Authors' identities and reviewers' identities must remain confidential throughout the review process.",
+				'If a reviewer recognises an author or identifies a potential conflict of interest, they must inform the Scientific Program Committee.',
+			],
+		},
+		criteria: {
+			title: '4. Evaluation Criteria',
+			intro: 'Reviewers should assess each paper based on the following criteria:',
+			col1: 'Criteria',
+			col2: 'What to Evaluate',
+			rows: [
+				{ name: 'Originality and Innovation', desc: 'Does the paper present original ideas, approaches, or findings?' },
+				{ name: 'Relevance', desc: 'Is the research relevant to the conference theme or research area?' },
+				{ name: 'Research Objectives', desc: 'Are the research problem, objectives, and research questions clearly defined?' },
+				{ name: 'Methodology', desc: 'Are the research methods appropriate, clearly explained, and scientifically justified?' },
+				{ name: 'Results and Discussion', desc: 'Are the results presented clearly and adequately analysed?' },
+				{ name: 'Scientific Contribution', desc: 'Does the paper contribute meaningful knowledge to its research area?' },
+				{ name: 'Structure and Organisation', desc: 'Is the paper logically organised and well structured?' },
+				{ name: 'References and Citations', desc: 'Are relevant academic sources cited appropriately?' },
+				{ name: 'Language and Presentation', desc: 'Is the paper written clearly in appropriate academic language?' },
+			],
+		},
+		procedure: {
+			title: '5. Review Procedure',
+			items: [
+				'Log in to the conference submission/review platform using the assigned credentials.',
+				'Access the papers assigned to you.',
+				'Read each paper carefully and evaluate it according to the criteria provided.',
+				'Complete the evaluation form for each assigned paper.',
+				'Provide specific comments explaining the strengths and areas requiring improvement.',
+				'Submit the review through the conference platform before the deadline.',
+				'Ensure that all assigned papers have been reviewed and submitted successfully.',
+			],
+		},
+		recommendation: {
+			title: '6. Recommendation',
+			intro: 'After evaluating the paper, reviewers should provide one of the following recommendations:',
+			items: [
+				{ label: 'Accept', desc: 'The paper meets the conference requirements and demonstrates sufficient scientific quality.' },
+				{ label: 'Accept with Minor Revisions', desc: 'The paper is suitable for acceptance, subject to minor corrections or improvements.' },
+				{ label: 'Major Revisions Required', desc: 'The paper has potential but requires substantial improvements before it can be considered for acceptance.' },
+				{ label: 'Reject', desc: 'The paper does not meet the required scientific or academic standards.' },
+			],
+			note: 'The final acceptance decision will be made by the Scientific Program Committee based on the reviews and conference requirements.',
+		},
+		ethics: {
+			title: '7. Confidentiality and Research Ethics',
+			items: [
+				'Do not copy, reproduce, or use unpublished material from assigned papers.',
+				'Do not upload confidential manuscripts to publicly accessible AI tools or external platforms.',
+				'Report suspected plagiarism, data fabrication, or other research misconduct to the Scientific Program Committee.',
+				'Declare any personal, academic, or professional conflict of interest.',
+				'Maintain respectful and professional communication when providing feedback.',
+			],
+		},
+		feedback: {
+			title: '8. Guidelines for Providing Feedback',
+			intro: 'Reviews should be constructive, specific, and academically appropriate.',
+			goodTitle: 'Good practices',
+			goodItems: [
+				'Identify specific strengths and weaknesses.',
+				'Explain why a particular section needs improvement.',
+				'Suggest practical ways to improve the research.',
+				"Focus on the scientific content rather than the author's personal characteristics.",
+				'Maintain a respectful and professional tone.',
+			],
+			avoidTitle: 'Avoid',
+			avoidItems: [
+				'Vague comments such as "poor research" or "not good enough".',
+				'Personal criticism or disrespectful language.',
+				'Unsupported statements without explanations.',
+				'Making recommendations based on personal preferences rather than scientific merit.',
+			],
+		},
+		instructions: {
+			title: '9. Important Instructions',
+			items: [
+				'Each assigned paper must receive an independent review.',
+				'Reviewers must submit their evaluations before the announced deadline.',
+				'Reviewers must not communicate directly with authors regarding their assigned papers.',
+				'Any technical issue with the review platform should be reported to the Scientific Program Committee.',
+				'For clarification regarding the review process, reviewers should contact the Scientific Program Committee.',
+			],
+		},
+		helpTitle: 'Useful links',
+		submission: 'Submission guidelines',
+		committees: 'Committees',
+		mail: 'Email the organisers',
+	},
+}[lang];
+
+const plainText = [
+	lang === 'pt' ? 'NORMAS DE REVISÃO (REVIEWER GUIDELINES)' : 'REVIEWER GUIDELINES',
+	'',
+	content.purpose.title,
+	content.purpose.text,
+	'',
+	content.responsibilities.title,
+	...content.responsibilities.items.map((item, idx) => `${idx + 1}. ${item}`),
+	'',
+	content.doubleBlind.title,
+	content.doubleBlind.intro,
+	...content.doubleBlind.items.map((item) => `- ${item}`),
+	'',
+	content.criteria.title,
+	content.criteria.intro,
+	...content.criteria.rows.map((row) => `- ${row.name}: ${row.desc}`),
+	'',
+	content.procedure.title,
+	...content.procedure.items.map((item, idx) => `${idx + 1}. ${item}`),
+	'',
+	content.recommendation.title,
+	content.recommendation.intro,
+	...content.recommendation.items.map((item) => `- ${item.label}: ${item.desc}`),
+	content.recommendation.note,
+	'',
+	content.ethics.title,
+	...content.ethics.items.map((item) => `- ${item}`),
+	'',
+	content.feedback.title,
+	content.feedback.intro,
+	`${content.feedback.goodTitle}:`,
+	...content.feedback.goodItems.map((item) => `- ${item}`),
+	`${content.feedback.avoidTitle}:`,
+	...content.feedback.avoidItems.map((item) => `- ${item}`),
+	'',
+	content.instructions.title,
+	...content.instructions.items.map((item) => `- ${item}`),
+].join('\n');
+---
+
+<PageLayout routeKey="review" lead={content.lead}>
+	<div class="copy-bar" data-reveal>
+		<p class="muted">{content.copyHint}</p>
+		<button
+			type="button"
+			class="btn btn--primary copy-btn"
+			data-copy-text={plainText}
+			data-label-default={content.copyBtn}
+			data-label-copied={content.copiedBtn}
+		>
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+				<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+			</svg>
+			<span class="copy-btn-label">{content.copyBtn}</span>
+		</button>
+		<span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>
+	</div>
+
+	<div class="guidelines-stack">
+		<section class="guide-card" aria-labelledby="sec-1" data-reveal>
+			<h2 id="sec-1">{content.purpose.title}</h2>
+			<p>{content.purpose.text}</p>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-2" data-reveal>
+			<h2 id="sec-2">{content.responsibilities.title}</h2>
+			<ol class="guide-list">
+				{content.responsibilities.items.map((item) => <li>{item}</li>)}
+			</ol>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-3" data-reveal>
+			<h2 id="sec-3">{content.doubleBlind.title}</h2>
+			<p>{content.doubleBlind.intro}</p>
+			<ul class="guide-list">
+				{content.doubleBlind.items.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-4" data-reveal>
+			<h2 id="sec-4">{content.criteria.title}</h2>
+			<p>{content.criteria.intro}</p>
+			<div class="table-wrap">
+				<table class="criteria-table">
+					<thead>
+						<tr>
+							<th scope="col">{content.criteria.col1}</th>
+							<th scope="col">{content.criteria.col2}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							content.criteria.rows.map((row) => (
+								<tr>
+									<th scope="row">{row.name}</th>
+									<td>{row.desc}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-5" data-reveal>
+			<h2 id="sec-5">{content.procedure.title}</h2>
+			<ol class="guide-list">
+				{content.procedure.items.map((item) => <li>{item}</li>)}
+			</ol>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-6" data-reveal>
+			<h2 id="sec-6">{content.recommendation.title}</h2>
+			<p>{content.recommendation.intro}</p>
+			<ul class="guide-list">
+				{
+					content.recommendation.items.map((item) => (
+						<li>
+							<strong>{item.label}:</strong> {item.desc}
+						</li>
+					))
+				}
+			</ul>
+			<p class="note muted">{content.recommendation.note}</p>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-7" data-reveal>
+			<h2 id="sec-7">{content.ethics.title}</h2>
+			<ul class="guide-list">
+				{content.ethics.items.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-8" data-reveal>
+			<h2 id="sec-8">{content.feedback.title}</h2>
+			<p>{content.feedback.intro}</p>
+			<div class="feedback-cols">
+				<div class="feedback-box feedback-box--good">
+					<h3>{content.feedback.goodTitle}</h3>
+					<ul class="guide-list">
+						{content.feedback.goodItems.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+				<div class="feedback-box feedback-box--avoid">
+					<h3>{content.feedback.avoidTitle}</h3>
+					<ul class="guide-list">
+						{content.feedback.avoidItems.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="guide-card" aria-labelledby="sec-9" data-reveal>
+			<h2 id="sec-9">{content.instructions.title}</h2>
+			<ul class="guide-list">
+				{content.instructions.items.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+	</div>
+
+	<section class="help" aria-labelledby="help-h" data-reveal>
+		<h2 id="help-h">{content.helpTitle}</h2>
+		<div class="cluster">
+			<a class="btn btn--primary" href={localizePath('submission', lang)}>{content.submission}</a>
+			<a class="btn btn--secondary" href={localizePath('committees', lang)}>{content.committees}</a>
+			{site.email && <a class="btn btn--subtle" href={`mailto:${site.email}`}>{content.mail}</a>}
+		</div>
+	</section>
+
+	<script is:inline>
+		(() => {
+			const btn = document.querySelector('.copy-btn');
+			const status = document.getElementById('copy-status');
+			if (!btn) return;
+			const labelEl = btn.querySelector('.copy-btn-label');
+			const defaultLabel = btn.dataset.labelDefault || 'Copy';
+			const copiedLabel = btn.dataset.labelCopied || 'Copied!';
+			let timer;
+
+			btn.addEventListener('click', async () => {
+				const text = btn.dataset.copyText || '';
+				try {
+					await navigator.clipboard.writeText(text);
+				} catch {
+					const ta = document.createElement('textarea');
+					ta.value = text;
+					ta.setAttribute('readonly', '');
+					ta.style.position = 'fixed';
+					ta.style.opacity = '0';
+					document.body.appendChild(ta);
+					ta.select();
+					document.execCommand('copy');
+					document.body.removeChild(ta);
+				}
+				if (labelEl) labelEl.textContent = copiedLabel;
+				if (status) status.textContent = copiedLabel;
+				btn.classList.add('is-copied');
+				clearTimeout(timer);
+				timer = setTimeout(() => {
+					if (labelEl) labelEl.textContent = defaultLabel;
+					if (status) status.textContent = '';
+					btn.classList.remove('is-copied');
+				}, 2500);
+			});
+		})();
+	</script>
+</PageLayout>
+
+<style>
+	.copy-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s-4);
+		padding: var(--s-4) var(--s-5);
+		margin-block-end: var(--s-6);
+		background: var(--c-surface);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+	}
+
+	.copy-bar p {
+		margin: 0;
+		font-size: var(--fs--1);
+	}
+
+	.copy-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-2);
+		min-height: 2.75rem;
+		flex-shrink: 0;
+	}
+
+	.copy-btn.is-copied {
+		background: var(--c-ink);
+		border-color: var(--c-ink);
+	}
+
+	.guidelines-stack {
+		display: grid;
+		gap: var(--s-5);
+	}
+
+	.guide-card {
+		padding: var(--s-6);
+		background: var(--c-bg);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+	}
+
+	.guide-card h2 {
+		font-size: var(--fs-2);
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		color: var(--c-text-strong);
+		margin-block-end: var(--s-3);
+	}
+
+	.guide-card p {
+		max-width: 68ch;
+		line-height: var(--lh-base, 1.65);
+	}
+
+	.guide-card p + .guide-list,
+	.guide-card p + .table-wrap,
+	.guide-card p + .feedback-cols {
+		margin-block-start: var(--s-4);
+	}
+
+	.guide-list {
+		margin: 0;
+		padding-inline-start: 1.35rem;
+		display: grid;
+		gap: var(--s-2);
+		max-width: 68ch;
+	}
+
+	.guide-list li {
+		line-height: 1.6;
+	}
+
+	.note {
+		margin-block-start: var(--s-4);
+		font-size: var(--fs--1);
+	}
+
+	.table-wrap {
+		overflow-x: auto;
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius-sm);
+	}
+
+	.criteria-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+		font-size: var(--fs--1);
+	}
+
+	.criteria-table thead th {
+		background: var(--c-ink);
+		color: var(--c-on-ink);
+		font-family: var(--font-display);
+		font-weight: 600;
+		padding: var(--s-3) var(--s-4);
+	}
+
+	.criteria-table tbody th,
+	.criteria-table tbody td {
+		padding: var(--s-3) var(--s-4);
+		border-top: 1px solid var(--c-border);
+		vertical-align: top;
+	}
+
+	.criteria-table tbody th {
+		font-weight: 600;
+		color: var(--c-text-strong);
+		width: 34%;
+		min-width: 12rem;
+	}
+
+	.criteria-table tbody tr:nth-child(odd) {
+		background: var(--c-surface);
+	}
+
+	.feedback-cols {
+		display: grid;
+		gap: var(--s-4);
+		grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+	}
+
+	.feedback-box {
+		padding: var(--s-4) var(--s-5);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--c-border);
+		background: var(--c-surface);
+	}
+
+	.feedback-box h3 {
+		font-size: var(--fs-1);
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--c-text-strong);
+		margin-block-end: var(--s-3);
+	}
+
+	.feedback-box--good {
+		border-inline-start: 3px solid var(--c-primary);
+	}
+
+	.feedback-box--avoid {
+		border-inline-start: 3px solid var(--c-accent);
+	}
+
+	.help {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s-4) var(--s-6);
+		margin-block-start: var(--s-8);
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+	}
+
+	.help h2 {
+		font-size: var(--fs-2);
+		font-family: var(--font-display);
+		font-weight: 600;
+	}
+
+	@media (max-width: 48rem) {
+		.copy-bar {
+			flex-direction: column;
+			align-items: stretch;
+			padding: var(--s-4);
+		}
+
+		.copy-btn {
+			width: 100%;
+			min-height: 3rem;
+			justify-content: center;
+		}
+
+		.guide-card {
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.help {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--s-4);
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.help .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+			width: 100%;
+			gap: var(--s-2);
+		}
+
+		.help .btn {
+			width: 100%;
+			min-height: 3.25rem;
+			justify-content: center;
+		}
+	}
+</style>

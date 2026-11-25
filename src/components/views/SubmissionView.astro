@@ -47,6 +47,7 @@ const copy = {
 		faq: 'Perguntas frequentes',
 		mail: 'Escrever à organização',
 		cfp: 'Chamada de trabalhos',
+		review: 'Normas de revisão',
 	},
 	en: {
 		who: 'Who can submit',
@@ -81,6 +82,7 @@ const copy = {
 		faq: 'Frequently asked questions',
 		mail: 'Email the organisers',
 		cfp: 'Call for papers',
+		review: 'Reviewer guidelines',
 	},
 }[lang];
 
@@ -201,6 +203,7 @@ const facts: Fact[] = [
 		<div class="cluster">
 			<a class="btn btn--primary" href={localizePath('faq', lang)}>{copy.faq}</a>
 			{site.email && <a class="btn btn--secondary" href={`mailto:${site.email}`}>{copy.mail}</a>}
+			<a class="btn btn--subtle" href={localizePath('review', lang)}>{copy.review}</a>
 			<a class="btn btn--subtle" href={localizePath('cfp', lang)}>{copy.cfp}</a>
 		</div>
 	</section>

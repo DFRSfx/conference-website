@@ -12,6 +12,7 @@ export const routes = {
 	news: { pt: 'noticias', en: 'news' },
 	cfp: { pt: 'call-for-papers', en: 'call-for-papers' },
 	submission: { pt: 'normas-submissao', en: 'submission-guidelines' },
+	review: { pt: 'normas-revisao', en: 'reviewer-guidelines' },
 	publications: { pt: 'publicacoes', en: 'publications' },
 	dates: { pt: 'datas', en: 'dates' },
 	registration: { pt: 'inscricao', en: 'registration' },
@@ -42,7 +43,7 @@ export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>(['registrat
 // Menu principal: três grupos. Grupos abrem com <details>; páginas soltas são links diretos.
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
-	{ label: 'submissions', items: ['cfp', 'submission', 'dates'] },
+	{ label: 'submissions', items: ['cfp', 'submission', 'review', 'dates'] },
 	{ label: 'participate', items: ['venue', 'faq', 'contact'] },
 ];
 
