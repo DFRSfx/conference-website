@@ -1,10 +1,13 @@
 // @ts-check
+import vercel from '@astrojs/vercel';
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://iscct.islagaia.pt',
+	site: 'https://iscct.islagaia.net',
 	trailingSlash: 'always',
+	// As páginas continuam estáticas; só /api corre no servidor
+	adapter: vercel(),
 	i18n: {
 		defaultLocale: 'pt',
 		locales: ['pt', 'en'],

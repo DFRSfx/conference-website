@@ -1,0 +1,208 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { presentationCopy } from '../../i18n/presentations';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import '../../styles/forms.css';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const copy = presentationCopy[lang];
+const c = copy.list;
+---
+
+<PageLayout routeKey="presentations" lead={c.lead}>
+	<div id="talks" data-lang={lang} data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
+		<p class="msg status" role="status">{c.loading}</p>
+		<ol class="talks" role="list"></ol>
+		<noscript><p>{copy.noscript}</p></noscript>
+	</div>
+
+	<template id="talk">
+		<li class="talk">
+			<p class="time"></p>
+			<div class="body">
+				<h2></h2>
+				<p class="who"></p>
+				<p class="abstract"></p>
+				<details>
+					<summary>{c.more}</summary>
+					<div class="open">
+						<a class="btn btn--secondary pdf" target="_blank" rel="noopener">{c.pdf}</a>
+						<form class="form">
+							<h3>{c.question}</h3>
+							<input type="hidden" name="article" />
+							<label>{c.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+							<label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+							<label>{c.message}<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+							<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+							<p class="consent">{c.privacy}</p>
+							<button type="submit" class="btn btn--primary">{c.send}</button>
+							<p class="msg" role="status"></p>
+						</form>
+					</div>
+				</details>
+			</div>
+		</li>
+	</template>
+</PageLayout>
+
+<script>
+	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
+
+	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; pdf: string | null };
+
+	const root = document.querySelector<HTMLElement>('#talks')!;
+	const copy = copyOf(root);
+	const lang = root.dataset.lang;
+	const status = root.querySelector('.status')!;
+	const list = root.querySelector('ol')!;
+	const template = document.querySelector<HTMLTemplateElement>('#talk')!;
+	const shown = new Map<string, HTMLElement>();
+
+	function create(talk: Talk) {
+		const item = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+		const form = item.querySelector('form')!;
+		form.querySelector<HTMLInputElement>('[name=article]')!.value = talk.id;
+		onSubmit(form, async (values) => {
+			const message = form.querySelector('.msg')!;
+			const response = await api('question', { ...values, lang });
+			if (!response.ok) return say(message, errorText(copy.errors, response.body.error), true);
+			form.reset();
+			say(message, copy.sent);
+		});
+		return item;
+	}
+
+	function write(item: HTMLElement, talk: Talk) {
+		item.querySelector('.time')!.textContent = talk.slot;
+		item.querySelector('h2')!.textContent = talk.title;
+		item.querySelector('.who')!.textContent = talk.name;
+		item.querySelector('.abstract')!.textContent = talk.abstract;
+		const pdf = item.querySelector<HTMLAnchorElement>('.pdf')!;
+		pdf.hidden = !talk.pdf;
+		if (talk.pdf) pdf.href = talk.pdf;
+	}
+
+	async function refresh() {
+		const response = await api('presentations');
+		if (!response.ok) {
+			if (!shown.size) say(status, errorText(copy.errors, response.body.error), true);
+			return;
+		}
+		const talks: Talk[] = response.body.items;
+		for (const [id, item] of shown) {
+			if (talks.some((t) => t.id === id)) continue;
+			item.remove();
+			shown.delete(id);
+		}
+		talks.forEach((talk, index) => {
+			let item = shown.get(talk.id);
+			if (!item) shown.set(talk.id, (item = create(talk)));
+			write(item, talk);
+			// Só mexe no DOM quando a posição muda, para não tirar o foco a quem está a escrever
+			if (list.children[index] !== item) list.insertBefore(item, list.children[index] ?? null);
+		});
+		const text = talks.length ? fill(copy.count, { n: String(talks.length) }) : copy.empty;
+		if (status.textContent !== text) say(status, text);
+	}
+
+	refresh();
+	setInterval(() => document.hidden || refresh(), 30_000);
+	document.addEventListener('visibilitychange', () => document.hidden || refresh());
+</script>
+
+<style>
+	.talks {
+		list-style: none;
+		padding: 0;
+		margin-block-start: var(--s-5);
+	}
+
+	.talk {
+		display: grid;
+		gap: var(--s-3) var(--s-6);
+		padding-block: var(--s-5);
+		border-block-start: 1px solid var(--c-border);
+	}
+
+	.time {
+		font-family: var(--font-display);
+		font-size: var(--fs-2);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--c-primary);
+		line-height: 1.1;
+	}
+
+	.body > * + * {
+		margin-block-start: var(--s-2);
+	}
+
+	h2 {
+		font-size: var(--fs-1);
+	}
+
+	.who {
+		font-weight: 500;
+	}
+
+	.abstract {
+		max-width: var(--measure);
+		color: var(--c-text-muted);
+		white-space: pre-line;
+	}
+
+	/* Anula o estilo global de summary (etiqueta) */
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-3);
+		min-height: 2.75rem;
+		padding: 0;
+		background: none;
+		font-family: var(--font-sans);
+		font-size: var(--fs-0);
+		letter-spacing: 0;
+		color: var(--c-primary);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		content: '';
+		width: 0.5rem;
+		height: 0.5rem;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: translateY(-25%) rotate(45deg);
+		transition: transform 200ms var(--ease-out);
+	}
+
+	details[open] summary::after {
+		transform: translateY(25%) rotate(-135deg);
+	}
+
+	.open {
+		display: grid;
+		justify-items: start;
+		gap: var(--s-5);
+		padding-block-start: var(--s-3);
+	}
+
+	.open .form {
+		width: 100%;
+	}
+
+	h3 {
+		font-size: var(--fs-1);
+	}
+
+	@media (min-width: 40rem) {
+		.talk {
+			grid-template-columns: 6rem minmax(0, 1fr);
+		}
+	}
+</style>

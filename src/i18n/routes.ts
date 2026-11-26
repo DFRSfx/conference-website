@@ -22,6 +22,9 @@ export const routes = {
 	contact: { pt: 'contactos', en: 'contact' },
 	faq: { pt: 'perguntas-frequentes', en: 'faq' },
 	accessibility: { pt: 'acessibilidade', en: 'accessibility' },
+	presentations: { pt: 'apresentacoes', en: 'presentations' },
+	signup: { pt: 'apresentacoes/inscricao', en: 'presentations/sign-up' },
+	checkin: { pt: 'apresentacoes/presenca', en: 'presentations/check-in' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;
@@ -37,14 +40,22 @@ export type NavEntry = RouteKey | NavGroup;
 
 // Páginas ainda sem conteúdo confirmado: continuam a ser geradas (o seletor de língua e links diretos
 // funcionam), mas saem do menu e do sitemap e levam noindex. Quando tiverem conteúdo, retirar daqui
-// e voltar a pô-las no `nav`.
-export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>(['registration', 'program', 'news', 'publications', 'presentation']);
+// e voltar a pô-las no `nav`. As de apresentações são partilhadas por ligação direta.
+export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
+	'registration',
+	'program',
+	'news',
+	'publications',
+	'presentation',
+	'signup',
+	'checkin',
+]);
 
 // Menu principal: três grupos. Grupos abrem com <details>; páginas soltas são links diretos.
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
 	{ label: 'submissions', items: ['cfp', 'submission', 'review', 'dates'] },
-	{ label: 'participate', items: ['venue', 'faq', 'contact'] },
+	{ label: 'participate', items: ['presentations', 'venue', 'faq', 'contact'] },
 ];
 
 export const footerGroups: NavGroup[] = nav.filter((e): e is NavGroup => typeof e !== 'string');
