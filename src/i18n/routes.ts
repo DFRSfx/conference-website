@@ -47,7 +47,6 @@ export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
 	'news',
 	'publications',
 	'presentation',
-	'presentations',
 	'signup',
 	'checkin',
 ]);
@@ -56,7 +55,7 @@ export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
 	{ label: 'submissions', items: ['cfp', 'submission', 'review', 'dates'] },
-	{ label: 'participate', items: ['venue', 'faq', 'contact'] },
+	{ label: 'participate', items: ['presentations', 'venue', 'faq', 'contact'] },
 ];
 
 export const footerGroups: NavGroup[] = nav.filter((e): e is NavGroup => typeof e !== 'string');
