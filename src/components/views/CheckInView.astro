@@ -1,0 +1,71 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { presentationCopy } from '../../i18n/presentations';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import '../../styles/forms.css';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const copy = presentationCopy[lang];
+const c = copy.checkin;
+---
+
+<PageLayout routeKey="checkin" lead={c.lead}>
+	<div id="checkin" class="stack" data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
+		<p class="msg status" role="status"></p>
+		<form class="form" hidden>
+			<label>{c.code}<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required /></label>
+			<button type="submit" class="btn btn--primary">{c.submit}</button>
+		</form>
+		<noscript><p>{copy.noscript}</p></noscript>
+	</div>
+</PageLayout>
+
+<script>
+	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
+
+	const root = document.querySelector<HTMLElement>('#checkin')!;
+	const copy = copyOf(root);
+	const status = root.querySelector('.status')!;
+	const form = root.querySelector('form')!;
+	const params = new URLSearchParams(location.search);
+	const KEY = 'presentations.token';
+
+	let token = params.get('t');
+	let saved = false;
+	try {
+		if (token) localStorage.setItem(KEY, token);
+		else token = localStorage.getItem(KEY);
+		saved = !!token && localStorage.getItem(KEY) === token;
+	} catch {}
+	const code = params.get('c');
+	// A ligação pessoal e o código saem da barra de endereço assim que estão guardados
+	if (saved) history.replaceState(null, '', location.pathname);
+
+	async function send(value: string) {
+		say(status, copy.sending);
+		const response = await api('checkin', { token, code: value });
+		if (!response.ok) {
+			say(status, errorText(copy.errors, response.body.error), true);
+			form.hidden = false;
+			return;
+		}
+		form.hidden = true;
+		say(status, fill(copy.done, response.body));
+	}
+
+	onSubmit(form, (values) => send(String(values.code)));
+
+	if (!token) say(status, copy.needLink);
+	else if (code) send(code);
+	else {
+		say(status, copy.ready);
+		form.hidden = false;
+	}
+</script>
+
+<style>
+	.status {
+		max-width: var(--measure);
+		font-size: var(--fs-1);
+	}
+</style>

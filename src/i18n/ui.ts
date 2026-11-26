@@ -75,6 +75,18 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 		title: { pt: 'Perguntas frequentes', en: 'Frequently asked questions' },
 		description: { pt: 'Respostas curtas sobre a ISCCT2026: quem pode submeter, prazos, local e o que ainda falta anunciar.', en: 'Short answers about ISCCT2026: who can submit, deadlines, venue and what is still to be announced.' },
 	},
+	presentations: {
+		title: { pt: 'Apresentações', en: 'Presentations' },
+		description: { pt: 'Artigos apresentados na ISCCT2026 e perguntas a quem os escreveu.', en: 'Papers presented at ISCCT2026 and questions to their authors.' },
+	},
+	signup: {
+		title: { pt: 'Inscrição para apresentar', en: 'Presentation sign-up' },
+		description: { pt: 'Escolher o artigo e a hora da apresentação na ISCCT2026.', en: 'Choose your paper and presentation time at ISCCT2026.' },
+	},
+	checkin: {
+		title: { pt: 'Presença', en: 'Check-in' },
+		description: { pt: 'Marcar presença no dia da ISCCT2026.', en: 'Check in on the ISCCT2026 conference day.' },
+	},
 	contact: {
 		title: { pt: 'Contactos', en: 'Contact' },
 		description: { pt: 'Contactos da organização da ISCCT2026.', en: 'Contacting the ISCCT2026 organisers.' },

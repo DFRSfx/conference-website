@@ -1,0 +1,105 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { presentationCopy } from '../../i18n/presentations';
+import { defaultLang, type Lang } from '../../i18n/routes';
+import '../../styles/forms.css';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const copy = presentationCopy[lang];
+const c = copy.signup;
+---
+
+<PageLayout routeKey="signup" lead={c.lead}>
+	<div id="signup" data-lang={lang} data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
+		<form class="form">
+			<label>{c.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+			<label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+			<label>{c.article}<select name="article" required><option value="">{c.choose}</option></select></label>
+			<label>{c.slot}<select name="slot" required><option value="">{c.choose}</option></select></label>
+			<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+			<p class="consent">{c.privacy}</p>
+			<button type="submit" class="btn btn--primary">{c.submit}</button>
+			<p class="msg" role="status"></p>
+		</form>
+
+		<div class="done" tabindex="-1" hidden>
+			<h2></h2>
+			<p class="detail"></p>
+			<p class="personal" hidden>{c.link}<br /><a></a></p>
+		</div>
+		<noscript><p>{copy.noscript}</p></noscript>
+	</div>
+</PageLayout>
+
+<script>
+	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
+
+	const root = document.querySelector<HTMLElement>('#signup')!;
+	const copy = copyOf(root);
+	const form = root.querySelector('form')!;
+	const message = form.querySelector('.msg')!;
+	const done = root.querySelector<HTMLElement>('.done')!;
+	const key = new URLSearchParams(location.search).get('k') ?? '';
+	const select = (name: string) => form.querySelector<HTMLSelectElement>(`[name=${name}]`)!;
+
+	function options(name: string, entries: { value: string; label: string }[]) {
+		const field = select(name);
+		const current = field.value;
+		field.replaceChildren(new Option(copy.choose, ''), ...entries.map((e) => new Option(e.label, e.value)));
+		field.value = entries.some((e) => e.value === current) ? current : '';
+	}
+
+	async function load() {
+		const response = await api('slots', { key });
+		if (!response.ok) {
+			// Sem a chave certa o formulário não serve: fica só a explicação
+			if (response.body.error === 'bad_key') form.replaceChildren(message);
+			return say(message, errorText(copy.errors, response.body.error), true);
+		}
+		const { articles, slots } = response.body as { articles: { id: string; title: string }[]; slots: string[] };
+		options('article', articles.map((a) => ({ value: a.id, label: a.title })));
+		options('slot', slots.map((s) => ({ value: s, label: s })));
+		if (!articles.length || !slots.length) say(message, copy.none);
+	}
+
+	onSubmit(form, async (values) => {
+		const response = await api('register', { ...values, key, lang: root.dataset.lang });
+		if (!response.ok) {
+			say(message, errorText(copy.errors, response.body.error), true);
+			if (['slot_taken', 'article_taken'].includes(response.body.error)) await load();
+			return;
+		}
+		const { slot = '', resent, mailed, link } = response.body;
+		form.hidden = true;
+		done.hidden = false;
+		done.querySelector('h2')!.textContent = fill(copy.done, { slot });
+		done.querySelector('.detail')!.textContent = !mailed ? copy.notMailed : resent ? copy.resent : copy.mailed;
+		if (link) {
+			const personal = done.querySelector<HTMLElement>('.personal')!;
+			const anchor = personal.querySelector('a')!;
+			anchor.href = anchor.textContent = link;
+			personal.hidden = false;
+		}
+		done.focus();
+	});
+
+	load();
+</script>
+
+<style>
+	.done > * + * {
+		margin-block-start: var(--s-4);
+	}
+
+	.done h2 {
+		font-size: var(--fs-2);
+	}
+
+	.personal {
+		max-width: var(--measure);
+		padding: var(--s-5);
+		background: var(--c-surface);
+		border-radius: var(--radius);
+		overflow-wrap: anywhere;
+	}
+</style>
