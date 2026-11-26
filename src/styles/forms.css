@@ -1,0 +1,62 @@
+/* Sem isto, o display de .btn e das grelhas anula o atributo hidden */
+[hidden] {
+	display: none !important;
+}
+
+.form {
+	display: grid;
+	gap: var(--s-4);
+	max-width: 32rem;
+}
+
+.form label {
+	display: grid;
+	gap: var(--s-2);
+	font-weight: 500;
+}
+
+.form input:not([type='checkbox']),
+.form select,
+.form textarea,
+.field {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: var(--s-2) var(--s-3);
+	font: inherit;
+	color: var(--c-text);
+	background: var(--c-bg);
+	border: 1px solid var(--c-rule-strong);
+	border-radius: var(--radius-sm);
+}
+
+.form .btn {
+	justify-self: start;
+}
+
+.btn[aria-disabled='true'] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.consent {
+	font-size: var(--fs--1);
+	color: var(--c-text-muted);
+}
+
+/* Campo armadilha para robôs, fora do ecrã e da navegação por teclado */
+.form .trap {
+	position: absolute;
+	left: -9999px;
+}
+
+.msg {
+	font-weight: 500;
+}
+
+.msg:empty {
+	margin: 0;
+}
+
+.msg.bad {
+	color: #a3261b;
+}

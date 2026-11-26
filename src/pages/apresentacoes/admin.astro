@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { presentationCopy } from '../../i18n/presentations';
+import '../../styles/forms.css';
+
+const errors = presentationCopy.pt.errors;
+---
+
+<BaseLayout title="Painel das apresentações" noindex>
+	<div class="container admin" id="admin" data-errors={JSON.stringify(errors)}>
+		<h1>Painel das apresentações</h1>
+
+		<form class="form login" hidden>
+			<label>Palavra-passe<input name="password" type="password" autocomplete="current-password" required /></label>
+			<button type="submit" class="btn btn--primary">Entrar</button>
+		</form>
+
+		<div class="panel-body" hidden>
+			<div class="cluster">
+				<a class="btn btn--primary" href="/apresentacoes/ecra/" target="_blank" rel="noopener">Abrir ecrã do QR code</a>
+				<a class="btn btn--secondary" href="/api/admin/csv/" download>Exportar CSV</a>
+				<button type="button" class="btn btn--subtle copy-signup">Copiar ligação de inscrição</button>
+				<button type="button" class="btn btn--subtle logout">Terminar sessão</button>
+			</div>
+
+			<form class="form edit" hidden>
+				<h2>Corrigir inscrição</h2>
+				<input type="hidden" name="id" />
+				<label>Nome<input name="name" maxlength="100" required /></label>
+				<label>Email<input name="email" type="email" maxlength="254" required /></label>
+				<label>Artigo<select name="article" required></select></label>
+				<div class="cluster">
+					<button type="submit" class="btn btn--primary">Guardar</button>
+					<button type="button" class="btn btn--subtle cancel">Cancelar</button>
+				</div>
+			</form>
+
+			<p class="summary"></p>
+			<div class="table-wrap" tabindex="0" role="region" aria-label="Inscrições">
+				<table>
+					<thead>
+						<tr><th scope="col">Hora</th><th scope="col">Pessoa</th><th scope="col">Artigo</th><th scope="col">Presença</th><th scope="col">Ações</th></tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+		<p class="msg status" role="status"></p>
+	</div>
+</BaseLayout>
+
+<script>
+	import { api, errorText, onSubmit, say } from '../../scripts/presentations';
+
+	type Reg = { id: string; article: string; slot: string; name: string; email: string; presentAt: string | null; link: string };
+	type Data = { signup: string; regs: Reg[]; articles: { id: string; title: string }[]; slots: string[] };
+
+	const root = document.querySelector<HTMLElement>('#admin')!;
+	const errors = JSON.parse(root.dataset.errors!);
+	const login = root.querySelector<HTMLFormElement>('.login')!;
+	const panel = root.querySelector<HTMLElement>('.panel-body')!;
+	const edit = root.querySelector<HTMLFormElement>('.edit')!;
+	const rows = root.querySelector('tbody')!;
+	const status = root.querySelector('.status')!;
+	let data: Data;
+
+	const fail = (code: string) => say(status, errorText(errors, code), true);
+	const field = (name: string) => edit.elements.namedItem(name) as HTMLInputElement;
+
+	function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
+		const node = document.createElement(tag);
+		node.textContent = text;
+		node.className = className;
+		return node;
+	}
+
+	function button(label: string, action: () => void) {
+		const node = element('button', label, 'btn btn--subtle');
+		node.type = 'button';
+		node.addEventListener('click', action);
+		return node;
+	}
+
+	async function change(body: Record<string, unknown>, done: string) {
+		const response = await api('admin', body);
+		await load();
+		if (response.ok) say(status, done);
+		else fail(response.body.error);
+		return response.ok;
+	}
+
+	function row(reg: Reg) {
+		const tr = element('tr');
+
+		const slot = element('select', '', 'field');
+		slot.setAttribute('aria-label', `Hora de ${reg.name}`);
+		for (const time of data.slots) {
+			const option = new Option(time, time, false, time === reg.slot);
+			option.disabled = data.regs.some((r) => r.id !== reg.id && r.slot === time);
+			slot.add(option);
+		}
+		slot.addEventListener('change', () => change({ action: 'move', id: reg.id, slot: slot.value }, `${reg.name} passou para as ${slot.value}.`));
+
+		const who = element('th');
+		who.scope = 'row';
+		who.append(element('span', reg.name), element('small', reg.email));
+
+		const present = element('input');
+		present.type = 'checkbox';
+		present.checked = !!reg.presentAt;
+		present.addEventListener('change', () =>
+			change({ action: 'present', id: reg.id, present: present.checked }, present.checked ? `Presença de ${reg.name} marcada.` : `Presença de ${reg.name} anulada.`),
+		);
+		const label = element('label', '', 'check');
+		label.append(present, ' Presente');
+
+		const actions = element('div', '', 'cluster');
+		actions.append(
+			button('Corrigir', () => {
+				field('id').value = reg.id;
+				field('name').value = reg.name;
+				field('email').value = reg.email;
+				field('article').value = reg.article;
+				edit.hidden = false;
+				field('name').focus();
+			}),
+			button('Copiar ligação', async () => {
+				await navigator.clipboard.writeText(reg.link);
+				say(status, `Ligação pessoal de ${reg.name} copiada.`);
+			}),
+			button('Apagar', () => {
+				if (confirm(`Apagar a inscrição de ${reg.name} às ${reg.slot}?`)) change({ action: 'delete', id: reg.id }, 'Inscrição apagada.');
+			}),
+		);
+
+		const title = data.articles.find((a) => a.id === reg.article)?.title ?? reg.article;
+		const cells = [slot, title, label, actions].map((content) => {
+			const td = element('td');
+			td.append(content);
+			return td;
+		});
+		tr.append(cells[0], who, ...cells.slice(1));
+		return tr;
+	}
+
+	async function load() {
+		const response = await api('admin');
+		if (response.status === 401) {
+			panel.hidden = true;
+			login.hidden = false;
+			return;
+		}
+		if (!response.ok) return fail(response.body.error);
+		data = response.body;
+		login.hidden = true;
+		panel.hidden = false;
+		const select = field('article') as unknown as HTMLSelectElement;
+		if (edit.hidden) select.replaceChildren(...data.articles.map((a) => new Option(a.title, a.id)));
+		rows.replaceChildren(...[...data.regs].sort((a, b) => a.slot.localeCompare(b.slot)).map(row));
+		const present = data.regs.filter((r) => r.presentAt).length;
+		root.querySelector('.summary')!.textContent = `${data.regs.length} inscrições, ${present} presenças.`;
+	}
+
+	onSubmit(login, async (values) => {
+		const response = await api('admin/session', values);
+		if (!response.ok) return fail(response.body.error);
+		login.reset();
+		say(status, '');
+		await load();
+	});
+
+	onSubmit(edit, async (values) => {
+		if (await change({ action: 'edit', ...values }, 'Inscrição corrigida.')) edit.hidden = true;
+	});
+
+	root.querySelector('.copy-signup')!.addEventListener('click', async () => {
+		await navigator.clipboard.writeText(data.signup);
+		say(status, 'Ligação de inscrição copiada.');
+	});
+
+	root.querySelector('.cancel')!.addEventListener('click', () => (edit.hidden = true));
+	root.querySelector('.logout')!.addEventListener('click', async () => {
+		await api('admin/session', undefined, 'DELETE');
+		say(status, '');
+		edit.hidden = true;
+		rows.replaceChildren();
+		await load();
+	});
+
+	load();
+	// Atualiza sozinho, exceto enquanto se mexe na tabela ou no formulário
+	setInterval(() => {
+		if (!panel.hidden && edit.hidden && !document.hidden && !rows.contains(document.activeElement)) load();
+	}, 20_000);
+</script>
+
+<style>
+	.admin {
+		display: grid;
+		gap: var(--s-5);
+		padding-block: var(--s-7) var(--s-8);
+	}
+
+	h1 {
+		font-size: var(--fs-3);
+	}
+
+	h2 {
+		font-size: var(--fs-1);
+	}
+
+	.panel-body {
+		display: grid;
+		gap: var(--s-5);
+	}
+
+	/* As linhas são criadas no browser, por isso os seletores têm de ser globais */
+	.admin :global(th),
+	.admin :global(td) {
+		padding: var(--s-3);
+		text-align: start;
+		vertical-align: top;
+		border-block-end: 1px solid var(--c-border);
+	}
+
+	.admin :global(tbody th) {
+		font-weight: 500;
+	}
+
+	.admin :global(th small) {
+		display: block;
+		font-weight: 400;
+		color: var(--c-text-muted);
+	}
+
+	.admin :global(td select) {
+		min-width: 6rem;
+	}
+
+	.admin :global(.check) {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-2);
+		min-height: 2.75rem;
+		white-space: nowrap;
+	}
+
+	.admin :global(.check input) {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+</style>
