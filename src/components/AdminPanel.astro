@@ -30,12 +30,35 @@ const errors = presentationCopy.pt.errors;
 	</div>
 
 	<form class="form login-card" hidden>
-		<p class="muted">Introduz a palavra-passe de administração para gerir inscrições, presenças e o ecrã de QR code.</p>
+		<div class="login-intro">
+			<span class="login-icon" aria-hidden="true">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+					<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+				</svg>
+			</span>
+			<div>
+				<h3>Acesso reservado</h3>
+				<p class="muted">Introduz a palavra-passe de administração para gerir inscrições, presenças e o ecrã de QR code.</p>
+			</div>
+		</div>
 		<label>
 			Palavra-passe
-			<input name="password" type="password" autocomplete="current-password" required />
+			<div class="pw-wrap">
+				<input name="password" type="password" autocomplete="current-password" placeholder="••••••••••••" required />
+				<button type="button" class="pw-toggle" aria-label="Mostrar palavra-passe" aria-pressed="false">
+					<svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+						<circle cx="12" cy="12" r="3"></circle>
+					</svg>
+					<svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+						<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+						<line x1="1" y1="1" x2="23" y2="23"></line>
+					</svg>
+				</button>
+			</div>
 		</label>
-		<button type="submit" class="btn btn--primary">Entrar no painel</button>
+		<button type="submit" class="btn btn--primary login-submit">Entrar no painel</button>
 	</form>
 
 	<div class="panel-body" hidden>
@@ -243,6 +266,21 @@ const errors = presentationCopy.pt.errors;
 		});
 
 		root.querySelector('.cancel')!.addEventListener('click', () => (edit.hidden = true));
+
+		const pwInput = login.querySelector<HTMLInputElement>('input[name="password"]')!;
+		const pwToggle = login.querySelector<HTMLButtonElement>('.pw-toggle');
+		const eyeOpen = pwToggle?.querySelector<SVGElement>('.eye-open');
+		const eyeClosed = pwToggle?.querySelector<SVGElement>('.eye-closed');
+		pwToggle?.addEventListener('click', () => {
+			const show = pwInput.type === 'password';
+			pwInput.type = show ? 'text' : 'password';
+			pwToggle.setAttribute('aria-pressed', String(show));
+			pwToggle.setAttribute('aria-label', show ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe');
+			if (eyeOpen && eyeClosed) {
+				eyeOpen.hidden = show;
+				eyeClosed.hidden = !show;
+			}
+		});
 		root.querySelector('.logout')!.addEventListener('click', async () => {
 			await api('admin/session', undefined, 'DELETE');
 			say(status, '');
@@ -296,16 +334,79 @@ const errors = presentationCopy.pt.errors;
 	}
 
 	.login-card {
-		padding: var(--s-6);
+		padding: var(--s-5);
 		background: var(--c-surface);
 		border: 1px solid var(--c-border);
 		border-radius: var(--radius);
-		max-width: 28rem;
+		max-width: 100%;
+		width: 100%;
 	}
 
-	.login-card p {
+	.login-intro {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--s-3);
+	}
+
+	.login-icon {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-sm);
+		background: var(--c-primary-soft);
+		color: var(--c-primary);
+		flex-shrink: 0;
+	}
+
+	.login-intro h3 {
+		font-size: var(--fs-1);
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--c-text-strong);
+		margin-block-end: var(--s-1);
+	}
+
+	.login-intro p {
 		margin: 0;
 		font-size: var(--fs--1);
+		line-height: 1.5;
+	}
+
+	.pw-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.pw-wrap input {
+		padding-inline-end: 2.75rem;
+	}
+
+	.pw-toggle {
+		position: absolute;
+		inset-inline-end: 0.35rem;
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--c-text-muted);
+		cursor: pointer;
+	}
+
+	.pw-toggle:hover {
+		color: var(--c-text-strong);
+		background: var(--c-surface-warm);
+	}
+
+	.login-submit {
+		width: 100%;
+		justify-self: stretch;
+		justify-content: center;
+		min-height: 2.85rem;
 	}
 
 	.panel-body {

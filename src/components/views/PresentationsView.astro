@@ -175,6 +175,12 @@ const c = copy.list;
 		color: var(--c-text);
 		box-shadow: 0 24px 64px rgba(13, 27, 42, 0.24);
 		overflow: auto;
+		transition: width 200ms ease;
+	}
+
+	/* Compacta o modal enquanto o formulário de autenticação está visível */
+	.admin-dialog:has(.login-card:not([hidden])) {
+		width: min(32rem, calc(100vw - 2rem));
 	}
 
 	.admin-dialog::backdrop {
