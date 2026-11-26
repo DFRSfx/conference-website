@@ -1,16 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AdminPanel from '../../components/AdminPanel.astro';
 ---
 
 <BaseLayout title="Painel das apresentações" noindex>
-	<div class="container admin-page">
-		<AdminPanel />
+	<meta slot="head" http-equiv="refresh" content="0;url=/apresentacoes/?admin=1" />
+	<div class="container redirect-box">
+		<p>A redirecionar para o painel das apresentações…</p>
+		<p><a class="btn btn--primary" href="/apresentacoes/?admin=1">Abrir painel</a></p>
 	</div>
 </BaseLayout>
 
+<script is:inline>
+	window.location.replace('/apresentacoes/?admin=1');
+</script>
+
 <style>
-	.admin-page {
-		padding-block: var(--s-7) var(--s-8);
+	.redirect-box {
+		display: grid;
+		gap: var(--s-4);
+		justify-items: start;
+		padding-block: var(--s-8);
 	}
 </style>

@@ -133,6 +133,12 @@ const c = copy.list;
 		window.dispatchEvent(new CustomEvent('admin:open'));
 	});
 
+	if (new URLSearchParams(window.location.search).get('admin') === '1') {
+		dialog?.showModal();
+		window.dispatchEvent(new CustomEvent('admin:open'));
+		history.replaceState(null, '', window.location.pathname);
+	}
+
 	closeBtn?.addEventListener('click', () => dialog?.close());
 
 	dialog?.addEventListener('click', (event) => {
