@@ -15,10 +15,12 @@
   "dependencies": {
     "@astrojs/vercel": "^11.0.22",
     "astro": "^7.4.4",
+    "nodemailer": "^10.6.1",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/nodemailer": "^8.0.2",
     "typescript": "^6.0.3"
   }
 }

@@ -1,5 +1,6 @@
 // Ligações ao exterior: variáveis de ambiente, base de dados, email e sessão de administração.
 import { getSecret } from 'astro:env/server';
+import nodemailer from 'nodemailer';
 import { presentations } from '../config/presentations';
 import { Fail, sign, type Article, type Store } from './logic';
 import list from './articles.json';
@@ -91,21 +92,44 @@ export async function limit(key: string, max: number, seconds = 600) {
 	if ((await database().hit(key, seconds)) > max) throw new Fail('too_many', 429);
 }
 
+let cachedTransporter: nodemailer.Transporter | undefined;
+
+function getTransporter(): nodemailer.Transporter | undefined {
+	const user = getSecret('SMTP_USER');
+	const pass = getSecret('SMTP_PASS');
+	if (!user || !pass) return undefined;
+	if (!cachedTransporter) {
+		const host = getSecret('SMTP_HOST') || 'smtp.gmail.com';
+		const port = Number(getSecret('SMTP_PORT') || 465);
+		cachedTransporter = nodemailer.createTransport({
+			host,
+			port,
+			secure: port === 465,
+			auth: { user, pass },
+		});
+	}
+	return cachedTransporter;
+}
+
 export async function sendMail(mail: { to: string; subject: string; text: string; replyTo?: string }) {
-	const key = getSecret('EMAIL_API_KEY');
-	const from = getSecret('EMAIL_FROM');
-	if (!key || !from) {
+	const user = getSecret('SMTP_USER');
+	const from = getSecret('EMAIL_FROM') ?? (user ? `ISCCT2026 <${user}>` : undefined);
+	const transporter = getTransporter();
+	if (!transporter || !from) {
 		if (!dev) throw new Fail('email_failed', 503);
 		console.log(`\n[email para ${mail.to}] ${mail.subject}\n${mail.text}\n`);
 		return;
 	}
-	const response = await fetch('https://api.resend.com/emails', {
-		method: 'POST',
-		headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-		body: JSON.stringify({ from, to: [mail.to], subject: mail.subject, text: mail.text, reply_to: mail.replyTo }),
-	});
-	if (!response.ok) {
-		console.error('Email recusado', response.status, await response.text());
+	try {
+		await transporter.sendMail({
+			from,
+			to: mail.to,
+			subject: mail.subject,
+			text: mail.text,
+			replyTo: mail.replyTo,
+		});
+	} catch (err) {
+		console.error('Email recusado', err instanceof Error ? err.message : err);
 		throw new Fail('email_failed', 502);
 	}
 }
