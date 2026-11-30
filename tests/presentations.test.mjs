@@ -46,6 +46,8 @@ test('presença só no dia e publicação só à hora, sem emails', () => {
 	const list = r.available(present, articles, s, new Date('2026-12-16T19:30:00Z'));
 	assert.equal(list.length, 1);
 	assert.ok(!JSON.stringify(list).includes('@'));
+	assert.equal(list[0].lang, null);
+	assert.equal(r.available(present, [{ ...articles[0], lang: 'en' }], s, new Date('2026-12-16T19:30:00Z'))[0].lang, 'en');
 	assert.equal(r.available(present, articles, s, new Date('2026-12-20T10:00:00Z')).length, 1);
 	assert.throws(() => r.ask(present, { article: 'a', name: 'Q', email: 'q@example.org', message: 'Olá' }, articles, s, now), code('not_available'));
 	const asked = r.ask(present, { article: 'a', name: 'Q', email: 'q@example.org', message: 'Olá' }, articles, s, new Date('2026-12-16T19:31:00Z'));
@@ -64,6 +66,8 @@ test('lista de artigos: identificadores únicos, título, resumo e emails válid
 	assert.equal(new Set(list.map((a) => a.id)).size, list.length);
 	for (const a of list) {
 		assert.ok(a.title && a.abstract, a.id);
+		// Sem a língua, um resumo em inglês é lido com pronúncia portuguesa (WCAG 3.1.2)
+		assert.match(a.lang ?? '', /^(pt|en)$/, a.id);
 		if (a.email) assert.equal(r.address(a.email), a.email.toLowerCase(), a.id);
 	}
 });

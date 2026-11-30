@@ -60,15 +60,22 @@ A presença só é aceite na data do evento. Para experimentar noutro dia: `PRES
 1. `src/server/articles.json` tem os títulos e resumos das 22 submissões do ficheiro exportado do HotCRP a 26 de novembro, com `id` igual ao número da submissão (`paper-1`). O ficheiro não inclui os números 8, 13, 22 e 23. O resumo da submissão 20 parece texto de teste. Faltam `authors`, `email` e `pdf` de cada uma e, depois das decisões de 3 de dezembro, retirar as não aceites. Sem `email` o artigo não recebe perguntas. O ficheiro só é lido no servidor:
 
 ```json
-[{ "id": "a01", "title": "Título", "authors": "Nome", "abstract": "Resumo", "email": "autor@example.org", "pdf": "k3j9x2-a01.pdf" }]
+[{ "id": "a01", "lang": "en", "title": "Título", "authors": "Nome", "abstract": "Resumo", "email": "autor@example.org", "pdf": "k3j9x2-a01.pdf" }]
 ```
+
+`lang` (`pt` ou `en`) é a língua do título e do resumo; a página marca-a para os leitores de ecrã e os testes exigem-na. Já está preenchida nas 22 submissões atuais (todas `en`, exceto a 20).
 
 Os PDF vão para `public/apresentacoes/`, com nome difícil de adivinhar.
 
 2. Horário definido: das 17:30 às 22:50, em intervalos de 10 minutos (32 lugares; última apresentação às 22:40).
-3. Experimentar num telemóvel real. Se a ligação pessoal abrir dentro da aplicação de email, a leitura do QR code pode abrir outro browser; a alternativa é escrever o código na página da ligação.
-4. Rever a declaração de acessibilidade (`src/config/accessibility.ts`): indica que o site não tem formulários e não avaliou estas páginas.
-5. Artigos com vários autores: o desenho regista uma pessoa por artigo; confirmar com a organização.
+3. Experimentar num telemóvel real. Simulado a 30/11 com dois browsers separados (o da aplicação de email e o que o QR code abre): a página pedia para abrir a ligação e ler o QR code outra vez, o que voltava a abrir o outro browser, num ciclo. Os textos (página de presença, email de inscrição e ecrã da sala) indicam agora que, nesse caso, se escreve o código na página da ligação. Falta confirmar num telemóvel real, de preferência na pré-visualização do Dário:
+   - Abrir a ligação pessoal a partir da aplicação de email habitual (Mail, Gmail, Outlook) e ler o QR code do ecrã com a câmara.
+   - Se abrir outro browser, confirmar que aparece a mensagem nova e que o código escrito na página da ligação regista a presença.
+   - Repetir em iPhone e em Android.
+4. Declaração de acessibilidade revista a 30/11 (`src/config/accessibility.ts` e `AccessibilityView.astro`): avaliados os critérios dos formulários; o painel de administração e os PDF ficam fora do âmbito. As duas barreiras encontradas foram corrigidas: a lista de artigos tem um botão para pausar a atualização (2.2.2) e cada artigo indica a sua língua (3.1.2). Estado: totalmente conforme. Sem testes com leitores de ecrã.
+5. Artigos com vários autores: o desenho regista uma pessoa por artigo; confirmar com a organização. O ficheiro do HotCRP está anonimizado e não diz quantos autores tem cada artigo. A lista pública já mostra `authors` completo e as perguntas vão para `email` do artigo, não para quem se inscreveu. Só a presença é por pessoa. Perguntar à organização se a presença de cada coautor conta para a nota ou só a de quem apresenta:
+   - Só quem apresenta: não muda nada. Cada artigo tem uma inscrição e a presença dos coautores, se for precisa, regista-se fora do sistema.
+   - Cada coautor: cada um inscreve-se no mesmo artigo e herda a hora da primeira inscrição. Muda `assertFree` e `free` em `logic.ts` (o artigo e a hora deixam de ser únicos por pessoa), `available` passa a mostrar o artigo uma vez, mover a hora no painel move todos e os testes mudam. O CSV continua a ter uma linha por pessoa.
 
 ## Regras do projeto
 

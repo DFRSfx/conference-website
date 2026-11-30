@@ -36,7 +36,7 @@ Limite aceite: quem está na sala pode transmitir o código, nesse minuto, a um 
 
 As três primeiras entram em `hiddenRoutes`. O ecrã e o painel ficam fora da tabela de rotas, que exige PT e EN. Nenhuma aparece no menu ou no sitemap e todas levam `noindex`. Quem tiver o endereço abre as páginas públicas.
 
-Cada artigo mostra hora, título, nome e resumo. Uma seta (`<details>`) abre a ligação para o PDF e o formulário de pergunta. A lista atualiza-se sozinha a cada 30 a 60 segundos.
+Cada artigo mostra hora, título, nome e resumo. Uma seta (`<details>`) abre a ligação para o PDF e o formulário de pergunta. A lista atualiza-se sozinha a cada 30 a 60 segundos, com um botão para pausar a atualização.
 
 ## Abordagens
 
@@ -58,7 +58,7 @@ Escolha da organização: a segunda.
 
 ### Dados
 
-Artigos, em ficheiro lido só pelo servidor: `id`, `title`, `authors`, `abstract`, `email`, `pdf`. O email nunca é devolvido pela API. Os PDF têm nome aleatório e o endereço só é revelado quando o artigo fica disponível.
+Artigos, em ficheiro lido só pelo servidor: `id`, `lang`, `title`, `authors`, `abstract`, `email`, `pdf`. `lang` é a língua do título e do resumo, marcada na página. O email nunca é devolvido pela API. Os PDF têm nome aleatório e o endereço só é revelado quando o artigo fica disponível.
 
 Horário, em configuração: 16 de dezembro, das 17:30 às 22:50, em intervalos de 10 minutos.
 
