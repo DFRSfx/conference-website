@@ -10,6 +10,8 @@ export const presentationCopy = {
 			loading: 'A carregar…',
 			empty: 'Ainda não há artigos disponíveis. Esta página atualiza-se sozinha.',
 			count: '{n} disponíveis',
+			pause: 'Pausar atualização',
+			resume: 'Retomar atualização',
 			more: 'Ver o artigo e fazer uma pergunta',
 			pdf: 'Abrir PDF',
 			question: 'Fazer uma pergunta',
@@ -38,7 +40,7 @@ export const presentationCopy = {
 		},
 		checkin: {
 			lead: 'Marca a tua presença no dia da conferência.',
-			needLink: 'Abre primeiro, neste telemóvel, a ligação pessoal que recebeste na inscrição. Depois lê o QR code outra vez.',
+			needLink: 'Este browser não tem a tua ligação pessoal. Abre a ligação que recebeste na inscrição e escreve lá o código de 6 dígitos mostrado no ecrã da sala.',
 			ready: 'Lê o QR code no ecrã da sala ou escreve o código de 6 dígitos que lá aparece.',
 			code: 'Código mostrado na sala',
 			submit: 'Marcar presença',
@@ -72,7 +74,7 @@ export const presentationCopy = {
 		mail: {
 			signupSubject: 'ISCCT2026: inscrição para apresentar',
 			signupBody:
-				'Olá,\n\nA tua apresentação está marcada para as {slot} de {date}.\n\nNo dia, abre esta ligação no telemóvel e lê o QR code mostrado na sala:\n{link}\n\nA ligação é pessoal.',
+				'Olá,\n\nA tua apresentação está marcada para as {slot} de {date}.\n\nNo dia, abre esta ligação no telemóvel e lê o QR code mostrado na sala. Se a leitura abrir outro browser, escreve antes, na página desta ligação, o código de 6 dígitos que aparece ao lado do QR code:\n{link}\n\nA ligação é pessoal.',
 			questionSubject: 'ISCCT2026: pergunta sobre "{title}"',
 			questionBody:
 				'{name} ({email}) enviou uma pergunta sobre o artigo "{title}":\n\n{message}\n\nResponde a este email para falar diretamente com quem perguntou.',
@@ -85,6 +87,8 @@ export const presentationCopy = {
 			loading: 'Loading…',
 			empty: 'No papers are available yet. This page updates itself.',
 			count: '{n} available',
+			pause: 'Pause updates',
+			resume: 'Resume updates',
 			more: 'View the paper and ask a question',
 			pdf: 'Open PDF',
 			question: 'Ask a question',
@@ -113,7 +117,7 @@ export const presentationCopy = {
 		},
 		checkin: {
 			lead: 'Check in on the conference day.',
-			needLink: 'First open, on this phone, the personal link you received when you signed up. Then scan the QR code again.',
+			needLink: 'This browser does not have your personal link. Open the link you received when you signed up and type there the 6-digit code shown on the room screen.',
 			ready: 'Scan the QR code on the room screen or type the 6-digit code shown there.',
 			code: 'Code shown in the room',
 			submit: 'Check in',
@@ -147,7 +151,7 @@ export const presentationCopy = {
 		mail: {
 			signupSubject: 'ISCCT2026: presentation sign-up',
 			signupBody:
-				'Hello,\n\nYour presentation is at {slot} on {date}.\n\nOn the day, open this link on your phone and scan the QR code shown in the room:\n{link}\n\nThe link is personal.',
+				'Hello,\n\nYour presentation is at {slot} on {date}.\n\nOn the day, open this link on your phone and scan the QR code shown in the room. If scanning opens another browser, type instead, on the page this link opens, the 6-digit code shown next to the QR code:\n{link}\n\nThe link is personal.',
 			questionSubject: 'ISCCT2026: question about "{title}"',
 			questionBody:
 				'{name} ({email}) sent a question about the paper "{title}":\n\n{message}\n\nReply to this email to answer them directly.',
