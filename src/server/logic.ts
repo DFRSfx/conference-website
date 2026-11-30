@@ -134,7 +134,7 @@ export function available(state: State, articles: Article[], s: Schedule, now: D
 
 export function free(state: State, articles: Article[], s: Schedule) {
 	return {
-		articles: articles.filter((a) => !state.regs.some((r) => r.article === a.id)).map(({ id, title }) => ({ id, title })),
+		articles: articles.filter((a) => !state.regs.some((r) => r.article === a.id)).map(({ id, title, lang }) => ({ id, title, lang })),
 		slots: slots(s).filter((slot) => !state.regs.some((r) => r.slot === slot)),
 	};
 }

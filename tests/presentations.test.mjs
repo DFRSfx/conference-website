@@ -72,6 +72,10 @@ test('lista de artigos: identificadores únicos, título, resumo e emails válid
 	}
 });
 
+test('as opções de inscrição levam a língua do artigo', () => {
+	assert.equal(r.free(r.emptyState(), [{ ...articles[0], lang: 'en' }], s).articles[0].lang, 'en');
+});
+
 test('administração', () => {
 	let { state, reg } = add(r.emptyState(), input(1, 'a', '19:00'));
 	state = add(state, input(2, 'b', '19:10')).state;
