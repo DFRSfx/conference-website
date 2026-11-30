@@ -14,13 +14,16 @@ const c = copy.list;
 	<div id="talks" data-lang={lang} data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
 		<div class="talks-bar">
 			<p class="msg status" role="status">{c.loading}</p>
-			<button type="button" class="btn btn--subtle admin-trigger">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-					<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-				</svg>
-				<span>{lang === 'pt' ? 'Gerir apresentações' : 'Manage presentations'}</span>
-			</button>
+			<div class="talks-actions">
+				<button type="button" class="btn btn--subtle pause">{c.pause}</button>
+				<button type="button" class="btn btn--subtle admin-trigger">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+						<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+					</svg>
+					<span>{lang === 'pt' ? 'Gerir apresentações' : 'Manage presentations'}</span>
+				</button>
+			</div>
 		</div>
 		<ol class="talks" role="list"></ol>
 		<noscript><p>{copy.noscript}</p></noscript>
@@ -62,7 +65,7 @@ const c = copy.list;
 <script>
 	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
 
-	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; pdf: string | null };
+	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; lang: string | null; pdf: string | null };
 
 	const root = document.querySelector<HTMLElement>('#talks')!;
 	const copy = copyOf(root);
@@ -88,9 +91,16 @@ const c = copy.list;
 
 	function write(item: HTMLElement, talk: Talk) {
 		item.querySelector('.time')!.textContent = talk.slot;
-		item.querySelector('h2')!.textContent = talk.title;
+		const title = item.querySelector('h2')!;
+		const abstract = item.querySelector<HTMLElement>('.abstract')!;
+		title.textContent = talk.title;
 		item.querySelector('.who')!.textContent = talk.name;
-		item.querySelector('.abstract')!.textContent = talk.abstract;
+		abstract.textContent = talk.abstract;
+		// Um resumo em inglês na página portuguesa é lido com a pronúncia certa
+		for (const element of [title, abstract]) {
+			if (talk.lang) element.lang = talk.lang;
+			else element.removeAttribute('lang');
+		}
 		const pdf = item.querySelector<HTMLAnchorElement>('.pdf')!;
 		pdf.hidden = !talk.pdf;
 		if (talk.pdf) pdf.href = talk.pdf;
@@ -119,9 +129,18 @@ const c = copy.list;
 		if (status.textContent !== text) say(status, text);
 	}
 
+	// A atualização automática pode ser pausada (WCAG 2.2.2); retomar atualiza logo
+	const pause = root.querySelector<HTMLButtonElement>('.pause')!;
+	let paused = false;
+	pause.addEventListener('click', () => {
+		paused = !paused;
+		pause.textContent = paused ? copy.resume : copy.pause;
+		if (!paused) refresh();
+	});
+
 	refresh();
-	setInterval(() => document.hidden || refresh(), 30_000);
-	document.addEventListener('visibilitychange', () => document.hidden || refresh());
+	setInterval(() => document.hidden || paused || refresh(), 30_000);
+	document.addEventListener('visibilitychange', () => document.hidden || paused || refresh());
 
 	// Modal do painel de administração
 	const dialog = document.querySelector<HTMLDialogElement>('.admin-dialog');
@@ -155,6 +174,16 @@ const c = copy.list;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--s-3);
+	}
+
+	.talks-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-2);
+	}
+
+	.pause {
+		font-size: var(--fs--1);
 	}
 
 	.admin-trigger {

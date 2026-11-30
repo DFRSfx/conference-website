@@ -1,4 +1,5 @@
-// Declaração de acessibilidade: resultados da avaliação de 22/11/2026 (WCAG 2.2 A e AA).
+// Declaração de acessibilidade: resultados da avaliação de 22/11/2026 (WCAG 2.2 A e AA),
+// atualizados a 30/11/2026 com as páginas de apresentações (inscrição, presença, artigos e ecrã da sala).
 // Os campos a null dependem de decisão da organização e aparecem no site como "a definir".
 import { site } from './site';
 
@@ -14,7 +15,7 @@ export interface Criterion {
 }
 
 export const accessibility = {
-	evaluated: '2026-11-22',
+	evaluated: '2026-11-30',
 	standard: 'WCAG 2.2',
 	level: 'AA',
 	conformance: 'full' as 'full' | 'partial' | 'none',
@@ -37,7 +38,7 @@ export const criteria: Criterion[] = [
 	{ id: '1.3.2', level: 'A', name: 'Meaningful Sequence', status: 'pass' },
 	{ id: '1.3.3', level: 'A', name: 'Sensory Characteristics', status: 'pass' },
 	{ id: '1.3.4', level: 'AA', name: 'Orientation', status: 'pass' },
-	{ id: '1.3.5', level: 'AA', name: 'Identify Input Purpose', status: 'na', note: n('O site não tem formulários.', 'The site has no forms.') },
+	{ id: '1.3.5', level: 'AA', name: 'Identify Input Purpose', status: 'pass', note: n('Os campos de nome e email da inscrição e das perguntas indicam o seu fim (autocomplete).', 'The name and email fields of the sign-up and question forms declare their purpose (autocomplete).') },
 	{ id: '1.4.1', level: 'A', name: 'Use of Color', status: 'pass', note: n('Estados das datas indicados também por texto; ligações sublinhadas.', 'Date states are also shown as text; links are underlined.') },
 	{ id: '1.4.2', level: 'A', name: 'Audio Control', status: 'na' },
 	{ id: '1.4.3', level: 'AA', name: 'Contrast (Minimum)', status: 'pass', note: n('Texto com contraste de pelo menos 4,5:1 (3:1 em texto grande), incluindo o pior caso do texto sobre a fotografia da página inicial.', 'Text contrast is at least 4.5:1 (3:1 for large text), including the worst case for text over the home page photo.') },
@@ -50,8 +51,8 @@ export const criteria: Criterion[] = [
 	{ id: '2.1.1', level: 'A', name: 'Keyboard', status: 'pass' },
 	{ id: '2.1.2', level: 'A', name: 'No Keyboard Trap', status: 'pass' },
 	{ id: '2.1.4', level: 'A', name: 'Character Key Shortcuts', status: 'na' },
-	{ id: '2.2.1', level: 'A', name: 'Timing Adjustable', status: 'na' },
-	{ id: '2.2.2', level: 'A', name: 'Pause, Stop, Hide', status: 'pass', note: n('As animações automáticas param em menos de 5 segundos e não correm com a preferência de movimento reduzido do sistema.', 'Automatic animations stop within 5 seconds and do not run when the system reduced-motion setting is on.') },
+	{ id: '2.2.1', level: 'A', name: 'Timing Adjustable', status: 'pass', note: n('O código de presença muda a cada minuto e é aceite durante dois minutos. Este limite é essencial: prova que a pessoa está na sala.', 'The check-in code changes every minute and is accepted for two minutes. This limit is essential: it proves the person is in the room.') },
+	{ id: '2.2.2', level: 'A', name: 'Pause, Stop, Hide', status: 'pass', note: n('As animações automáticas param em menos de 5 segundos e não correm com a preferência de movimento reduzido do sistema. A lista de artigos apresentados atualiza-se sozinha e tem um botão para pausar a atualização. O código do ecrã da sala muda a cada minuto porque isso é essencial para marcar presença.', 'Automatic animations stop within 5 seconds and do not run when the system reduced-motion setting is on. The list of presented papers updates itself and has a button to pause updates. The room screen code changes every minute because that is essential for checking in.') },
 	{ id: '2.3.1', level: 'A', name: 'Three Flashes or Below Threshold', status: 'pass' },
 	{ id: '2.4.1', level: 'A', name: 'Bypass Blocks', status: 'pass', note: n('Ligação "Saltar para o conteúdo" no início de todas as páginas.', '"Skip to content" link at the start of every page.') },
 	{ id: '2.4.2', level: 'A', name: 'Page Titled', status: 'pass' },
@@ -68,20 +69,20 @@ export const criteria: Criterion[] = [
 	{ id: '2.5.7', level: 'AA', name: 'Dragging Movements', status: 'na' },
 	{ id: '2.5.8', level: 'AA', name: 'Target Size (Minimum)', status: 'pass', note: n('Alvos de toque com pelo menos 24×24 px, exceto ligações dentro de texto corrido.', 'Touch targets are at least 24×24 px, except links inside running text.') },
 	{ id: '3.1.1', level: 'A', name: 'Language of Page', status: 'pass' },
-	{ id: '3.1.2', level: 'AA', name: 'Language of Parts', status: 'pass' },
+	{ id: '3.1.2', level: 'AA', name: 'Language of Parts', status: 'pass', note: n('Os títulos e resumos dos artigos apresentados estão marcados com a língua em que foram escritos.', 'The titles and abstracts of the presented papers are marked with the language they are written in.') },
 	{ id: '3.2.1', level: 'A', name: 'On Focus', status: 'pass' },
 	{ id: '3.2.2', level: 'A', name: 'On Input', status: 'pass' },
 	{ id: '3.2.3', level: 'AA', name: 'Consistent Navigation', status: 'pass' },
 	{ id: '3.2.4', level: 'AA', name: 'Consistent Identification', status: 'pass' },
 	{ id: '3.2.6', level: 'A', name: 'Consistent Help', status: 'pass', note: n('Contactos e perguntas frequentes sempre no mesmo lugar do rodapé.', 'Contact and FAQ always in the same place in the footer.') },
-	{ id: '3.3.1', level: 'A', name: 'Error Identification', status: 'na' },
-	{ id: '3.3.2', level: 'A', name: 'Labels or Instructions', status: 'na' },
-	{ id: '3.3.3', level: 'AA', name: 'Error Suggestion', status: 'na' },
-	{ id: '3.3.4', level: 'AA', name: 'Error Prevention (Legal, Financial, Data)', status: 'na' },
-	{ id: '3.3.7', level: 'A', name: 'Redundant Entry', status: 'na' },
-	{ id: '3.3.8', level: 'AA', name: 'Accessible Authentication (Minimum)', status: 'na' },
+	{ id: '3.3.1', level: 'A', name: 'Error Identification', status: 'pass', note: n('Campos obrigatórios em falta assinalados pelo browser; os restantes erros aparecem em texto junto do botão de envio.', 'Missing required fields are flagged by the browser; other errors are shown as text next to the submit button.') },
+	{ id: '3.3.2', level: 'A', name: 'Labels or Instructions', status: 'pass', note: n('Todos os campos têm uma etiqueta visível.', 'Every field has a visible label.') },
+	{ id: '3.3.3', level: 'AA', name: 'Error Suggestion', status: 'pass', note: n('As mensagens de erro dizem o que fazer (por exemplo, escolher outra hora).', 'Error messages say what to do (for example, choose another time).') },
+	{ id: '3.3.4', level: 'AA', name: 'Error Prevention (Legal, Financial, Data)', status: 'na', note: n('Os formulários não criam compromissos legais ou financeiros nem apagam dados; a organização corrige inscrições erradas.', 'The forms create no legal or financial commitments and delete no data; the organisers correct wrong sign-ups.') },
+	{ id: '3.3.7', level: 'A', name: 'Redundant Entry', status: 'pass', note: n('Nenhum formulário pede duas vezes a mesma informação.', 'No form asks for the same information twice.') },
+	{ id: '3.3.8', level: 'AA', name: 'Accessible Authentication (Minimum)', status: 'pass', note: n('A presença usa uma ligação pessoal e o código da sala, que pode ser lido pelo QR code em vez de copiado.', 'Check-in uses a personal link and the room code, which can be scanned from the QR code instead of copied.') },
 	{ id: '4.1.2', level: 'A', name: 'Name, Role, Value', status: 'pass', note: n('Botões dos menus indicam se estão abertos (aria-expanded).', 'Menu buttons expose their open state (aria-expanded).') },
-	{ id: '4.1.3', level: 'AA', name: 'Status Messages', status: 'pass' },
+	{ id: '4.1.3', level: 'AA', name: 'Status Messages', status: 'pass', note: n('As respostas dos formulários e o número de artigos disponíveis são anunciados aos leitores de ecrã (role="status").', 'Form responses and the number of available papers are announced to screen readers (role="status").') },
 ];
 
 export const knownIssues: { criterion: string; text: Localized; fix: Localized }[] = [];
@@ -99,4 +100,6 @@ export const fixedIssues: { criterion: string; text: Localized; when: string }[]
 	{ criterion: '2.2.2', text: n('Seta de dica do cronograma a animar sem parar; agora oscila três vezes e para.', 'The timeline hint arrow animated indefinitely; it now moves three times and stops.'), when: '2026-11-22' },
 	{ criterion: '2.5.3', text: n('Seletor de língua com nome acessível ("Select language") diferente do texto visível (PT/EN).', 'Language switcher accessible name ("Select language") did not match its visible text (PT/EN).'), when: '2026-11-22' },
 	{ criterion: '1.3.1', text: n('Etapas do cronograma com um papel ARIA inválido dentro da lista.', 'Timeline steps had an invalid ARIA role inside the list.'), when: '2026-11-22' },
+	{ criterion: '2.2.2', text: n('A lista de artigos apresentados atualizava-se sozinha sem forma de a pausar; tem agora um botão para pausar e retomar.', 'The list of presented papers updated itself with no way to pause it; it now has a button to pause and resume.'), when: '2026-11-30' },
+	{ criterion: '3.1.2', text: n('Títulos e resumos em inglês na página portuguesa de apresentações sem indicação da língua.', 'English titles and abstracts on the Portuguese presentations page had no language marked.'), when: '2026-11-30' },
 ];

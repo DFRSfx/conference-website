@@ -5,6 +5,8 @@ export interface Article {
 	title: string;
 	authors?: string;
 	abstract: string;
+	/** Língua do título e do resumo ("en", "pt"), marcada na página para os leitores de ecrã. */
+	lang?: string;
 	/** Sem email o artigo é publicado, mas não recebe perguntas. */
 	email?: string;
 	pdf?: string;
@@ -126,7 +128,7 @@ export function available(state: State, articles: Article[], s: Schedule, now: D
 		.flatMap((r) => {
 			const a = articles.find((x) => x.id === r.article);
 			if (!a) return [];
-			return [{ id: a.id, slot: r.slot, name: a.authors ?? r.name, title: a.title, abstract: a.abstract, pdf: a.pdf ? `/apresentacoes/${a.pdf}` : null }];
+			return [{ id: a.id, slot: r.slot, name: a.authors ?? r.name, title: a.title, abstract: a.abstract, lang: a.lang ?? null, pdf: a.pdf ? `/apresentacoes/${a.pdf}` : null }];
 		});
 }
 
