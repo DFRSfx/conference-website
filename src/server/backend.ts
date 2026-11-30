@@ -1,6 +1,6 @@
 // Ligações ao exterior: variáveis de ambiente, base de dados, email e sessão de administração.
 import { getSecret } from 'astro:env/server';
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { presentations } from '../config/presentations';
 import { Fail, sign, type Article, type Store } from './logic';
 import list from './articles.json';
@@ -92,9 +92,9 @@ export async function limit(key: string, max: number, seconds = 600) {
 	if ((await database().hit(key, seconds)) > max) throw new Fail('too_many', 429);
 }
 
-let cachedTransporter: nodemailer.Transporter | undefined;
+let cachedTransporter: Transporter | undefined;
 
-function getTransporter(): nodemailer.Transporter | undefined {
+function getTransporter(): Transporter | undefined {
 	const user = getSecret('SMTP_USER');
 	const pass = getSecret('SMTP_PASS');
 	if (!user || !pass) return undefined;
