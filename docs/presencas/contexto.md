@@ -57,7 +57,7 @@ A presença só é aceite na data do evento. Para experimentar noutro dia: `PRES
 
 ## Por fazer
 
-1. `src/server/articles.json` tem os títulos e resumos das 22 submissões do ficheiro exportado do HotCRP a 26 de novembro, com `id` igual ao número da submissão (`paper-1`). O ficheiro não inclui os números 8, 13, 22 e 23. O resumo da submissão 20 parece texto de teste. Faltam `authors`, `email` e `pdf` de cada uma e, depois das decisões de 3 de dezembro, retirar as não aceites. Sem `email` o artigo não recebe perguntas. O ficheiro só é lido no servidor:
+1. `src/server/articles.json` tem 25 artigos; 24 têm autor, email e hora (lista de 2 de dezembro e respostas ao formulário de disponibilidade). Faltam os PDF. Os resumos das submissões 27, 29 e 31 foram enviados por Dário Soares a 2 de dezembro; a 29 tem título em português (`titleLang`) e resumo em inglês. A submissão 20 não consta da lista e parece de teste. As pessoas não precisam de se inscrever: no painel, "Inscrever a lista" e depois "Enviar ligações por email". O ficheiro só é lido no servidor:
 
 ```json
 [{ "id": "a01", "lang": "en", "title": "Título", "authors": "Nome", "abstract": "Resumo", "email": "autor@example.org", "pdf": "k3j9x2-a01.pdf" }]
@@ -67,7 +67,7 @@ A presença só é aceite na data do evento. Para experimentar noutro dia: `PRES
 
 Os PDF vão para `public/apresentacoes/`, com nome difícil de adivinhar.
 
-2. Horário definido: das 17:30 às 22:50, em intervalos de 10 minutos (32 lugares; última apresentação às 22:40).
+2. Horário definido: das 17:30 às 23:00, em intervalos de 10 minutos (33 lugares; última apresentação às 22:50).
 3. Experimentar num telemóvel real. Simulado a 30/11 com dois browsers separados (o da aplicação de email e o que o QR code abre): a página pedia para abrir a ligação e ler o QR code outra vez, o que voltava a abrir o outro browser, num ciclo. Os textos (página de presença, email de inscrição e ecrã da sala) indicam agora que, nesse caso, se escreve o código na página da ligação. Falta confirmar num telemóvel real, de preferência na pré-visualização do Dário:
    - Abrir a ligação pessoal a partir da aplicação de email habitual (Mail, Gmail, Outlook) e ler o QR code do ecrã com a câmara.
    - Se abrir outro browser, confirmar que aparece a mensagem nova e que o código escrito na página da ligação regista a presença.

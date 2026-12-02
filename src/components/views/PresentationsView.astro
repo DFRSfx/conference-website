@@ -65,7 +65,7 @@ const c = copy.list;
 <script>
 	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
 
-	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; lang: string | null; pdf: string | null };
+	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; lang: string | null; titleLang: string | null; pdf: string | null };
 
 	const root = document.querySelector<HTMLElement>('#talks')!;
 	const copy = copyOf(root);
@@ -97,8 +97,8 @@ const c = copy.list;
 		item.querySelector('.who')!.textContent = talk.name;
 		abstract.textContent = talk.abstract;
 		// Um resumo em inglês na página portuguesa é lido com a pronúncia certa
-		for (const element of [title, abstract]) {
-			if (talk.lang) element.lang = talk.lang;
+		for (const [element, language] of [[title, talk.titleLang], [abstract, talk.lang]] as const) {
+			if (language) element.lang = language;
 			else element.removeAttribute('lang');
 		}
 		const pdf = item.querySelector<HTMLAnchorElement>('.pdf')!;

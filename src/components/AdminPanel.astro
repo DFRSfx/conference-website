@@ -82,6 +82,8 @@ const errors = presentationCopy.pt.errors;
 				<a class="btn btn--primary" href="/apresentacoes/ecra/" target="_blank" rel="noopener">Abrir ecrã do QR code</a>
 				<a class="btn btn--secondary" href="/api/admin/csv/" download>Exportar CSV</a>
 				<button type="button" class="btn btn--subtle copy-signup">Copiar ligação de inscrição</button>
+				<button type="button" class="btn btn--subtle import-list">Inscrever a lista</button>
+				<button type="button" class="btn btn--subtle send-links">Enviar ligações por email</button>
 			</div>
 			<button type="button" class="btn btn--subtle logout">Terminar sessão</button>
 		</div>
@@ -266,6 +268,30 @@ const errors = presentationCopy.pt.errors;
 		});
 
 		root.querySelector('.cancel')!.addEventListener('click', () => (edit.hidden = true));
+
+		root.querySelector('.import-list')!.addEventListener('click', async () => {
+			const response = await api('admin', { action: 'import' });
+			if (!response.ok) return fail(response.body.error);
+			await load();
+			say(status, `${response.body.added} pessoas inscritas a partir da lista.`);
+			window.dispatchEvent(new CustomEvent('admin:changed'));
+		});
+
+		let sending = false;
+		root.querySelector('.send-links')!.addEventListener('click', async () => {
+			const regs = data.regs;
+			if (sending || !regs.length || !confirm(`Enviar a ligação pessoal por email a ${regs.length} pessoas?`)) return;
+			sending = true;
+			const failed: string[] = [];
+			for (const [index, reg] of regs.entries()) {
+				say(status, `A enviar ${index + 1} de ${regs.length}…`);
+				const response = await api('admin', { action: 'send', id: reg.id });
+				if (!response.ok) failed.push(reg.name);
+			}
+			sending = false;
+			if (failed.length) say(status, `Falharam ${failed.length} envios: ${failed.join(', ')}.`, true);
+			else say(status, `${regs.length} emails enviados.`);
+		});
 
 		const pwInput = login.querySelector<HTMLInputElement>('input[name="password"]')!;
 		const pwToggle = login.querySelector<HTMLButtonElement>('.pw-toggle');
