@@ -73,19 +73,15 @@ const segmentVars = (i: number) =>
 const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --move-a: ${at(overview - 0.5)}; --move-b: ${at(overview - 0.1)}; --glow-a: ${at(overview + last - 0.2)}; --glow-b: ${at(overview + last)}`;
 ---
 
-<section class="story" aria-labelledby="story-title" style={storyVars}>
+<section class="story" aria-labelledby="story-title" style={storyVars} data-tl-start={start} data-tl-end={end} data-tl-lang={lang}>
 	<div class="stage hex-field">
 		<div class="container inner">
 			<header class="head">
 				<div class="head-title-wrap">
 					<h2 id="story-title">{copy.title}</h2>
-					{
-						today > 0 && today < 100 && (
-							<span class="badge badge--now today-badge-mobile">
-								{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
-							</span>
-						)
-					}
+					<span class="badge badge--now today-badge-mobile" hidden={today <= 0 || today >= 100}>
+						{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
+					</span>
 				</div>
 				<a href={localizePath('dates', lang)}>{tr('dates.all')}</a>
 			</header>
@@ -102,15 +98,11 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 						))}
 					</div>
 
-					{
-						today > 0 && today < 100 && (
-							<p class="today" style={`--pos: ${today}%`}>
-								<span class="badge badge--now">
-									{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
-								</span>
-							</p>
-						)
-					}
+					<p class="today" style={`--pos: ${today}%`} hidden={today <= 0 || today >= 100}>
+						<span class="badge badge--now">
+							{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
+						</span>
+					</p>
 
 					<ol class="events" role="list">
 						{
@@ -986,3 +978,14 @@ const storyVars = `--n: ${dates.length}; --span: ${span}; --today: ${today}%; --
 		});
 	})();
 </script>
+
+<script>
+	import '../scripts/timeline-now';
+</script>
+
+<style>
+	.today[hidden],
+	.today-badge-mobile[hidden] {
+		display: none;
+	}
+</style>
