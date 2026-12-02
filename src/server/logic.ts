@@ -7,9 +7,13 @@ export interface Article {
 	abstract: string;
 	/** Língua do título e do resumo ("en", "pt"), marcada na página para os leitores de ecrã. */
 	lang?: string;
+	/** Só quando o título está noutra língua que o resumo. */
+	titleLang?: string;
 	/** Sem email o artigo é publicado, mas não recebe perguntas. */
 	email?: string;
 	pdf?: string;
+	/** Hora já distribuída: permite inscrever a pessoa pelo painel. */
+	slot?: string;
 }
 export interface Registration {
 	id: string;
@@ -111,6 +115,18 @@ export function register(state: State, input: Input, articles: Article[], s: Sch
 	return { state: { ...state, regs: [...state.regs, reg] }, reg, resent: false };
 }
 
+/** Inscreve de uma vez quem já tem autor, email e hora na lista. Não altera inscrições existentes. */
+export function importList(state: State, articles: Article[], s: Schedule, now: Date, newToken: () => string) {
+	const regs = [...state.regs];
+	for (const a of articles) {
+		if (!a.authors || !a.email || !a.slot) continue;
+		const data = person({ name: a.authors, email: a.email, article: a.id, slot: a.slot }, articles, s);
+		if (regs.some((r) => r.email === data.email || r.article === data.article || r.slot === data.slot)) continue;
+		regs.push({ id: crypto.randomUUID(), ...data, token: newToken(), presentAt: null, createdAt: now.toISOString() });
+	}
+	return { state: { ...state, regs }, added: regs.length - state.regs.length };
+}
+
 export function checkIn(state: State, token: unknown, s: Schedule, now: Date) {
 	if (lisbon(now).slice(0, 10) !== s.date) throw new Fail('not_today', 403);
 	const found = state.regs.find((r) => r.token === token);
@@ -128,13 +144,13 @@ export function available(state: State, articles: Article[], s: Schedule, now: D
 		.flatMap((r) => {
 			const a = articles.find((x) => x.id === r.article);
 			if (!a) return [];
-			return [{ id: a.id, slot: r.slot, name: a.authors ?? r.name, title: a.title, abstract: a.abstract, lang: a.lang ?? null, pdf: a.pdf ? `/apresentacoes/${a.pdf}` : null }];
+			return [{ id: a.id, slot: r.slot, name: a.authors ?? r.name, title: a.title, abstract: a.abstract, lang: a.lang ?? null, titleLang: a.titleLang ?? a.lang ?? null, pdf: a.pdf ? `/apresentacoes/${a.pdf}` : null }];
 		});
 }
 
 export function free(state: State, articles: Article[], s: Schedule) {
 	return {
-		articles: articles.filter((a) => !state.regs.some((r) => r.article === a.id)).map(({ id, title, lang }) => ({ id, title, lang })),
+		articles: articles.filter((a) => !state.regs.some((r) => r.article === a.id)).map(({ id, title, lang, titleLang }) => ({ id, title, lang: titleLang ?? lang })),
 		slots: slots(s).filter((slot) => !state.regs.some((r) => r.slot === slot)),
 	};
 }

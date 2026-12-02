@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import list from '../src/server/articles.json' with { type: 'json' };
+import { presentations } from '../src/config/presentations.ts';
 import * as r from '../src/server/logic.ts';
 
 const s = { date: '2026-12-16', start: '19:00', end: '20:00', slotMinutes: 10 };
@@ -72,8 +73,22 @@ test('lista de artigos: identificadores únicos, título, resumo e emails válid
 	}
 });
 
+test('título e resumo podem ter línguas diferentes', () => {
+	const mixed = [{ ...articles[0], lang: 'en', titleLang: 'pt' }];
+	assert.equal(r.free(r.emptyState(), mixed, s).articles[0].lang, 'pt');
+});
+
 test('as opções de inscrição levam a língua do artigo', () => {
 	assert.equal(r.free(r.emptyState(), [{ ...articles[0], lang: 'en' }], s).articles[0].lang, 'en');
+});
+
+test('a lista com horas inscreve toda a gente uma só vez', () => {
+	const listed = list.filter((a) => a.slot);
+	const first = r.importList(r.emptyState(), list, presentations, now, r.randomToken);
+	// Cada pessoa com hora fica inscrita: não há horas, emails ou artigos repetidos nem fora do horário
+	assert.equal(first.added, listed.length);
+	assert.equal(r.importList(first.state, list, presentations, now, r.randomToken).added, 0);
+	assert.equal(new Set(first.state.regs.map((x) => x.token)).size, listed.length);
 });
 
 test('administração', () => {

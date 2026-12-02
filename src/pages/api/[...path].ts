@@ -137,10 +137,30 @@ export const ALL: APIRoute = async ({ params, request, cookies, clientAddress, u
 				});
 			}
 
-			case 'POST admin':
+			case 'POST admin': {
 				await requireAdmin();
+				if (input.action === 'import') {
+					const { added } = await change((state) => rules.importList(state, articles, schedule, now, rules.randomToken));
+					return json({ ok: true, added });
+				}
+				// Um email por pedido: enviar todos de uma vez excederia o tempo da função
+				if (input.action === 'send') {
+					const reg = (await load()).regs.find((r) => r.id === input.id);
+					if (!reg) throw new rules.Fail('unknown_registration', 404);
+					// Nas duas línguas, porque não se sabe a de quem foi inscrito pela lista
+					const text = (['pt', 'en'] as const).map((language) =>
+						fill(presentationCopy[language].mail.signupBody, {
+							slot: reg.slot,
+							date: formatDate(new Date(schedule.date), language),
+							link: checkInUrl(`t=${reg.token}`, language),
+						}),
+					);
+					await backend.sendMail({ to: reg.email, subject: presentationCopy.pt.mail.signupSubject, text: text.join('\n\n---\n\n') });
+					return json({ ok: true });
+				}
 				await change((state) => rules.admin(state, input, articles, schedule, now));
 				return json({ ok: true });
+			}
 
 			case 'GET admin/csv':
 				await requireAdmin();
