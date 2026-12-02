@@ -14,8 +14,11 @@ const c = copy.signup;
 		<form class="form">
 			<label>{c.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
 			<label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-			<label>{c.article}<select name="article" required><option value="">{c.choose}</option></select></label>
-			<label>{c.slot}<select name="slot" required><option value="">{c.choose}</option></select></label>
+			<fieldset class="going">
+				<legend>{c.going}</legend>
+				<label><input type="radio" name="going" value="yes" required /> {c.yes}</label>
+				<label><input type="radio" name="going" value="no" /> {c.no}</label>
+			</fieldset>
 			<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
 			<p class="consent">{c.privacy}</p>
 			<button type="submit" class="btn btn--primary">{c.submit}</button>
@@ -23,7 +26,7 @@ const c = copy.signup;
 		</form>
 
 		<div class="done" tabindex="-1" hidden>
-			<h2></h2>
+			<h2>{c.done}</h2>
 			<p class="detail"></p>
 			<p class="personal" hidden>{c.link}<br /><a></a></p>
 		</div>
@@ -32,56 +35,24 @@ const c = copy.signup;
 </PageLayout>
 
 <script>
-	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
+	import { api, copyOf, errorText, onSubmit, say } from '../../scripts/presentations';
 
 	const root = document.querySelector<HTMLElement>('#signup')!;
 	const copy = copyOf(root);
 	const form = root.querySelector('form')!;
-	const message = form.querySelector('.msg')!;
 	const done = root.querySelector<HTMLElement>('.done')!;
-	const key = new URLSearchParams(location.search).get('k') ?? '';
-	const select = (name: string) => form.querySelector<HTMLSelectElement>(`[name=${name}]`)!;
-
-	function options(name: string, entries: { value: string; label: string; lang?: string }[]) {
-		const field = select(name);
-		const current = field.value;
-		field.replaceChildren(
-			new Option(copy.choose, ''),
-			...entries.map((e) => {
-				const option = new Option(e.label, e.value);
-				// Título em inglês na página portuguesa: o leitor de ecrã usa a pronúncia certa (WCAG 3.1.2)
-				if (e.lang) option.lang = e.lang;
-				return option;
-			}),
-		);
-		field.value = entries.some((e) => e.value === current) ? current : '';
-	}
-
-	async function load() {
-		const response = await api('slots', { key });
-		if (!response.ok) {
-			// Sem a chave certa o formulário não serve: fica só a explicação
-			if (response.body.error === 'bad_key') form.replaceChildren(message);
-			return say(message, errorText(copy.errors, response.body.error), true);
-		}
-		const { articles, slots } = response.body as { articles: { id: string; title: string; lang?: string }[]; slots: string[] };
-		options('article', articles.map((a) => ({ value: a.id, label: a.title, lang: a.lang })));
-		options('slot', slots.map((s) => ({ value: s, label: s })));
-		if (!articles.length || !slots.length) say(message, copy.none);
-	}
 
 	onSubmit(form, async (values) => {
-		const response = await api('register', { ...values, key, lang: root.dataset.lang });
-		if (!response.ok) {
-			say(message, errorText(copy.errors, response.body.error), true);
-			if (['slot_taken', 'article_taken'].includes(response.body.error)) await load();
-			return;
-		}
-		const { slot = '', resent, mailed, link } = response.body;
+		const response = await api('register', { ...values, lang: root.dataset.lang });
+		if (!response.ok) return say(form.querySelector('.msg')!, errorText(copy.errors, response.body.error), true);
+		const { going, resent, mailed, link } = response.body;
 		form.hidden = true;
 		done.hidden = false;
-		done.querySelector('h2')!.textContent = fill(copy.done, { slot });
-		done.querySelector('.detail')!.textContent = !mailed ? copy.notMailed : resent ? copy.resent : copy.mailed;
+		done.querySelector('.detail')!.textContent = !going
+			? copy.notGoing
+			: resent
+				? mailed ? copy.resent : copy.resentNotMailed
+				: mailed ? copy.mailed : copy.notMailed;
 		if (link) {
 			const personal = done.querySelector<HTMLElement>('.personal')!;
 			const anchor = personal.querySelector('a')!;
@@ -90,11 +61,34 @@ const c = copy.signup;
 		}
 		done.focus();
 	});
-
-	load();
 </script>
 
 <style>
+	.going {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-2) var(--s-5);
+		padding: 0;
+		border: 0;
+	}
+
+	.going legend {
+		margin-block-end: var(--s-2);
+		font-weight: 500;
+	}
+
+	.form .going label {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.form .going input {
+		width: 1.25rem;
+		min-height: 0;
+		height: 1.25rem;
+	}
+
 	.done > * + * {
 		margin-block-start: var(--s-4);
 	}

@@ -80,12 +80,12 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 		description: { pt: 'Artigos apresentados na ISCCT2026 e perguntas a quem os escreveu.', en: 'Papers presented at ISCCT2026 and questions to their authors.' },
 	},
 	signup: {
-		title: { pt: 'Inscrição para apresentar', en: 'Presentation sign-up' },
-		description: { pt: 'Escolher o artigo e a hora da apresentação na ISCCT2026.', en: 'Choose your paper and presentation time at ISCCT2026.' },
+		title: { pt: 'Inscrição para assistir', en: 'Sign up to attend' },
+		description: { pt: 'Inscrição para assistir às apresentações da ISCCT2026.', en: 'Sign up to attend the ISCCT2026 presentations.' },
 	},
 	checkin: {
-		title: { pt: 'Presença', en: 'Check-in' },
-		description: { pt: 'Marcar presença no dia da ISCCT2026.', en: 'Check in on the ISCCT2026 conference day.' },
+		title: { pt: 'Entrada na sala', en: 'Check-in' },
+		description: { pt: 'Entrada na sala no dia da ISCCT2026.', en: 'Check in on the ISCCT2026 conference day.' },
 	},
 	contact: {
 		title: { pt: 'Contactos', en: 'Contact' },
