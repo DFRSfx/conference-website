@@ -37,21 +37,17 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 ---
 
-<div class="tl" data-reveal style={`--today: ${today}%`} aria-hidden={decorative ? 'true' : undefined}>
+<div class="tl" data-reveal style={`--today: ${today}%`} data-tl-start={start} data-tl-end={end} data-tl-lang={lang} aria-hidden={decorative ? 'true' : undefined}>
 	<div class="axis" aria-hidden="true">
 		<span class="axis-done"></span>
 		{months.map((m) => <span class="tick" style={`--pos: ${m.pos}%`}><span>{m.label}</span></span>)}
 	</div>
 
-	{
-		today > 0 && today < 100 && (
-			<p class="today" style={`--pos: ${today}%`}>
-				<span class="badge badge--now">
-					{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
-				</span>
-			</p>
-		)
-	}
+	<p class="today" style={`--pos: ${today}%`} hidden={today <= 0 || today >= 100}>
+		<span class="badge badge--now">
+			{nowLabel}&nbsp;<time datetime={iso(now)}>{short(now)}</time>
+		</span>
+	</p>
 
 	<ol class="events" role="list">
 		{
@@ -405,4 +401,12 @@ const nowLabel = lang === 'pt' ? 'Atualizado a' : 'As of';
 			translate: -50% 0;
 		}
 	}
+
+	.today[hidden] {
+		display: none;
+	}
 </style>
+
+<script>
+	import '../scripts/timeline-now';
+</script>
