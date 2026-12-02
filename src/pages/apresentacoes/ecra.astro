@@ -6,11 +6,11 @@ import { presentationCopy } from '../../i18n/presentations';
 const errors = presentationCopy.pt.errors;
 ---
 
-<BaseLayout title="Presenças: ecrã da sala" noindex>
+<BaseLayout title="Apresentações: ecrã da sala" noindex>
 	<div class="container screen" id="screen" data-errors={JSON.stringify(errors)}>
-		<h1>Marca a tua presença</h1>
-		<p class="how">Abre a tua ligação pessoal no telemóvel e lê o QR code ou escreve lá o código.</p>
-		<div class="qr" role="img" aria-label="QR code de presença"></div>
+		<h1>Entra na conferência</h1>
+		<p class="how">Lê o QR code com o telemóvel para ver os artigos e fazer perguntas.</p>
+		<div class="qr" role="img" aria-label="QR code de entrada"></div>
 		<p class="code"></p>
 		<p class="timer"></p>
 		<p class="login" hidden><a href="/apresentacoes/admin/">Inicia sessão no painel</a> para mostrar o código.</p>

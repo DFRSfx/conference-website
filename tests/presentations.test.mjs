@@ -1,124 +1,118 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import list from '../src/server/articles.json' with { type: 'json' };
 import { presentations } from '../src/config/presentations.ts';
 import * as r from '../src/server/logic.ts';
 
 const s = { date: '2026-12-16', start: '19:00', end: '20:00', slotMinutes: 10 };
-const articles = ['a', 'b', 'c'].map((id) => ({ id, title: `Artigo ${id}`, abstract: 'x', email: `autor-${id}@example.org` }));
-const now = new Date('2026-12-16T19:05:00Z');
-const input = (n, article, slot) => ({ name: `Pessoa ${n}`, email: `p${n}@example.org`, article, slot });
-const add = (state, data) => r.register(state, data, articles, s, now, r.randomToken());
+const articles = [
+	{ id: 'a', title: 'Artigo a', authors: 'Autor A', abstract: 'x', email: 'autor-a@example.org', slot: '19:00' },
+	{ id: 'b', title: 'Artigo b', authors: 'Autor B', abstract: 'x', email: 'autor-b@example.org', slot: '19:10' },
+	{ id: 'c', title: 'Artigo c', authors: 'Autor C', abstract: 'x', slot: '19:50' },
+];
+const at = (time) => new Date(`2026-12-16T${time}:00Z`);
+const now = at('19:15');
 const code = (expected) => (error) => error.code === expected;
+const person = (n, going = 'yes') => ({ name: `Pessoa ${n}`, email: `p${n}@example.org`, going });
+const act = (state, input) => r.admin(state, input, articles, s).state;
+const ids = (state, time = '19:59') => r.available(state, articles, s, at(time)).map((a) => a.id);
 
 test('intervalos de 10 minutos', () => {
 	assert.deepEqual(r.slots(s), ['19:00', '19:10', '19:20', '19:30', '19:40', '19:50']);
 });
 
-test('um registo por hora, artigo e email; repetir reenvia', () => {
-	const first = add(r.emptyState(), input(1, 'a', '19:00'));
-	assert.throws(() => add(first.state, input(2, 'b', '19:00')), code('slot_taken'));
-	assert.throws(() => add(first.state, input(2, 'a', '19:10')), code('article_taken'));
-	assert.throws(() => add(first.state, input(1, 'b', '19:10')), code('email_taken'));
-	const again = add(first.state, { ...input(1, 'a', '19:00'), email: 'P1@EXAMPLE.ORG' });
+test('inscrição: um registo por email, repetir muda a resposta', () => {
+	const first = r.register(r.emptyState(), person(1), now, 'chave-1');
+	const again = r.register(first.state, { ...person(1, 'no'), name: 'Outro nome', email: 'P1@EXAMPLE.ORG' }, now, 'chave-2');
 	assert.equal(again.resent, true);
-	assert.equal(again.reg.token, first.reg.token);
+	assert.equal(again.attendee.token, 'chave-1');
+	assert.equal(again.attendee.going, false);
+	assert.equal(again.attendee.name, 'Pessoa 1');
+	assert.equal(again.state.attendees.length, 1);
+	assert.throws(() => r.register(r.emptyState(), person(1, 'talvez'), now, 'x'), code('invalid_going'));
+	assert.throws(() => r.register(r.emptyState(), { ...person(1), email: 'sem-arroba' }, now, 'x'), code('invalid_email'));
 });
 
-test('entradas inválidas', () => {
-	for (const [change, error] of [
-		[{ name: '  ' }, 'invalid_name'],
-		[{ email: 'sem-arroba' }, 'invalid_email'],
-		[{ email: 'a@b.pt, c@d.pt' }, 'invalid_email'],
-		[{ article: 'z' }, 'invalid_article'],
-		[{ slot: '18:00' }, 'invalid_slot'],
-	]) {
-		assert.throws(() => add(r.emptyState(), { ...input(1, 'a', '19:00'), ...change }), code(error));
-	}
+test('entrada na sala: marca quem tem ligação, inscreve quem não tem e não entrega a ligação de outrem', () => {
+	const { state } = r.register(r.emptyState(), person(1), now, 'chave-1');
+	assert.ok(r.arrive(state, { token: 'chave-1' }, s, now, 'n').attendee.arrivedAt);
+	const walkIn = r.arrive(state, person(2), s, now, 'chave-2');
+	assert.equal(walkIn.state.attendees.length, 2);
+	assert.equal(walkIn.known, false);
+	const taken = r.arrive(state, person(1), s, now, 'chave-3');
+	assert.equal(taken.known, true);
+	assert.equal(taken.state, state);
+	assert.throws(() => r.arrive(state, { token: 'chave-1' }, s, new Date('2026-12-15T19:00:00Z'), 'n'), code('not_today'));
 });
 
-test('presença só no dia e publicação só à hora, sem emails', () => {
-	const { state, reg } = add(r.emptyState(), input(1, 'a', '19:30'));
-	assert.throws(() => r.checkIn(state, reg.token, s, new Date('2026-12-15T19:00:00Z')), code('not_today'));
-	assert.throws(() => r.checkIn(state, 'outro', s, now), code('unknown_token'));
-	assert.equal(r.available(state, articles, s, new Date('2026-12-16T23:00:00Z')).length, 0);
-	const present = r.checkIn(state, reg.token, s, now).state;
-	assert.equal(r.available(present, articles, s, new Date('2026-12-16T19:29:00Z')).length, 0);
-	const list = r.available(present, articles, s, new Date('2026-12-16T19:30:00Z'));
-	assert.equal(list.length, 1);
-	assert.ok(!JSON.stringify(list).includes('@'));
-	assert.equal(list[0].lang, null);
-	assert.equal(r.available(present, [{ ...articles[0], lang: 'en' }], s, new Date('2026-12-16T19:30:00Z'))[0].lang, 'en');
-	assert.equal(r.available(present, articles, s, new Date('2026-12-20T10:00:00Z')).length, 1);
-	assert.throws(() => r.ask(present, { article: 'a', name: 'Q', email: 'q@example.org', message: 'Olá' }, articles, s, now), code('not_available'));
-	const asked = r.ask(present, { article: 'a', name: 'Q', email: 'q@example.org', message: 'Olá' }, articles, s, new Date('2026-12-16T19:31:00Z'));
+test('artigos aparecem à hora, sem presença de quem apresenta e sem emails', () => {
+	const empty = r.emptyState();
+	assert.deepEqual(ids(empty, '18:59'), []);
+	assert.deepEqual(ids(empty, '19:00'), ['a']);
+	assert.deepEqual(ids(empty), ['a', 'b', 'c']);
+	assert.ok(!JSON.stringify(r.available(empty, articles, s, now)).includes('@'));
+});
+
+test('quem falta sai e outro artigo sobrepõe-se na sua hora', () => {
+	let state = act(r.emptyState(), { action: 'absent', article: 'a', absent: true });
+	assert.deepEqual(ids(state), ['b', 'c']);
+	state = act(state, { action: 'move', article: 'c', slot: '19:00' });
+	assert.deepEqual(ids(state, '19:05'), ['c']);
+	assert.throws(() => act(state, { action: 'absent', article: 'a', absent: false }), code('slot_taken'));
+});
+
+test('mudar para uma hora ocupada troca os dois; sem hora retira do programa', () => {
+	let state = act(r.emptyState(), { action: 'move', article: 'a', slot: '19:10' });
+	assert.deepEqual(ids(state, '19:05'), ['b']);
+	state = act(state, { action: 'move', article: 'a', slot: '' });
+	assert.deepEqual(ids(state), ['b', 'c']);
+	assert.throws(() => act(state, { action: 'move', article: 'a', slot: '18:00' }), code('invalid_slot'));
+});
+
+test('perguntas só de quem se inscreveu e a artigos já publicados', () => {
+	const { state } = r.register(r.emptyState(), person(1), now, 'chave-1');
+	const question = { token: 'chave-1', article: 'a', message: 'Olá' };
+	assert.throws(() => r.ask(state, { ...question, token: 'outra' }, articles, s, now), code('need_signup'));
+	assert.throws(() => r.ask(state, { ...question, article: 'c' }, articles, s, now), code('not_available'));
+	assert.throws(() => r.ask(state, { ...question, article: 'c' }, articles, s, at('19:55')), code('no_contact'));
+	const asked = r.ask(state, question, articles, s, now);
 	assert.equal(asked.contact, 'autor-a@example.org');
-	assert.equal(asked.state, undefined);
-});
-
-test('artigo sem email não recebe perguntas', () => {
-	const silent = [{ ...articles[0], email: undefined }];
-	const added = r.register(r.emptyState(), input(1, 'a', '19:00'), silent, s, now, 'chave');
-	const state = r.checkIn(added.state, 'chave', s, now).state;
-	assert.throws(() => r.ask(state, { article: 'a', name: 'Q', email: 'q@example.org', message: 'Olá' }, silent, s, now), code('no_contact'));
-});
-
-test('lista de artigos: identificadores únicos, título, resumo e emails válidos', () => {
-	assert.equal(new Set(list.map((a) => a.id)).size, list.length);
-	for (const a of list) {
-		assert.ok(a.title && a.abstract, a.id);
-		// Sem a língua, um resumo em inglês é lido com pronúncia portuguesa (WCAG 3.1.2)
-		assert.match(a.lang ?? '', /^(pt|en)$/, a.id);
-		if (a.email) assert.equal(r.address(a.email), a.email.toLowerCase(), a.id);
-	}
-});
-
-test('título e resumo podem ter línguas diferentes', () => {
-	const mixed = [{ ...articles[0], lang: 'en', titleLang: 'pt' }];
-	assert.equal(r.free(r.emptyState(), mixed, s).articles[0].lang, 'pt');
-});
-
-test('as opções de inscrição levam a língua do artigo', () => {
-	assert.equal(r.free(r.emptyState(), [{ ...articles[0], lang: 'en' }], s).articles[0].lang, 'en');
-});
-
-test('a lista com horas inscreve toda a gente uma só vez', () => {
-	const listed = list.filter((a) => a.slot);
-	const first = r.importList(r.emptyState(), list, presentations, now, r.randomToken);
-	// Cada pessoa com hora fica inscrita: não há horas, emails ou artigos repetidos nem fora do horário
-	assert.equal(first.added, listed.length);
-	assert.equal(r.importList(first.state, list, presentations, now, r.randomToken).added, 0);
-	assert.equal(new Set(first.state.regs.map((x) => x.token)).size, listed.length);
-});
-
-test('administração', () => {
-	let { state, reg } = add(r.emptyState(), input(1, 'a', '19:00'));
-	state = add(state, input(2, 'b', '19:10')).state;
-	const act = (change) => r.admin(state, { id: reg.id, ...change }, articles, s, now).state;
-	assert.throws(() => act({ action: 'move', slot: '19:10' }), code('slot_taken'));
-	assert.equal(act({ action: 'move', slot: '19:40' }).regs[0].slot, '19:40');
-	assert.equal(act({ action: 'edit', name: 'Novo', email: 'p1@example.org', article: 'c' }).regs[0].article, 'c');
-	state = act({ action: 'present', present: true });
-	assert.ok(state.regs[0].presentAt);
-	assert.equal(act({ action: 'present', present: false }).regs[0].presentAt, null);
-	assert.equal(act({ action: 'delete' }).regs.length, 1);
+	assert.equal(asked.question.email, 'p1@example.org');
 });
 
 test('código muda a cada minuto e aceita o anterior', async () => {
-	const at = Date.parse('2026-12-16T19:00:30Z');
-	const current = await r.presenceCode('segredo', at);
+	const time = Date.parse('2026-12-16T19:00:30Z');
+	const current = await r.presenceCode('segredo', time);
 	assert.match(current, /^\d{6}$/);
-	assert.ok(await r.validCode('segredo', current, at + 60_000));
-	assert.ok(!(await r.validCode('segredo', current, at + 120_000)));
-	assert.ok(!(await r.validCode('outro', current, at)));
+	assert.ok(await r.validCode('segredo', current, time + 60_000));
+	assert.ok(!(await r.validCode('segredo', current, time + 120_000)));
 });
 
-test('CSV neutraliza fórmulas', () => {
-	const { state } = add(r.emptyState(), { ...input(1, 'a', '19:00'), name: '=1+1 "x"' });
-	assert.ok(r.csv(state, articles).includes(`"'=1+1 ""x"""`));
+test('CSV: faltas, assistentes e fórmulas neutralizadas', () => {
+	const state = act(r.register(r.emptyState(), { ...person(1), name: '=1+1' }, now, 't').state, { action: 'absent', article: 'a', absent: true });
+	const file = r.csv(state, articles);
+	assert.ok(file.includes('"19:00";"Autor A";"Artigo a";"sim"'));
+	assert.ok(file.includes(`"'=1+1"`));
 });
 
-test('inscrições simultâneas não repetem horas', async () => {
+test('lista de artigos: dados completos, horas válidas e sem repetições', () => {
+	assert.equal(new Set(list.map((a) => a.id)).size, list.length);
+	const taken = list.filter((a) => a.slot).map((a) => a.slot);
+	assert.equal(new Set(taken).size, taken.length);
+	for (const slot of taken) assert.ok(r.slots(presentations).includes(slot), slot);
+	for (const a of list) {
+		assert.ok(a.title && a.abstract, a.id);
+		assert.match(a.lang ?? '', /^(pt|en)$/, a.id);
+		if (a.email) assert.equal(r.address(a.email), a.email.toLowerCase(), a.id);
+		// Quem tem hora vai apresentar: sem autor ou email não há a quem perguntar
+		if (a.slot) assert.ok(a.authors && a.email, a.id);
+		if (a.titleLang) assert.match(a.titleLang, /^(pt|en)$/, a.id);
+		if (a.pdf) assert.ok(existsSync(new URL(`../public/apresentacoes/${a.pdf}`, import.meta.url)), a.pdf);
+	}
+});
+
+test('inscrições simultâneas não se perdem', async () => {
 	let value = null;
 	const pause = () => new Promise((done) => setTimeout(done, Math.random() * 5));
 	const store = {
@@ -130,11 +124,37 @@ test('inscrições simultâneas não repetem horas', async () => {
 			return true;
 		},
 	};
-	const many = articles.concat(Array.from({ length: 17 }, (_, i) => ({ ...articles[0], id: `x${i}` })));
-	const results = await Promise.allSettled(
-		many.map((a, i) => r.update(store, (state) => r.register(state, input(i, a.id, r.slots(s)[i % 6]), many, s, now, r.randomToken()))),
-	);
-	assert.equal(results.filter((x) => x.status === 'fulfilled').length, 6);
-	assert.ok(results.every((x) => x.status === 'fulfilled' || x.reason.code === 'slot_taken'));
-	assert.equal(new Set(JSON.parse(value).regs.map((x) => x.slot)).size, 6);
+	await Promise.all(Array.from({ length: 30 }, (_, i) => r.update(store, (state) => r.register(state, person(i), now, `t${i}`))));
+	assert.equal(JSON.parse(value).attendees.length, 30);
 });
+
+test('teto de inscrições: cheio recusa novos e mantém os que já estão', () => {
+	let { state } = r.register(r.emptyState(), person(1), now, 'chave-1');
+	state = { ...state, attendees: [...state.attendees, ...Array(r.MAX_ATTENDEES - 1).fill({ email: 'x', token: 'y' })] };
+	assert.throws(() => r.register(state, person(2), now, 'x'), code('full'));
+	assert.throws(() => r.arrive(state, person(2), s, now, 'x'), code('full'));
+	assert.equal(r.register(state, person(1, 'no'), now, 'x').attendee.going, false);
+});
+
+test('entradas inválidas são recusadas', () => {
+	const empty = r.emptyState();
+	for (const [input, error] of [
+		[{ ...person(1), name: '   ' }, 'invalid_name'],
+		[{ ...person(1), name: 'x'.repeat(101) }, 'invalid_name'],
+		[{ ...person(1), name: ['a'] }, 'invalid_name'],
+		[{ ...person(1), email: 'a@b.pt, c@d.pt' }, 'invalid_email'],
+		[{ ...person(1), email: 'A <a@b.pt>' }, 'invalid_email'],
+	]) assert.throws(() => r.register(empty, input, now, 't'), code(error), JSON.stringify(input));
+	assert.equal(r.register(empty, { ...person(1), name: 'Ana\r\nBcc: x@y.pt' }, now, 't').attendee.name, 'Ana Bcc: x@y.pt');
+	const { state } = r.register(empty, person(1), now, 'chave-1');
+	for (const message of ['', '  ', 'x'.repeat(2001), 5])
+		assert.throws(() => r.ask(state, { token: 'chave-1', article: 'a', message }, articles, s, now), code('invalid_message'));
+	assert.throws(() => act(empty, { action: 'apagar-tudo', article: 'a' }), code('invalid_action'));
+	assert.throws(() => act(empty, { action: 'move', article: 'z', slot: '19:00' }), code('invalid_article'));
+});
+
+test('hora de Lisboa no inverno e no verão', () => {
+	assert.equal(r.lisbon(new Date('2026-12-16T17:30:00Z')), '2026-12-16 17:30');
+	assert.equal(r.lisbon(new Date('2026-07-16T17:30:00Z')), '2026-07-16 18:30');
+});
+

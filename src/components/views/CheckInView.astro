@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { presentationCopy } from '../../i18n/presentations';
-import { defaultLang, type Lang } from '../../i18n/routes';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
 import '../../styles/forms.css';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -10,12 +10,18 @@ const c = copy.checkin;
 ---
 
 <PageLayout routeKey="checkin" lead={c.lead}>
-	<div id="checkin" class="stack" data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
+	<div id="checkin" class="stack" data-lang={lang} data-copy={JSON.stringify({ ...c, errors: copy.errors })}>
 		<p class="msg status" role="status"></p>
 		<form class="form" hidden>
-			<label>{c.code}<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required /></label>
+			<div class="who stack">
+				<p>{c.newHere}</p>
+				<label>{c.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+				<label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+			</div>
+			<label class="code">{c.code}<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required /></label>
 			<button type="submit" class="btn btn--primary">{c.submit}</button>
 		</form>
+		<p class="see" hidden><a class="btn btn--primary" href={localizePath('presentations', lang)}>{c.see}</a></p>
 		<noscript><p>{copy.noscript}</p></noscript>
 	</div>
 </PageLayout>
@@ -28,38 +34,56 @@ const c = copy.checkin;
 	const status = root.querySelector('.status')!;
 	const form = root.querySelector('form')!;
 	const params = new URLSearchParams(location.search);
-	const KEY = 'presentations.token';
+	const KEY = 'presentations.attendee';
 
 	let token = params.get('t');
-	let saved = false;
 	try {
 		if (token) localStorage.setItem(KEY, token);
 		else token = localStorage.getItem(KEY);
-		saved = !!token && localStorage.getItem(KEY) === token;
 	} catch {}
 	const code = params.get('c');
-	// A ligação pessoal e o código saem da barra de endereço assim que estão guardados
-	if (saved) history.replaceState(null, '', location.pathname);
+	if (token || code) history.replaceState(null, '', location.pathname);
 
-	async function send(value: string) {
+	// Esconder não chega: um campo obrigatório escondido impede o envio, por isso é desativado
+	function show(part: string, visible: boolean) {
+		const element = form.querySelector<HTMLElement>(part)!;
+		element.hidden = !visible;
+		for (const input of element.querySelectorAll('input')) input.disabled = !visible;
+	}
+
+	function ask() {
+		form.hidden = false;
+		show('.who', !token);
+		show('.code', !code);
+	}
+
+	async function send(values: Record<string, unknown>) {
 		say(status, copy.sending);
-		const response = await api('checkin', { token, code: value });
+		const response = await api('checkin', { code, token, lang: root.dataset.lang, ...values });
 		if (!response.ok) {
 			say(status, errorText(copy.errors, response.body.error), true);
+			// Ligação antiga ou código expirado: o formulário volta a pedir o que falta
+			if (response.body.error === 'invalid_name') token = null;
 			form.hidden = false;
+			show('.who', !token);
+			show('.code', true);
 			return;
 		}
 		form.hidden = true;
+		if (response.body.known) return say(status, copy.known);
+		try {
+			localStorage.setItem(KEY, response.body.token);
+		} catch {}
 		say(status, fill(copy.done, response.body));
+		root.querySelector<HTMLElement>('.see')!.hidden = false;
 	}
 
-	onSubmit(form, (values) => send(String(values.code)));
+	onSubmit(form, (values) => send(values));
 
-	if (!token) say(status, copy.needLink);
-	else if (code) send(code);
+	if (token && code) send({});
 	else {
 		say(status, copy.ready);
-		form.hidden = false;
+		ask();
 	}
 </script>
 
@@ -67,5 +91,9 @@ const c = copy.checkin;
 	.status {
 		max-width: var(--measure);
 		font-size: var(--fs-1);
+	}
+
+	.who[hidden] {
+		display: none;
 	}
 </style>
