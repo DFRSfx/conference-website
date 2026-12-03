@@ -216,14 +216,13 @@ export async function sign(secret: string, value: string): Promise<string> {
 	return hex(await crypto.subtle.sign('HMAC', key, encoder.encode(value)));
 }
 
-/** Código de presença de 6 dígitos, diferente a cada minuto. */
-export async function presenceCode(secret: string, now: number): Promise<string> {
-	const digest = await sign(secret, `presence:${Math.floor(now / 60_000)}`);
+/** Código de 6 dígitos da sala, o mesmo durante todo o dia da conferência. */
+export async function presenceCode(secret: string, day: string): Promise<string> {
+	const digest = await sign(secret, `presence:${day}`);
 	return String(parseInt(digest.slice(0, 8), 16) % 1_000_000).padStart(6, '0');
 }
 
-export const validCode = async (secret: string, code: unknown, now: number) =>
-	code === (await presenceCode(secret, now)) || code === (await presenceCode(secret, now - 60_000));
+export const validCode = async (secret: string, code: unknown, day: string) => code === (await presenceCode(secret, day));
 
 export function csv(state: State, articles: Article[]): string {
 	// Um valor começado por = + - @ seria executado como fórmula ao abrir no Excel
