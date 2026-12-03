@@ -2,7 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import AdminPanel from '../AdminPanel.astro';
 import { presentationCopy } from '../../i18n/presentations';
-import { defaultLang, type Lang } from '../../i18n/routes';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
 import '../../styles/forms.css';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -24,6 +24,10 @@ const c = copy.list;
 					<span>{lang === 'pt' ? 'Gerir apresentações' : 'Manage presentations'}</span>
 				</button>
 			</div>
+		</div>
+		<div class="gate" hidden>
+			<p>{c.gate}</p>
+			<a class="btn btn--primary" href={localizePath('signup', lang)}>{c.register}</a>
 		</div>
 		<ol class="talks" role="list"></ol>
 		<noscript><p>{copy.noscript}</p></noscript>
@@ -47,11 +51,9 @@ const c = copy.list;
 						<form class="form">
 							<h3>{c.question}</h3>
 							<input type="hidden" name="article" />
-							<label>{c.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
-							<label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
 							<label>{c.message}<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
 							<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-							<p class="consent">{c.privacy}</p>
+							<p class="consent"></p>
 							<button type="submit" class="btn btn--primary">{c.send}</button>
 							<p class="msg" role="status"></p>
 						</form>
@@ -65,7 +67,17 @@ const c = copy.list;
 <script>
 	import { api, copyOf, errorText, fill, onSubmit, say } from '../../scripts/presentations';
 
-	type Talk = { id: string; slot: string; name: string; title: string; abstract: string; lang: string | null; pdf: string | null };
+	type Talk = {
+		id: string;
+		slot: string;
+		name: string;
+		title: string;
+		abstract: string;
+		lang: string | null;
+		titleLang: string | null;
+		pdf: string | null;
+		contact: boolean;
+	};
 
 	const root = document.querySelector<HTMLElement>('#talks')!;
 	const copy = copyOf(root);
@@ -74,6 +86,19 @@ const c = copy.list;
 	const list = root.querySelector('ol')!;
 	const template = document.querySelector<HTMLTemplateElement>('#talk')!;
 	const shown = new Map<string, HTMLElement>();
+	const gate = root.querySelector<HTMLElement>('.gate')!;
+	const pauseButton = root.querySelector<HTMLElement>('.pause')!;
+	const KEY = 'presentations.attendee';
+	let name = '';
+
+	// A ligação pessoal chega em ?t= e fica guardada; sai logo da barra de endereço
+	let token = new URLSearchParams(location.search).get('t');
+	try {
+		if (token) {
+			localStorage.setItem(KEY, token);
+			if (localStorage.getItem(KEY) === token) history.replaceState(null, '', location.pathname);
+		} else token = localStorage.getItem(KEY);
+	} catch {}
 
 	function create(talk: Talk) {
 		const item = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
@@ -81,7 +106,7 @@ const c = copy.list;
 		form.querySelector<HTMLInputElement>('[name=article]')!.value = talk.id;
 		onSubmit(form, async (values) => {
 			const message = form.querySelector('.msg')!;
-			const response = await api('question', { ...values, lang });
+			const response = await api('question', { ...values, token, lang });
 			if (!response.ok) return say(message, errorText(copy.errors, response.body.error), true);
 			form.reset();
 			say(message, copy.sent);
@@ -90,6 +115,9 @@ const c = copy.list;
 	}
 
 	function write(item: HTMLElement, talk: Talk) {
+		item.querySelector('.consent')!.textContent = fill(copy.asking, { name });
+		// Sem inscrição (organização) ou sem email do autor não há a quem nem em nome de quem perguntar
+		item.querySelector('form')!.hidden = !name || !talk.contact;
 		item.querySelector('.time')!.textContent = talk.slot;
 		const title = item.querySelector('h2')!;
 		const abstract = item.querySelector<HTMLElement>('.abstract')!;
@@ -97,8 +125,8 @@ const c = copy.list;
 		item.querySelector('.who')!.textContent = talk.name;
 		abstract.textContent = talk.abstract;
 		// Um resumo em inglês na página portuguesa é lido com a pronúncia certa
-		for (const element of [title, abstract]) {
-			if (talk.lang) element.lang = talk.lang;
+		for (const [element, language] of [[title, talk.titleLang], [abstract, talk.lang]] as const) {
+			if (language) element.lang = language;
 			else element.removeAttribute('lang');
 		}
 		const pdf = item.querySelector<HTMLAnchorElement>('.pdf')!;
@@ -107,11 +135,20 @@ const c = copy.list;
 	}
 
 	async function refresh() {
-		const response = await api('presentations');
+		const response = await api('presentations', { token });
+		const locked = response.status === 403;
+		gate.hidden = !locked;
+		pauseButton.hidden = locked;
+		if (locked) {
+			for (const item of shown.values()) item.remove();
+			shown.clear();
+			return say(status, '');
+		}
 		if (!response.ok) {
 			if (!shown.size) say(status, errorText(copy.errors, response.body.error), true);
 			return;
 		}
+		name = response.body.name;
 		const talks: Talk[] = response.body.items;
 		for (const [id, item] of shown) {
 			if (talks.some((t) => t.id === id)) continue;
