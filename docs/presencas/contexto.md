@@ -71,7 +71,7 @@ Seguir o `CLAUDE.md` e o `PRODUCT.md`: não inventar factos, não acrescentar de
 
 ## Limitações conhecidas
 
-- Quem está na sala pode transmitir o código do minuto a alguém de fora.
+- O código da sala é o mesmo durante todo o dia: quem tiver uma fotografia do QR code regista a entrada sem lá estar. Muda com a data da conferência ou com o `CHECKIN_SECRET`.
 - A ligação pessoal segue por email e só aparece no ecrã se o envio falhar; nesse caso, e na entrada com o código da sala, o endereço não é verificado. Os registos indevidos apagam-se no painel.
 - No máximo 1000 inscrições e 400 emails com ligação por dia.
 - Repetir a inscrição muda a resposta, mas não o nome. Para o corrigir, apaga-se o registo no painel e a pessoa inscreve-se de novo.

@@ -48,6 +48,6 @@ Os artigos só aparecem a partir das 17:30, hora de Lisboa, por isso faz o ensai
 
 Depois do ensaio e do merge: confirmar que `EMAIL_TEST_TO` e `PRESENTATIONS_DATE` não existem em Production, entrar no painel publicado e carregar em «Verificar configuração». Tudo deve estar OK; a linha «Artigos» conta os que ainda não têm PDF. Só então partilhar a ligação de inscrição.
 
-No dia 16, iniciar sessão no painel antes das 17:30 e abrir o ecrã do QR code. Se alguém não receber o email, o painel tem «Copiar ligação» em cada inscrição.
+No dia 16, iniciar sessão no painel antes das 17:30 e abrir o ecrã do QR code. O código não muda durante o dia e pode ser impresso, desde que depois não se altere o `CHECKIN_SECRET`. Se alguém não receber o email, o painel tem «Copiar ligação» em cada inscrição.
 
 Quando os dados deixarem de ser precisos, apagar as chaves `presentations:*` na base de dados.
