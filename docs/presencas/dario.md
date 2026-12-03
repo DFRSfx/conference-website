@@ -1,35 +1,53 @@
-Olá Dário. A página de presenças e apresentações está feita na branch `presencas` e falta só a configuração, que depende do teu acesso. Se quiseres ajuda de um assistente, podes colar-lhe esta mensagem.
+Olá Dário. A página de apresentações está na branch `presencas` (PR https://github.com/DFRSfx/conference-website/pull/15) e falta a configuração, que depende das tuas chaves e do teu acesso à Vercel. Podes colar esta mensagem ao teu assistente, mas as chaves escreve-as só nos painéis, nunca na conversa nem no repositório.
 
-Contexto: site Astro estático na Vercel (projeto conference-website, iscct.islagaia.net). A branch acrescenta o adaptador `@astrojs/vercel` e uma única função, `/api`. Precisa de uma base de dados Redis, de um serviço de email e de variáveis de ambiente.
+**Contexto.** Site Astro estático na Vercel (projeto conference-website, iscct.islagaia.net), conferência a 16 de dezembro. A branch acrescenta `@astrojs/vercel` e uma única função, `/api`. Quem assiste inscreve-se, recebe uma ligação por email, vê cada artigo à hora e pergunta ao autor. Detalhes em `docs/presencas/contexto.md`. Não juntes o PR antes de passar a verificação abaixo.
 
-1. **Base de dados.** Na Vercel, em Storage, adicionar Upstash for Redis (plano gratuito) ao projeto, em Production e Preview. O código aceita `KV_REST_API_URL` e `KV_REST_API_TOKEN` ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`.
+**Para o assistente.** Não faças merge nem alterações à branch sem o Dário pedir. Não peças nem mostres valores de chaves. Os emails em `src/server/articles.json` são de pessoas reais: nenhum ensaio sem `EMAIL_TEST_TO` definido.
 
-2. **Email e domínio.** Criar conta no Resend, adicionar um domínio ou subdomínio de envio (por exemplo de `islagaia.net`, cujo DNS está na Amen), criar os registos DNS que o Resend indicar e gerar uma chave de API só de envio. Confirmar que os limites do plano gratuito chegam para as inscrições e para as perguntas do dia.
+## 1. Vercel
 
-3. **Variáveis de ambiente** (Production e Preview):
+- Dar à conta `machaozzz` acesso ao projeto, ou autorizar os seus deployments (hoje a verificação da Vercel no PR falha por isso).
+- Storage: adicionar Upstash for Redis (plano gratuito) em Production e Preview. O código aceita `KV_REST_API_URL`/`KV_REST_API_TOKEN` ou `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`.
 
-| Nome | Valor |
-|---|---|
-| `EMAIL_API_KEY` | chave do Resend |
-| `EMAIL_FROM` | por exemplo `ISCCT2026 <presencas@dominio-verificado>` |
-| `ADMIN_PASSWORD` | palavra-passe longa e aleatória, para o painel |
-| `CHECKIN_SECRET` | resultado de `openssl rand -hex 32` |
-| `REGISTRATION_KEY` | resultado de `openssl rand -hex 8`; vai na ligação de inscrição |
-| `SITE_URL` | só em Preview: o endereço da pré-visualização |
-| `PRESENTATIONS_DATE` | opcional, para ensaiar noutro dia (`AAAA-MM-DD`); apagar depois |
+## 2. Email
 
-A palavra-passe tem de ter 12 caracteres ou mais, o `CHECKIN_SECRET` 32 e a chave de inscrição 8; com menos, a API considera-se não configurada.
+Conta Gmail com verificação em dois passos e uma palavra-passe de aplicação. Confirmar o limite diário de envio da conta: o código envia no máximo 400 ligações pessoais por dia, além das perguntas.
 
-As chaves não devem ir para o repositório nem para conversas. A palavra-passe do painel partilha-se em privado com quem o vai usar.
+## 3. Variáveis de ambiente
 
-4. **Pré-visualização.** Nos pull requests anteriores a Vercel bloqueou o deployment porque a conta `machaozzz` não tem acesso ao projeto. É preciso autorizá-lo ou dar esse acesso. O `vercel.json` deixou de definir `outputDirectory`, porque o adaptador gera `.vercel/output`; vale a pena confirmar que a pré-visualização serve as páginas e que `/api/presentations/` responde.
+| Nome | Production | Preview | Valor |
+|---|---|---|---|
+| `SMTP_USER` | sim | sim | endereço da conta |
+| `SMTP_PASS` | sim | sim | palavra-passe de aplicação |
+| `ADMIN_PASSWORD` | sim | sim, diferente | aleatória, 12 caracteres ou mais |
+| `CHECKIN_SECRET` | sim | sim, diferente | `openssl rand -hex 32` |
+| `EMAIL_FROM` | opcional | opcional | por omissão `ISCCT2026 <SMTP_USER>` |
+| `EMAIL_TEST_TO` | **não** | **sim** | um endereço teu: recebe todos os emails do ensaio |
+| `SITE_URL` | não | sim | endereço da pré-visualização |
+| `PRESENTATIONS_DATE` | não | no ensaio | dia do ensaio, `AAAA-MM-DD` |
 
-5. **Verificação** depois do deployment: entrar em `/apresentacoes/admin/`, copiar a ligação de inscrição, inscrever um teste, confirmar que o email chega, abrir o ecrã do QR code, marcar presença no telemóvel, ver o artigo em `/apresentacoes/`, enviar uma pergunta, exportar o CSV e apagar o teste no painel.
+`SMTP_HOST` e `SMTP_PORT` só fora do Gmail. `EMAIL_API_KEY` e `REGISTRATION_KEY`, se existirem, podem ser apagadas. Depois de alterar variáveis é preciso novo deployment.
 
-Em produção, sem a base de dados ou sem as variáveis, a API recusa os pedidos em vez de perder dados.
+A pré-visualização guarda os dados numa chave própria da base de dados e não mexe nos do site publicado.
 
-Para testar as perguntas, o artigo usado em `src/server/articles.json` precisa temporariamente de um campo `email` com um endereço vosso, a retirar antes do merge. Convém ter a configuração pronta até 3 de dezembro.
+## 4. Ensaio na pré-visualização
 
-Depois das notas lançadas, apagar a chave `presentations:state` na base de dados elimina os dados pessoais.
+Os artigos só aparecem a partir das 17:30, hora de Lisboa, por isso faz o ensaio depois dessa hora, com `PRESENTATIONS_DATE` igual ao dia. Se a Vercel pedir início de sessão para abrir a pré-visualização, os telemóveis de teste também o vão pedir.
 
-Nota à parte: o `astro.config.mjs` indica `https://iscct.islagaia.pt` como endereço do site, que não resolve no DNS. O publicado é `.net`.
+1. Entrar em `/apresentacoes/admin/` e carregar em «Verificar configuração». Base de dados e Email têm de estar OK; «Destino dos emails», «Data» e eventualmente «Artigos» são os únicos avisos aceitáveis num ensaio.
+2. Copiar a ligação de inscrição e fazer uma inscrição num telemóvel. O email tem de chegar a `EMAIL_TEST_TO` (ver também o spam) e a ligação não deve aparecer no ecrã.
+3. Abrir no telemóvel a ligação recebida: a lista mostra os artigos cuja hora já passou, sem nenhum endereço de email.
+4. Enviar uma pergunta. Tem de chegar ao endereço de `EMAIL_TEST_TO`, com «[teste, para …]» no assunto.
+5. No painel, abrir o ecrã do QR code num computador e lê-lo com a câmara, em iPhone e em Android. Repetir com um telemóvel sem inscrição.
+6. Assinalar «Faltou» num artigo, escolher outro para essa hora e confirmar no telemóvel (atualiza em 30 segundos).
+7. Exportar o CSV e abri-lo no Excel.
+8. Anular as faltas e mudanças e apagar as inscrições de teste.
+9. `curl -sI <endereço>/ | grep -iE "x-frame|nosniff|referrer"` deve mostrar os três cabeçalhos definidos em `vercel.json`.
+
+## 5. Publicação
+
+Depois do ensaio e do merge: confirmar que `EMAIL_TEST_TO` e `PRESENTATIONS_DATE` não existem em Production, entrar no painel publicado e carregar em «Verificar configuração». Tudo deve estar OK; a linha «Artigos» conta os que ainda não têm PDF. Só então partilhar a ligação de inscrição.
+
+No dia 16, iniciar sessão no painel antes das 17:30 e abrir o ecrã do QR code. Se alguém não receber o email, o painel tem «Copiar ligação» em cada inscrição.
+
+Quando os dados deixarem de ser precisos, apagar as chaves `presentations:*` na base de dados.

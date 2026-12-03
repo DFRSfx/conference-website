@@ -1,14 +1,16 @@
-# Presenças e apresentações: contexto
+# Apresentações: contexto
 
-Trabalho na branch `presencas`. Desenho aprovado em `docs/superpowers/specs/2026-11-26-presencas-design.md`. Conferência a 16 de dezembro de 2026.
+Trabalho na branch `presencas`. Desenho em `docs/superpowers/specs/2026-11-26-presencas-design.md`. Conferência a 16 de dezembro de 2026.
 
 ## O que faz
 
-Quem apresenta inscreve-se (artigo e intervalo de 10 minutos), recebe uma ligação pessoal e marca presença no dia com o QR code projetado na sala. Com presença, o artigo aparece à hora marcada e quem assiste pode enviar uma pergunta ao autor por email. O painel de administração corrige imprevistos e exporta o CSV das presenças.
+Quem quer assistir inscreve-se com nome e email, indica se vai ou não e recebe uma ligação pessoal. Cada artigo aparece à hora da sua apresentação a quem está inscrito, que pode enviar uma pergunta ao autor por email. No dia, o QR code projetado na sala regista a entrada e inscreve na hora quem ainda não o fez.
+
+Quem apresenta não se inscreve nem marca presença: conta a lista de artigos. Se faltar, assinala-se «Faltou» no painel e escolhe-se o artigo que passa para essa hora. O CSV tem as apresentações, com as faltas, e os assistentes.
 
 ## Estado
 
-Código completo e testado em local, sem base de dados nem email reais. Falta a configuração descrita em `docs/presencas/dario.md`.
+Código testado em local, sem base de dados nem email reais. Falta a configuração descrita em `docs/presencas/dario.md`.
 
 ## Executar
 
@@ -17,19 +19,23 @@ Node 22.23.4 ou superior.
 ```bash
 npm ci
 npm test
+npm run test:api
+npx astro check
 npm run dev
 ```
 
-Em produção a inscrição exige a chave da ligação (`REGISTRATION_KEY`), copiada no painel. As perguntas não ficam guardadas.
+As perguntas não ficam guardadas. `test:api` arranca um servidor próprio na porta 4399, sem base de dados nem email. As mesmas verificações correm em cada pull request (`.github/workflows/ci.yml`).
 
-Em desenvolvimento, sem variáveis de ambiente: dados em memória (perdem-se ao reiniciar), emails escritos no terminal (ou em `npx astro dev logs`), palavra-passe do painel `admin`.
+Com `EMAIL_TEST_TO` definido, todos os emails vão para esse endereço. O botão «Verificar configuração» do painel testa a base de dados, a conta de email, a data e os artigos.
 
-A presença só é aceite na data do evento. Para experimentar noutro dia: `PRESENTATIONS_DATE=AAAA-MM-DD npm run dev`. Os artigos só aparecem depois da hora do intervalo.
+Em desenvolvimento, sem variáveis de ambiente: dados em memória (perdem-se ao reiniciar), emails escritos no terminal (ou em `npx astro dev logs`), palavra-passe do painel `admin`. Os endereços dos autores em `articles.json` são reais: com `SMTP_USER` e `SMTP_PASS` definidos, uma pergunta de teste chega ao autor.
+
+A entrada na sala só é aceite na data do evento. Para experimentar noutro dia: `PRESENTATIONS_DATE=AAAA-MM-DD npm run dev`. Os artigos só aparecem depois da respetiva hora.
 
 | Página | Endereço |
 |---|---|
 | Inscrição | `/apresentacoes/inscricao/` |
-| Presença | `/apresentacoes/presenca/` |
+| Entrada na sala | `/apresentacoes/presenca/` |
 | Artigos | `/apresentacoes/` |
 | Painel | `/apresentacoes/admin/` |
 | Ecrã da sala | `/apresentacoes/ecra/` (sessão do painel) |
@@ -43,39 +49,21 @@ A presença só é aceite na data do evento. Para experimentar noutro dia: `PRES
 - `src/i18n/presentations.ts`: textos PT e EN, incluindo os emails.
 - `src/components/views/`, `src/pages/apresentacoes/`, `src/pages/en/presentations/`: páginas.
 
-## Ordem do trabalho
-
-| Quando | Quem | O quê |
-|---|---|---|
-| Já | Camacho | Enviar a branch e a mensagem `dario.md` |
-| Já, em paralelo | Dário | Base de dados, email, domínio, variáveis e pré-visualização |
-| Já, em paralelo | Colega | Pontos 2 a 5 abaixo |
-| Depois de 3/12 | Ambos | Ponto 1: autores, emails, PDF e artigos aceites |
-| Depois do Dário | Ambos | Teste completo na pré-visualização |
-| Depois do teste | Equipa | Merge e partilha da ligação de inscrição |
-| 16/12 | Quem estiver na sala | Iniciar sessão no painel antes de começar e abrir o ecrã do QR code |
-
 ## Por fazer
 
-1. `src/server/articles.json` tem os títulos e resumos das 22 submissões do ficheiro exportado do HotCRP a 26 de novembro, com `id` igual ao número da submissão (`paper-1`). O ficheiro não inclui os números 8, 13, 22 e 23. O resumo da submissão 20 parece texto de teste. Faltam `authors`, `email` e `pdf` de cada uma e, depois das decisões de 3 de dezembro, retirar as não aceites. Sem `email` o artigo não recebe perguntas. O ficheiro só é lido no servidor:
+1. Configuração e pré-visualização (Dário), seguidas de um teste completo.
+2. PDF dos artigos, em `public/apresentacoes/`, com nome difícil de adivinhar. Cada entrada de `src/server/articles.json` indica o seu em `pdf`:
 
 ```json
-[{ "id": "a01", "lang": "en", "title": "Título", "authors": "Nome", "abstract": "Resumo", "email": "autor@example.org", "pdf": "k3j9x2-a01.pdf" }]
+[{ "id": "a01", "lang": "en", "title": "Título", "authors": "Nome", "abstract": "Resumo", "email": "autor@example.org", "slot": "17:30", "pdf": "k3j9x2-a01.pdf" }]
 ```
 
-`lang` (`pt` ou `en`) é a língua do título e do resumo; a página marca-a para os leitores de ecrã e os testes exigem-na. Já está preenchida nas 22 submissões atuais (todas `en`, exceto a 20).
+`lang` (`pt` ou `en`) é a língua do resumo e `titleLang` a do título, quando difere.
 
-Os PDF vão para `public/apresentacoes/`, com nome difícil de adivinhar.
-
-2. Horário definido: das 17:30 às 22:50, em intervalos de 10 minutos (32 lugares; última apresentação às 22:40).
-3. Experimentar num telemóvel real. Simulado a 30/11 com dois browsers separados (o da aplicação de email e o que o QR code abre): a página pedia para abrir a ligação e ler o QR code outra vez, o que voltava a abrir o outro browser, num ciclo. Os textos (página de presença, email de inscrição e ecrã da sala) indicam agora que, nesse caso, se escreve o código na página da ligação. Falta confirmar num telemóvel real, de preferência na pré-visualização do Dário:
-   - Abrir a ligação pessoal a partir da aplicação de email habitual (Mail, Gmail, Outlook) e ler o QR code do ecrã com a câmara.
-   - Se abrir outro browser, confirmar que aparece a mensagem nova e que o código escrito na página da ligação regista a presença.
-   - Repetir em iPhone e em Android.
-4. Declaração de acessibilidade revista a 30/11 (`src/config/accessibility.ts` e `AccessibilityView.astro`): avaliados os critérios dos formulários; o painel de administração e os PDF ficam fora do âmbito. As duas barreiras encontradas foram corrigidas: a lista de artigos tem um botão para pausar a atualização (2.2.2) e cada artigo indica a sua língua (3.1.2). Estado: totalmente conforme. Sem testes com leitores de ecrã.
-5. Artigos com vários autores: o desenho regista uma pessoa por artigo; confirmar com a organização. O ficheiro do HotCRP está anonimizado e não diz quantos autores tem cada artigo. A lista pública já mostra `authors` completo e as perguntas vão para `email` do artigo, não para quem se inscreveu. Só a presença é por pessoa. Perguntar à organização se a presença de cada coautor conta para a nota ou só a de quem apresenta:
-   - Só quem apresenta: não muda nada. Cada artigo tem uma inscrição e a presença dos coautores, se for precisa, regista-se fora do sistema.
-   - Cada coautor: cada um inscreve-se no mesmo artigo e herda a hora da primeira inscrição. Muda `assertFree` e `free` em `logic.ts` (o artigo e a hora deixam de ser únicos por pessoa), `available` passa a mostrar o artigo uma vez, mover a hora no painel move todos e os testes mudam. O CSV continua a ter uma linha por pessoa.
+3. Confirmar os artigos. A lista tem 25 e 24 têm autor, email e hora (lista de 2 de dezembro e respostas ao formulário de disponibilidade). A submissão 20 não consta da lista e parece de teste. Algumas horas ficaram fora da disponibilidade indicada no formulário.
+4. Experimentar num telemóvel real, em iPhone e Android: inscrição pela ligação partilhada, ligação recebida por email e leitura do QR code, que pode abrir um browser sem a identificação guardada. Nesse caso a página pede nome e email, ou o código escreve-se na página da ligação pessoal.
+5. Repetir a auditoria automática de acessibilidade nas páginas de inscrição e de entrada na sala.
+6. No dia, iniciar sessão no painel antes de começar e abrir o ecrã do QR code.
 
 ## Regras do projeto
 
@@ -83,6 +71,8 @@ Seguir o `CLAUDE.md` e o `PRODUCT.md`: não inventar factos, não acrescentar de
 
 ## Limitações conhecidas
 
-- Quem está na sala pode transmitir o código do minuto a um colega ausente.
-- Não se verifica se o email da inscrição é o do autor; os enganos corrigem-se no painel.
+- Quem está na sala pode transmitir o código do minuto a alguém de fora.
+- A ligação pessoal segue por email e só aparece no ecrã se o envio falhar; nesse caso, e na entrada com o código da sala, o endereço não é verificado. Os registos indevidos apagam-se no painel.
+- No máximo 1000 inscrições e 400 emails com ligação por dia.
+- Repetir a inscrição muda a resposta, mas não o nome. Para o corrigir, apaga-se o registo no painel e a pessoa inscreve-se de novo.
 - `npm audit` assinala `path-to-regexp`, dependência de `@astrojs/vercel`, sem correção compatível com o Astro 7 à data de 26 de novembro.
