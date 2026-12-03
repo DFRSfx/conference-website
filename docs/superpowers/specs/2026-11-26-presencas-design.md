@@ -17,12 +17,12 @@ Falha se um email de autor chegar ao browser, se os artigos forem visíveis sem 
 ## Funcionamento
 
 1. Inscrição aberta: nome, email e se vai assistir. Um registo por email; repetir muda a resposta e reenvia a ligação, sem alterar o nome. O email não é verificado. A ligação segue por email; só aparece no ecrã, a quem se inscreve pela primeira vez, se o envio falhar. Há um máximo de 1000 inscrições.
-2. Entrada na sala, só no dia da conferência: o QR code projetado, ou o código de 6 dígitos escrito à mão, regista a chegada de quem tem ligação pessoal e inscreve com nome e email quem não a tem. Um email já inscrito não recebe a ligação no ecrã, só por email. O código muda a cada minuto e o servidor aceita o atual e o anterior.
+2. Entrada na sala, só no dia da conferência: o QR code projetado, ou o código de 6 dígitos escrito à mão, regista a chegada de quem tem ligação pessoal e inscreve com nome e email quem não a tem. Um email já inscrito não recebe a ligação no ecrã, só por email. O código é o mesmo durante todo o dia da conferência, por decisão da organização, e o QR code pode ser impresso.
 3. Publicação: cada artigo aparece quando chega a sua hora, só a quem está inscrito. Presume-se que quem apresenta está presente. Os artigos acumulam-se por ordem de hora.
 4. Perguntas, só para artigos disponíveis: o autor recebe a dúvida com o nome e o email da inscrição e responde diretamente.
 5. Administração: assinalar «Faltou», o que retira o artigo, e escolher outro para essa hora; mudar horas (uma hora ocupada troca os dois artigos); copiar a ligação de uma pessoa; apagar inscrições; verificar a configuração; exportar CSV.
 
-Limite aceite: quem está na sala pode transmitir o código, nesse minuto, a alguém de fora.
+Limite aceite: quem tiver o código ou uma fotografia do QR code pode, no dia, registar a entrada sem estar na sala.
 
 ## Páginas
 

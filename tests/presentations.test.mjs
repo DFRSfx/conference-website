@@ -81,12 +81,14 @@ test('perguntas só de quem se inscreveu e a artigos já publicados', () => {
 	assert.equal(asked.question.email, 'p1@example.org');
 });
 
-test('código muda a cada minuto e aceita o anterior', async () => {
-	const time = Date.parse('2026-12-16T19:00:30Z');
-	const current = await r.presenceCode('segredo', time);
-	assert.match(current, /^\d{6}$/);
-	assert.ok(await r.validCode('segredo', current, time + 60_000));
-	assert.ok(!(await r.validCode('segredo', current, time + 120_000)));
+test('código da sala: fixo no dia, diferente noutro dia ou com outro segredo', async () => {
+	const code = await r.presenceCode('segredo', s.date);
+	assert.match(code, /^\d{6}$/);
+	assert.equal(await r.presenceCode('segredo', s.date), code);
+	assert.ok(await r.validCode('segredo', code, s.date));
+	assert.ok(!(await r.validCode('segredo', code, '2027-12-15')));
+	assert.ok(!(await r.validCode('outro', code, s.date)));
+	assert.ok(!(await r.validCode('segredo', undefined, s.date)));
 });
 
 test('CSV: faltas, assistentes e fórmulas neutralizadas', () => {

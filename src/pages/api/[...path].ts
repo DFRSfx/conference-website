@@ -78,7 +78,7 @@ export const ALL: APIRoute = async ({ params, request, cookies, clientAddress, u
 
 			case 'POST checkin': {
 				await backend.limit(`checkin:${clientAddress}`, 300);
-				if (!(await rules.validCode(backend.presenceSecret(), input.code, now.getTime()))) throw new rules.Fail('bad_code', 403);
+				if (!(await rules.validCode(backend.presenceSecret(), input.code, schedule.date))) throw new rules.Fail('bad_code', 403);
 				const { attendee, known } = await change((state) => rules.arrive(state, input, schedule, now, rules.randomToken()));
 				if (known) {
 					await backend.limit(`register:${attendee.email}`, 5);
@@ -113,9 +113,9 @@ export const ALL: APIRoute = async ({ params, request, cookies, clientAddress, u
 
 			case 'GET screen': {
 				await requireAdmin();
-				const code = await rules.presenceCode(backend.presenceSecret(), now.getTime());
+				const code = await rules.presenceCode(backend.presenceSecret(), schedule.date);
 				const svg = await QRCode.toString(pageUrl('checkin', `?c=${code}`, 'pt'), { type: 'svg', margin: 2 });
-				return json({ code, svg, seconds: 60 - now.getUTCSeconds() });
+				return json({ code, svg });
 			}
 
 			case 'POST admin/session': {

@@ -12,7 +12,7 @@ const errors = presentationCopy.pt.errors;
 		<p class="how">Lê o QR code com o telemóvel para ver os artigos e fazer perguntas.</p>
 		<div class="qr" role="img" aria-label="QR code de entrada"></div>
 		<p class="code"></p>
-		<p class="timer"></p>
+		<p class="error" role="status"></p>
 		<p class="login" hidden><a href="/apresentacoes/admin/">Inicia sessão no painel</a> para mostrar o código.</p>
 	</div>
 </BaseLayout>
@@ -29,20 +29,22 @@ const errors = presentationCopy.pt.errors;
 		const response = await api('screen');
 		find('.login').hidden = response.status !== 401;
 		if (!response.ok) {
-			// Sem resposta válida não fica no ecrã um código que já não serve
-			shown = '';
-			find('.qr').replaceChildren();
-			find('.code').textContent = '';
-			find('.timer').textContent = response.status === 401 ? '' : errorText(errors, response.body.error);
+			// O código não muda: uma falha de rede não o tira do ecrã, só a falta de sessão
+			if (response.status === 401) {
+				shown = '';
+				find('.qr').replaceChildren();
+				find('.code').textContent = '';
+			}
+			find('.error').textContent = response.status === 401 || shown ? '' : errorText(errors, response.body.error);
 			return;
 		}
-		const { code, svg, seconds } = response.body;
+		const { code, svg } = response.body;
+		find('.error').textContent = '';
 		if (code !== shown) {
 			shown = code;
 			find('.qr').innerHTML = svg;
 			find('.code').textContent = `${code.slice(0, 3)} ${code.slice(3)}`;
 		}
-		find('.timer').textContent = `O código muda dentro de ${seconds} s.`;
 	}
 
 	tick();
@@ -85,7 +87,7 @@ const errors = presentationCopy.pt.errors;
 		color: var(--c-text-strong);
 	}
 
-	.timer {
+	.error {
 		color: var(--c-text-muted);
 	}
 </style>

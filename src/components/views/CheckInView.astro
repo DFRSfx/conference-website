@@ -62,7 +62,7 @@ const c = copy.checkin;
 		const response = await api('checkin', { code, token, lang: root.dataset.lang, ...values });
 		if (!response.ok) {
 			say(status, errorText(copy.errors, response.body.error), true);
-			// Ligação antiga ou código expirado: o formulário volta a pedir o que falta
+			// Ligação antiga ou código errado: o formulário volta a pedir o que falta
 			if (response.body.error === 'invalid_name') token = null;
 			form.hidden = false;
 			show('.who', !token);
