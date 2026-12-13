@@ -187,7 +187,7 @@
 		"title": "Reaproveitamento de módulos de memória RAM de baixa capacidade: agregação local e distribuída",
 		"abstract": "Replacing RAM modules with higher-capacity alternatives can leave functional components unused. This article examines ways to reuse these modules, either by installing them together in a compatible computer or by using memory available across different computers. The research follows a Design Science Research approach, supported by a narrative literature review, and proposes a low-cost architecture based on Linux and the Network Block Device protocol. The solution makes remote memory available as swap space, without treating it as physical memory directly accessible by the processor. An evaluation protocol is presented to compare local memory configurations, SSD-based swapping and remote swapping, considering usable capacity, performance, stability, energy consumption and cost. The documentary analysis identifies feasibility conditions and limitations but does not establish the performance of the solution, as the prototype has not yet been implemented or tested.",
 		"authors": "Adulai Robalo Só",
-		"slot": "22:50",
+		"slot": "21:30",
 		"titleLang": "pt"
 	},
 	{
