@@ -5,7 +5,7 @@
 		"title": "What Is Scanner Agreement Worth? Vulnerability Triage on Ubuntu Servers Using Technical Signals",
 		"abstract": "Vulnerability scanners generate thousands of alerts per server, and a common heuristic is to trust alerts confirmed by multiple scanners. However, the literature shows that scanners diverge substantially and that agreement can coexist with many false positives. This work aims to evaluate whether agreement across scanners indicates that an alert is genuine in operating system packages on Ubuntu servers, and whether other technical signals perform better triage. We propose a triage module, integrated into a monitoring prototype, that combines outputs from Trivy, Grype, and OSV-Scanner and assigns a confidence level to each alert. The methodology is a two-stage quantitative experimental study with independent manual validation by two annotators: first, we measure the prevalence of true alerts and the precision of scanner agreement; second, we compare a vendor-status rule, logistic regression, and a large language model under a maximum 5% threshold of discarded real vulnerabilities. No empirical results are available yet; vendor-reported status is expected to be more precise than scanner agreement due to fixes applied without version bumps (backports). The work contributes a validation protocol, a labeled dataset, and triage criteria.",
 		"authors": "Dário Soares",
-		"slot": "18:40"
+		"slot": "18:30"
 	},
 	{
 		"id": "paper-2",
@@ -13,7 +13,7 @@
 		"title": "Adversarially robust machine learning-based intrusion detection for in-vehicle CAN networks",
 		"abstract": "The Controller Area Network (CAN) used inside vehicles has no native authentication, so intrusion detection systems (IDS) based on machine learning are a common defence. Their reported performance, however, is usually measured against attackers who ignore the detector, and recent studies show that evasion attacks can sharply reduce detection. This paper presents the context, the state of the art and the planned methodology of a study that evaluates and hardens machine learning-based CAN IDS against protocol-constrained evasion attacks. Detectors from four families will be trained on public datasets, attacked under white-, grey- and black-box assumptions with perturbations restricted to valid CAN frames, and retrained with adversarial training. Two hypotheses on robustness, cost on legitimate traffic and generalisation will be tested statistically over repeated runs. The review identifies gaps in comparable threat models, generalisation and adaptive evaluation. The work is at an early stage and no experimental results are reported yet.",
 		"authors": "Luis Pinto",
-		"slot": "19:00"
+		"slot": "18:50"
 	},
 	{
 		"id": "paper-3",
@@ -21,7 +21,7 @@
 		"title": "What Scanners Do Not See: Detection of Unintended Information Exposure in Web Applications by General-Purpose Automated Scanners",
 		"abstract": "Web applications often expose sensitive information without any attack being needed: configuration files, backups, error messages or extra fields in an API. Teams rely on general-purpose automated scanners to find these flaws, but the studies that compare them mostly measure classic vulnerabilities. This paper assesses which types of unintended information exposure these scanners detect and which ones they miss. A test application was built with 11 planted exposures in 9 categories mapped to CWE and OWASP, plus 3 decoys to measure false positives. OWASP ZAP, in two configurations, Nikto and Nuclei were each run three times with their default options, and the alerts were matched against the catalogue. Together, the four configurations detected 5 of the 11 exposures, and none detected more than 4 on its own. The backups, the verbose error, the extra API fields, a legacy endpoint and the credentials in JavaScript escaped all of them, including 4 of the 7 high-impact exposures. In four of these cases, ZAP received the exposed information but did not recognise it. There were no false positives on the decoys. A clean report from these scanners does not guarantee the absence of leaks, and their limit lies more in interpreting the content than in finding it.",
 		"authors": "Martim Santos",
-		"slot": "19:20"
+		"slot": "19:10"
 	},
 	{
 		"id": "paper-4",
@@ -37,7 +37,7 @@
 		"title": "INSTABILITY IN PREDICTOR SELECTION WITH FIXED CARDINALITY: SUBSTITUTION AMONG CORRELATED VARIABLES AND PRESERVATION OF PREDICTIVE INFORMATION",
 		"abstract": "This study proposes a Monte Carlo simulation to distinguish, in fixed-cardinality predictor selection, between the substitution of correlated variables that preserves information and selection that leads to predictive information loss. The study considers a binary classification problem with 50 predictors: ten informative predictors, organised into two correlated groups, and 40 noise predictors. Three feature selection methods will be compared, each selecting four variables, across scenarios with different sample sizes, correlation levels, and signal architectures. Stability will be measured using Nogueira’s stability estimator. The information contained in each selected subset will be calculated from the data-generating parameters and compared with that of the best possible subset of four signal predictors. Analytical diagnostics show that, with equal weights and fixed means, the Bayesian AUC for the ten signal predictors decreases from 0.850 to 0.725 and 0.693 as the within-group correlation increases from 0 to 0.5 and 0.8, respectively. These values are theoretical and do not represent the results of the confirmatory simulations, which have yet to be conducted. This approach will make it possible to distinguish between substitutions among informative predictors and information losses associated with the selection of noise predictors or a suboptimal feature composition.",
 		"authors": "Nuno Alexandre",
-		"slot": "20:00"
+		"slot": "19:50"
 	},
 	{
 		"id": "paper-6",
@@ -45,7 +45,7 @@
 		"title": "Local Monitoring Tool for Technicians Serving Portuguese Small Businesses: Coverage of Basic Safeguards, Price per Client and the Role of AI",
 		"abstract": "Portuguese small businesses rarely have a cybersecurity technician. This study asks to what extent a local monitoring tool, with artificial intelligence (AI) only where it adds value, enables the technician of an IT services company to cover the basic safeguards of the CIS Controls v8.1 (Implementation Group 1, IG1) for several small businesses, at a price per client compatible with published service contracts. Following Design Science Research, using secondary sources, the 56 safeguards are classified as monitored, prepared by the tool or human only, whether each one needs AI is recorded, and the price per client is estimated in nine scenarios. The tool monitors 7 safeguards and prepares 24 (55%); the remaining 25 stay human and none needs AI. Technician effort is estimated at 9 to 29 hours per client per month. The price per client falls within the range of published contracts (€395–1,200) in five of the nine scenarios, and a local tool pays for itself if it saves less than one minute per covered safeguard. Coverage is supported by a narrow margin and cost only partially. The baseline is automation without AI; local AI is the proposed differentiator, in alert triage and in reports the owner understands without data leaving the company, to be evaluated in the master's thesis.",
 		"authors": "Rui Machado",
-		"slot": "20:10"
+		"slot": "20:00"
 	},
 	{
 		"id": "paper-7",
@@ -53,15 +53,14 @@
 		"title": "WEB ACCESSIBILITY IN PORTUGUESE HIGHER EDUCATION INSTITUTIONS: AUTOMATED VERSUS MANUAL EVALUATION",
 		"abstract": "The web is the main communication channel of higher education institutions (HEIs), but evidence on the accessibility of their websites in Portugal is scarce and predates WCAG 2.2 and the European Accessibility Act. The existing studies rely almost exclusively on automated tools, which detect only part of the barriers. This paper presents the initial phase of a research project that aims to assess the conformance of Portuguese HEI websites with WCAG 2.2 level AA and to understand to what extent automated evaluation underestimates the barriers identified through manual evaluation. Based on the Design Science Research approach, I propose an audit protocol grounded in the WCAG-EM methodology. The protocol combines three automated tools with a manual checklist and will be applied to 15 websites of public and private HEIs. I test three hypotheses, concerning the level of conformance, the difference between automated and manual evaluation, and the difference between public and private HEIs. The paper includes the literature review and the proposed protocol; the next step is data collection.",
 		"authors": "Gustavo da Silva",
-		"slot": "19:30"
+		"slot": "19:20"
 	},
 	{
 		"id": "paper-9",
 		"lang": "en",
 		"title": "Artificial Intelligence Assistant with Human Validation for Live Football Broadcast Graphics",
 		"abstract": "In the production of graphics for live football broadcasts, the operator has to put scores, identifications and statistics on air a few seconds after each match event, and must first confirm that the incoming data are correct. Data now arrive automatically, but choosing the graphic, filling it in and validating it remain, in observed professional practice, manual or dependent on fixed-rule scripts. This paper proposes an artificial intelligence assistant that, based on match events, suggests the next graphic already filled in and leaves the decision to air it to the operator. The aim is to assess to what extent this approach reduces manual steps and the time until the graphic is ready to air, without increasing factual errors. The work follows the design science research approach and evaluates the assistant in two stages: a simulation on the event logs of past matches, compared with a rules-only version, and timed sessions in which operators work with and without the assistant. At this stage, the problem, the review and the evaluation design are presented, and no results have yet been measured. The narrative review indicates that event detection and sports text generation are well studied, and found no work on the graphics operator's workload or on real-time human validation.",
-		"authors": "Rúben Dias",
-		"slot": "18:10"
+		"authors": "Rúben Dias"
 	},
 	{
 		"id": "paper-10",
@@ -69,7 +68,7 @@
 		"title": "THE IMPACT OF ARTIFICIAL INTELLIGENCE ON THE AUTONOMY AND CRITICAL THINKING OF NEW GENERATIONS",
 		"abstract": "Artificial intelligence (AI) is playing an increasingly important role in education, enabling students to clarify doubts, obtain explanations and complete tasks more quickly. Despite its advantages, frequent use of these tools raises concerns about autonomy, critical thinking and young people's ability to solve problems without technological assistance. This research aims to analyse the benefits and potential risks of generative AI and identify usage patterns across different ages and educational levels. To this end, a web application called MindCheck AI is proposed to collect information about participants' habits and present reasoning challenges with and without AI assistance. Completion time, answer accuracy and the ability to justify the reasoning used will be analysed. The research also aims to evaluate a proposal to prohibit students' direct use of generative AI in school activities up to and including the ninth year of schooling, followed by gradual introduction from upper secondary education onwards. The findings are intended to help clarify when AI supports learning and when it may compromise the development of independent skills. The ultimate aim is to provide recommendations for responsible AI use suited to different stages of students' education.",
 		"authors": "Tomás Castro",
-		"slot": "19:50"
+		"slot": "19:40"
 	},
 	{
 		"id": "paper-11",
@@ -85,7 +84,7 @@
 		"title": "DETECTING SETPOINT AND DEFROST MANIPULATION ATTACKS ON SUPERMARKET REFRIGERATION CONTROLLERS: A SIMULATION STUDY",
 		"abstract": "In late 2026, attackers used legitimate functions of internet-exposed supermarket refrigeration controllers to spoil food without malware. This paper compares three ways of limiting the damage once an attacker has access: an alarm on the reported air temperature (D0), device side command limits (D1), and a cumulative-sum check of an independent product probe against a digital-twin prediction (D2). A thermal model of a chilled cabinet, a controller emulator and four attacks (setpoint spike, forced defrost, stealth cooling reduction with replayed readings, slow setpoint drift) were simulated in 3,600 attack runs and 360 benign cabinet-weeks. Unmitigated, every attack spoiled the product within a median of 1.6–6.4 h. D0 missed the forced-defrost, stealth and drift attacks. D1 prevented loss in the spike, defrost and drift attacks without false alarms, even with a 4-hour response time, but missed the stealth attack. D2 detected all four attacks, including the stealth attack, only with an independent probe, and its benefit depended on fast response and model accuracy. The results support device-enforced command limits combined with an independent temperature probe.",
 		"authors": "Bhagavati Savani",
-		"slot": "20:50"
+		"slot": "20:40"
 	},
 	{
 		"id": "paper-14",
@@ -101,7 +100,7 @@
 		"title": "VIBE CODING, VULNERABLE CODE? AN EMPIRICAL SECURITY ASSESSMENT OF CODE GENERATED BY STATE-OF-THE-ART LLMS.",
 		"abstract": "Studies from 2022 to 2025 indicate that a substantial share of the code generated by large language models (LLMs) contains security weaknesses, but the evidence centers on models up to GPT-4. This paper proposes an open and reproducible pipeline to assess the security of Python code generated by current commercial and open-weight LLMs and the effect of three prompting strategies, combining public prompts mapped to the Common Weakness Enumeration (CWE), static analysis, manual validation and statistical testing in an experiment with 1,080 samples. In a pilot study with 390 SecurityEval programs, GitHub Copilot and InCoder code was flagged in 36.9% and 34.6% of cases, with no significant difference (p = .80); however, the tools flagged only 40.8% of the insecure reference implementations and missed 7 of the 17 vulnerable samples confirmed by manual review. The study concludes that static analysis alone underestimates the prevalence of weaknesses, which justifies manual validation and the addition of CodeQL in the main experiment.",
 		"authors": "Diogo Pereira",
-		"slot": "20:20"
+		"slot": "20:10"
 	},
 	{
 		"id": "paper-16",
@@ -109,7 +108,7 @@
 		"title": "ACCESS-CONTROL MECHANISMS IN ASP.NET CORE 10 DOCUMENTATION: AN EXPLORATORY ANALYSIS",
 		"abstract": "Access decisions involve the identity associated with a request and the requested resource. The study considers endpoint access and rules specific to individual objects. This paper examines selected ASP.NET Core 10 documentation and research on broken access control to identify conditions under which an intended authorization rule may not be applied. The exploratory, non-systematic analysis combines product documentation, OWASP guidance and selected academic literature. It distinguishes documented behaviour from conditional risk scenarios involving authentication, fallback policies and resource-dependent decisions. An endpoint may lack an intended restriction if no applicable rule or other control imposes it; a check performed before a resource is loaded may not assess a condition that depends on that resource. Earlier research discusses application-specific authorization rules, but its results cannot be generalised directly to ASP.NET Core 10. No application was developed or tested, and the paper does not estimate vulnerability frequency or impact. The informal source selection and overlap with an existing ASP.NET Core security review limit the conclusions.",
 		"authors": "Vitor Ventura",
-		"slot": "21:00"
+		"slot": "20:50"
 	},
 	{
 		"id": "paper-17",
@@ -117,7 +116,7 @@
 		"title": "AI-BASED EXPLANATIONS FOR PHISHING DETECTION",
 		"abstract": "Phishing exploits human judgement, and large language models (LLMs) can both strengthen attacks and explain why a message is dangerous. This paper examines to what extent LLM-generated explanations in phishing warnings help users identify malicious emails, and what risks of overreliance may arise. A structured narrative review was conducted under an explicit protocol with pre-defined criteria, two-stage screening, appraisal and thematic synthesis. Ten peer-reviewed studies (2021–2026) were synthesised and two preprints were analysed separately. H1 is partially supported: users rated APOLLO’s LLM explanations favourably, and manually written explanations with well-timed warnings reduced click-through in a 900-participant experiment, but no peer-reviewed study shows a behavioural effect of LLM-generated explanations. H2 is inconclusive and rests on indirect evidence: in a 295-participant spam study, chatbot assistance did not improve accuracy (72.5% vs. 70.8%) while increasing trust, and in general decision tasks AI explanations raised acceptance of advice regardless of correctness. We found no peer-reviewed study of later unaided detection. LLM explanations should therefore be designed as verifiable decision support, not as authoritative verdicts.",
 		"authors": "Rúben Afonso",
-		"slot": "19:40"
+		"slot": "19:30"
 	},
 	{
 		"id": "paper-18",
@@ -125,7 +124,7 @@
 		"title": "USER VULNERABILITY TO SMISHING: RISK FACTORS AND PREVENTION MEASURES",
 		"abstract": "Smishing, phishing delivered through SMS and instant messaging, has become one of the most common frauds affecting mobile users, including in Portugal, where scams such as “Olá pai, olá mãe” (“Hi dad, hi mum”) target families. Research on smishing focuses mainly on automated detection, with few studies on why users fall for these attacks or how to protect them. This paper aims to identify the factors that make users vulnerable to smishing and the prevention measures studied so far. It presents the protocol of a systematic literature review based on PRISMA 2020 and proposes a conceptual framework linking vulnerability factors to prevention measures. Preliminary results show that the impersonated entity influenced responses, while other message characteristics and age had mixed or inconsistent effects, and that technical defences offered limited protection, whereas educational measures remain largely unevaluated. The paper concludes that evidence on human factors is scarce and fragmented and proposes, for future research, the hypothesis that message characteristics matter more than user demographics.",
 		"authors": "Filipe Cardoso",
-		"slot": "21:20"
+		"slot": "21:10"
 	},
 	{
 		"id": "paper-19",
@@ -133,7 +132,7 @@
 		"title": "CYBER-HARDENING OF ENTERPRISE IP VIDEO SURVEILLANCE SYSTEMS UNDER THE NIS2 FRAMEWORK: TOWARDS A VENDOR- NEUTRAL SECURITY BASELINE",
 		"abstract": "Enterprise IP video surveillance systems, made up of cameras, recorders, video management systems (VMS) and their integrations, are often deployed with weak default configurations and managed outside the cybersecurity function of the organisations that operate them. Under the NIS2 Directive, transposed in Portugal by Decree-Law No. 125/2025, essential and important entities must manage the risk of these systems and of their physical environment, yet no vendor-neutral reference translates these obligations into verifiable controls. This paper aims to propose a security baseline for these systems, the VSS-SB, organised in four layers and traceable to NIS2 and to international standards, and to define how it will be evaluated. An initial narrative literature review identified five gaps: a focus on isolated and consumer devices, scarce surveillance-specific guidance, the lack of a translation of NIS2 into testable controls, the rarity of measurements of the effect of mitigations, and the separate management of physical security and cybersecurity. The research follows Design Science Research with a mixed-methods approach that combines a laboratory quasi-experiment, before and after the baseline is applied to a multi-vendor system, with validation by industry practitioners. The results presented are preliminary and cover the literature review and the structure of the baseline. The VSS-SB addresses the gaps identified, and confirming its effect depends on the planned experimental evaluation.",
 		"authors": "Pedro Valente",
-		"slot": "20:40"
+		"slot": "20:30"
 	},
 	{
 		"id": "paper-20",
@@ -155,7 +154,7 @@
 		"title": "The Role of Context and Technical Supervision in the Analytical Reliability of Dashboards Developed with Generative Artificial Intelligence: A Conceptual Framework Proposal",
 		"abstract": "The adoption of generative artificial intelligence (GAI) tools in Power BI dashboard development has grown significantly, yet existing research focuses mainly on visualization generation capabilities rather than analytical reliability. This paper addresses that gap by proposing a conceptual framework that relates business context provided to GAI (independent variable), a moderating variable with two sub-dimensions (tool type and technical supervision level), and the analytical reliability of the produced dashboards (dependent variable). The methodology combines a structured literature review, conducted across five databases with pre-defined Boolean search strings, with the development of an original three-dimension framework. Expected outcomes include a validatable framework to guide organizations in selecting the appropriate context and supervision level for each GAI-in-BI scenario, providing the basis for a future experimental study with a 3×3×4 design.",
 		"authors": "Dinis Paiva",
-		"slot": "20:30"
+		"slot": "20:20"
 	},
 	{
 		"id": "paper-25",
@@ -163,7 +162,7 @@
 		"title": "POST-QUANTUM CRYPTOGRAPHY IN TLS 1.3: IMPACT OF HANDSHAKE VOLUME ON INFRASTRUCTURE MIGRATION",
 		"abstract": "The publication of FIPS 203, 204, and 205 standards and the migration deadlines established in the United States and the European Union make it urgent to evaluate the impact of post-quantum cryptography (PQC) on deployed protocols. This work quantifies the increase in TLS 1.3 handshake volume caused by the adoption of post-quantum key establishment and authentication mechanisms, relating it to the TCP initial congestion window and the QUIC anti-amplification limit. A reproducible analytical model was built, fed with standardized sizes of keys, ciphertexts, and signatures, estimating the bytes sent by the client and the server across seven scenarios, ranging from classical configurations to fully post-quantum certificate chains. The results indicate that the hybrid key exchange X25519MLKEM768 incurs a moderate overhead of about 1.1 kB in each direction, whereas post-quantum authentication dominates the volume: with ML-DSA-65, the server sends approximately 16 kB, 11.6 times more than in a classical ECDSA configuration, exceeding both transport limits. It is concluded that authentication migration constitutes the primary performance challenge, justifying a phased migration and measures to reduce certificate chain volume.",
 		"authors": "Rafael Silva",
-		"slot": "18:30"
+		"slot": "18:20"
 	},
 	{
 		"id": "paper-26",
@@ -171,7 +170,7 @@
 		"title": "The Persistent Perimeter",
 		"abstract": "Digital penetration testing has versioned standards and test catalogues. Physical testing has a 2010 manual and a few scattered techniques. This paper sets up a multivocal systematic review to measure that gap and to map what holds physical red teaming back outside critical infrastructure. I built a rubric that scores frameworks from 0 to 3 on five maturity criteria and a codebook with five barrier categories. Nothing is tested yet, but the physical side clearly lacks a versioned test catalogue.",
 		"authors": "Adriano Neto",
-		"slot": "21:10"
+		"slot": "21:00"
 	},
 	{
 		"id": "paper-27",
@@ -179,7 +178,7 @@
 		"title": "AI Diabetic Retinopathy",
 		"abstract": "Diabetic retinopathy is a leading cause of preventable vision loss, and screening depends on trained graders who are in short supply. Deep learning systems can grade retinal photographs automatically, and one has been authorised by the US Food and Drug Administration, but the accuracy reported in validation studies may not hold in routine care. This research-in-progress paper asks whether the sensitivity of artificial intelligence (AI) screening systems is lower in prospective and real-world studies than in retrospective validation studies, and by how much. A pilot narrative review of eight open-access studies (2016–2024) found sensitivities of 87–96% in validation studies and prospective trials, but 51–86% in a head-to-head comparison of seven commercial systems on real-world data. To quantify this gap, a quantitative systematic review with meta-analysis is proposed, reported according to PRISMA 2020. The proposed solution consists of a protocol registered in PROSPERO, an extraction dataset and reproducible R scripts that pool sensitivity and specificity with a bivariate random-effects model, with study setting as a covariate and QUADAS-2 for risk of bias. The hypothesis is supported if pooled sensitivity in prospective and real-world studies is at least five percentage points lower and the 95% confidence interval of the difference excludes zero; three sensitivity analyses test robustness, including counting ungradable images as referrals. The problem, the pilot review and the methodology are complete; the search, screening, extraction and analysis are the next steps. The results presented are preliminary.",
 		"authors": "Tiago Ribeiro",
-		"slot": "19:10"
+		"slot": "19:00"
 	},
 	{
 		"id": "paper-29",
@@ -187,7 +186,7 @@
 		"title": "Reaproveitamento de módulos de memória RAM de baixa capacidade: agregação local e distribuída",
 		"abstract": "Replacing RAM modules with higher-capacity alternatives can leave functional components unused. This article examines ways to reuse these modules, either by installing them together in a compatible computer or by using memory available across different computers. The research follows a Design Science Research approach, supported by a narrative literature review, and proposes a low-cost architecture based on Linux and the Network Block Device protocol. The solution makes remote memory available as swap space, without treating it as physical memory directly accessible by the processor. An evaluation protocol is presented to compare local memory configurations, SSD-based swapping and remote swapping, considering usable capacity, performance, stability, energy consumption and cost. The documentary analysis identifies feasibility conditions and limitations but does not establish the performance of the solution, as the prototype has not yet been implemented or tested.",
 		"authors": "Adulai Robalo Só",
-		"slot": "21:30",
+		"slot": "21:20",
 		"titleLang": "pt"
 	},
 	{
@@ -196,6 +195,6 @@
 		"title": "Securing Airport Industrial Infrastructures Through Artificial Intelligence: A Review of Machine Learning-Based Detection Methods",
 		"abstract": "The increasing digitalization and interconnectivity of airport infrastructures have introduced new cybersecurity challenges, particularly for Industrial Control Systems (ICS) that support critical airport operations. Among these systems, Baggage Handling Systems (BHS) represent an important application context due to their reliance on interconnected sensors, Programmable Logic Controllers, conveyor mechanisms, and industrial communication networks. Cyberattacks or abnormal system behaviours affecting these infrastructures may compromise operational continuity and service reliability.\nThis study presents a structured literature review of Artificial Intelligence-based approaches for cyberattack detection and anomaly detection in Industrial Control Systems, with particular emphasis on the potential applicability of these techniques to airport Baggage Handling Systems. Four representative approaches are examined: Random Forest, Support Vector Machine (SVM), Long Short-Term Memory (LSTM), and Autoencoders. Particular attention is given to Autoencoder-based methods because of their ability to learn normal operational patterns and identify deviations that may indicate abnormal activities or potential cyberattacks. The review analyses existing applications, datasets, detection strategies, performance indicators, and limitations reported in previous studies. Experimental findings from industrial cybersecurity datasets, particularly SWaT and WADI, demonstrate the potential of Autoencoder-based architectures while also highlighting variations in detection performance across different industrial environments. Furthermore, airport-specific studies involving predictive maintenance, baggage anomaly detection, and communication security are examined to assess the current state of AI-based monitoring and cybersecurity in BHS infrastructures.\nThe findings indicate that Machine Learning and Deep Learning techniques offer promising capabilities for identifying abnormal industrial behaviour. However, their effectiveness depends on data quality, model architecture, false-positive and false-negative rates, and operational constraints. Although AI-based techniques have demonstrated promising results in general ICS environments, their direct application to airport Baggage Handling Systems remains insufficiently validated. Further experimental research using representative airport operational and cybersecurity datasets is therefore required.",
 		"authors": "Nawal Rabahi",
-		"slot": "18:20"
+		"slot": "18:10"
 	}
 ]
