@@ -1,4 +1,6 @@
 ---
-lead: Accepted papers are presented in sessions on the conference day.
+lead: Each accepted paper has a 10-minute presentation at the ISLA Gaia auditorium.
 ---
-Presentation length, format and the equipment available in the ISLA Gaia auditorium will be announced here before the conference.
+- **Duration:** 10 minutes per presentation.
+- **Audience questions:** questions to the authors are submitted directly through the website on the [Presentations](/en/presentations/) page.
+- **Slide format:** there is no mandatory template or specific formatting rules for the presentation.

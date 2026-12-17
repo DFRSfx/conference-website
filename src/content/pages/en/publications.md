@@ -1,4 +1,6 @@
 ---
-lead: How accepted papers will be published is not yet defined.
+lead: Accepted papers at ISCCT2026 are compiled in the official Conference Proceedings book.
 ---
-Once the organisers decide, this page will explain where and how accepted ISCCT2026 papers are published.
+The **ISCCT2026 Proceedings Book** brings together all short papers accepted and presented at the conference.
+
+[Download Proceedings Book (PDF)](/documentos/ISCCT2026_Livro_de_Atas.pdf)

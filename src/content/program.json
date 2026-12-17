@@ -1,1 +1,313 @@
-[]
+[
+	{
+		"id": "slot-1730",
+		"day": "2026-12-16",
+		"start": "17:30",
+		"end": "17:40",
+		"type": "session",
+		"title": {
+			"pt": "Does Publication Time Affect Views of Trending YouTube Videos?",
+			"en": "Does Publication Time Affect Views of Trending YouTube Videos?"
+		},
+		"abstract": { "pt": "Andrei Pliukhaev", "en": "Andrei Pliukhaev" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1740",
+		"day": "2026-12-16",
+		"start": "17:40",
+		"end": "17:50",
+		"type": "session",
+		"title": {
+			"pt": "Routes and Proactive Warnings for Blind Pedestrians with Smart Glasses",
+			"en": "Routes and Proactive Warnings for Blind Pedestrians with Smart Glasses"
+		},
+		"abstract": { "pt": "Nuno Camacho", "en": "Nuno Camacho" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1750",
+		"day": "2026-12-16",
+		"start": "17:50",
+		"end": "18:00",
+		"type": "session",
+		"title": {
+			"pt": "Nonexistent packages suggested by coding assistants: risk and mitigation",
+			"en": "Nonexistent packages suggested by coding assistants: risk and mitigation"
+		},
+		"abstract": { "pt": "Guilherme Mota", "en": "Guilherme Mota" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1800",
+		"day": "2026-12-16",
+		"start": "18:00",
+		"end": "18:10",
+		"type": "session",
+		"title": {
+			"pt": "Limits of native moderation against instructions hidden in images",
+			"en": "Limits of native moderation against instructions hidden in images"
+		},
+		"abstract": { "pt": "Mikael Braun", "en": "Mikael Braun" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1810",
+		"day": "2026-12-16",
+		"start": "18:10",
+		"end": "18:20",
+		"type": "session",
+		"title": {
+			"pt": "Securing Airport Industrial Infrastructures Through Artificial Intelligence: A Review of Machine Learning-Based Detection Methods",
+			"en": "Securing Airport Industrial Infrastructures Through Artificial Intelligence: A Review of Machine Learning-Based Detection Methods"
+		},
+		"abstract": { "pt": "Nawal Rabahi", "en": "Nawal Rabahi" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1820",
+		"day": "2026-12-16",
+		"start": "18:20",
+		"end": "18:30",
+		"type": "session",
+		"title": {
+			"pt": "POST-QUANTUM CRYPTOGRAPHY IN TLS 1.3: IMPACT OF HANDSHAKE VOLUME ON INFRASTRUCTURE MIGRATION",
+			"en": "POST-QUANTUM CRYPTOGRAPHY IN TLS 1.3: IMPACT OF HANDSHAKE VOLUME ON INFRASTRUCTURE MIGRATION"
+		},
+		"abstract": { "pt": "Rafael Silva", "en": "Rafael Silva" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1830",
+		"day": "2026-12-16",
+		"start": "18:30",
+		"end": "18:40",
+		"type": "session",
+		"title": {
+			"pt": "What Is Scanner Agreement Worth? Vulnerability Triage on Ubuntu Servers Using Technical Signals",
+			"en": "What Is Scanner Agreement Worth? Vulnerability Triage on Ubuntu Servers Using Technical Signals"
+		},
+		"abstract": { "pt": "Dário Soares", "en": "Dário Soares" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1850",
+		"day": "2026-12-16",
+		"start": "18:50",
+		"end": "19:00",
+		"type": "session",
+		"title": {
+			"pt": "Adversarially robust machine learning-based intrusion detection for in-vehicle CAN networks",
+			"en": "Adversarially robust machine learning-based intrusion detection for in-vehicle CAN networks"
+		},
+		"abstract": { "pt": "Luis Pinto", "en": "Luis Pinto" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1900",
+		"day": "2026-12-16",
+		"start": "19:00",
+		"end": "19:10",
+		"type": "session",
+		"title": {
+			"pt": "AI Diabetic Retinopathy",
+			"en": "AI Diabetic Retinopathy"
+		},
+		"abstract": { "pt": "Tiago Ribeiro", "en": "Tiago Ribeiro" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1910",
+		"day": "2026-12-16",
+		"start": "19:10",
+		"end": "19:20",
+		"type": "session",
+		"title": {
+			"pt": "What Scanners Do Not See: Detection of Unintended Information Exposure in Web Applications by General-Purpose Automated Scanners",
+			"en": "What Scanners Do Not See: Detection of Unintended Information Exposure in Web Applications by General-Purpose Automated Scanners"
+		},
+		"abstract": { "pt": "Martim Santos", "en": "Martim Santos" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1920",
+		"day": "2026-12-16",
+		"start": "19:20",
+		"end": "19:30",
+		"type": "session",
+		"title": {
+			"pt": "WEB ACCESSIBILITY IN PORTUGUESE HIGHER EDUCATION INSTITUTIONS: AUTOMATED VERSUS MANUAL EVALUATION",
+			"en": "WEB ACCESSIBILITY IN PORTUGUESE HIGHER EDUCATION INSTITUTIONS: AUTOMATED VERSUS MANUAL EVALUATION"
+		},
+		"abstract": { "pt": "Gustavo da Silva", "en": "Gustavo da Silva" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1930",
+		"day": "2026-12-16",
+		"start": "19:30",
+		"end": "19:40",
+		"type": "session",
+		"title": {
+			"pt": "AI-BASED EXPLANATIONS FOR PHISHING DETECTION",
+			"en": "AI-BASED EXPLANATIONS FOR PHISHING DETECTION"
+		},
+		"abstract": { "pt": "Rúben Afonso", "en": "Rúben Afonso" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1940",
+		"day": "2026-12-16",
+		"start": "19:40",
+		"end": "19:50",
+		"type": "session",
+		"title": {
+			"pt": "THE IMPACT OF ARTIFICIAL INTELLIGENCE ON THE AUTONOMY AND CRITICAL THINKING OF NEW GENERATIONS",
+			"en": "THE IMPACT OF ARTIFICIAL INTELLIGENCE ON THE AUTONOMY AND CRITICAL THINKING OF NEW GENERATIONS"
+		},
+		"abstract": { "pt": "Tomás Castro", "en": "Tomás Castro" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-1950",
+		"day": "2026-12-16",
+		"start": "19:50",
+		"end": "20:00",
+		"type": "session",
+		"title": {
+			"pt": "INSTABILITY IN PREDICTOR SELECTION WITH FIXED CARDINALITY: SUBSTITUTION AMONG CORRELATED VARIABLES AND PRESERVATION OF PREDICTIVE INFORMATION",
+			"en": "INSTABILITY IN PREDICTOR SELECTION WITH FIXED CARDINALITY: SUBSTITUTION AMONG CORRELATED VARIABLES AND PRESERVATION OF PREDICTIVE INFORMATION"
+		},
+		"abstract": { "pt": "Nuno Alexandre", "en": "Nuno Alexandre" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2000",
+		"day": "2026-12-16",
+		"start": "20:00",
+		"end": "20:10",
+		"type": "session",
+		"title": {
+			"pt": "Local Monitoring Tool for Technicians Serving Portuguese Small Businesses: Coverage of Basic Safeguards, Price per Client and the Role of AI",
+			"en": "Local Monitoring Tool for Technicians Serving Portuguese Small Businesses: Coverage of Basic Safeguards, Price per Client and the Role of AI"
+		},
+		"abstract": { "pt": "Rui Machado", "en": "Rui Machado" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2010",
+		"day": "2026-12-16",
+		"start": "20:10",
+		"end": "20:20",
+		"type": "session",
+		"title": {
+			"pt": "VIBE CODING, VULNERABLE CODE? AN EMPIRICAL SECURITY ASSESSMENT OF CODE GENERATED BY STATE-OF-THE-ART LLMS.",
+			"en": "VIBE CODING, VULNERABLE CODE? AN EMPIRICAL SECURITY ASSESSMENT OF CODE GENERATED BY STATE-OF-THE-ART LLMS."
+		},
+		"abstract": { "pt": "Diogo Pereira", "en": "Diogo Pereira" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2020",
+		"day": "2026-12-16",
+		"start": "20:20",
+		"end": "20:30",
+		"type": "session",
+		"title": {
+			"pt": "The Role of Context and Technical Supervision in the Analytical Reliability of Dashboards Developed with Generative Artificial Intelligence: A Conceptual Framework Proposal",
+			"en": "The Role of Context and Technical Supervision in the Analytical Reliability of Dashboards Developed with Generative Artificial Intelligence: A Conceptual Framework Proposal"
+		},
+		"abstract": { "pt": "Dinis Paiva", "en": "Dinis Paiva" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2030",
+		"day": "2026-12-16",
+		"start": "20:30",
+		"end": "20:40",
+		"type": "session",
+		"title": {
+			"pt": "CYBER-HARDENING OF ENTERPRISE IP VIDEO SURVEILLANCE SYSTEMS UNDER THE NIS2 FRAMEWORK: TOWARDS A VENDOR- NEUTRAL SECURITY BASELINE",
+			"en": "CYBER-HARDENING OF ENTERPRISE IP VIDEO SURVEILLANCE SYSTEMS UNDER THE NIS2 FRAMEWORK: TOWARDS A VENDOR- NEUTRAL SECURITY BASELINE"
+		},
+		"abstract": { "pt": "Pedro Valente", "en": "Pedro Valente" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2040",
+		"day": "2026-12-16",
+		"start": "20:40",
+		"end": "20:50",
+		"type": "session",
+		"title": {
+			"pt": "DETECTING SETPOINT AND DEFROST MANIPULATION ATTACKS ON SUPERMARKET REFRIGERATION CONTROLLERS: A SIMULATION STUDY",
+			"en": "DETECTING SETPOINT AND DEFROST MANIPULATION ATTACKS ON SUPERMARKET REFRIGERATION CONTROLLERS: A SIMULATION STUDY"
+		},
+		"abstract": { "pt": "Bhagavati Savani", "en": "Bhagavati Savani" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2050",
+		"day": "2026-12-16",
+		"start": "20:50",
+		"end": "21:00",
+		"type": "session",
+		"title": {
+			"pt": "ACCESS-CONTROL MECHANISMS IN ASP.NET CORE 10 DOCUMENTATION: AN EXPLORATORY ANALYSIS",
+			"en": "ACCESS-CONTROL MECHANISMS IN ASP.NET CORE 10 DOCUMENTATION: AN EXPLORATORY ANALYSIS"
+		},
+		"abstract": { "pt": "Vitor Ventura", "en": "Vitor Ventura" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2100",
+		"day": "2026-12-16",
+		"start": "21:00",
+		"end": "21:10",
+		"type": "session",
+		"title": {
+			"pt": "The Persistent Perimeter",
+			"en": "The Persistent Perimeter"
+		},
+		"abstract": { "pt": "Adriano Neto", "en": "Adriano Neto" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2110",
+		"day": "2026-12-16",
+		"start": "21:10",
+		"end": "21:20",
+		"type": "session",
+		"title": {
+			"pt": "USER VULNERABILITY TO SMISHING: RISK FACTORS AND PREVENTION MEASURES",
+			"en": "USER VULNERABILITY TO SMISHING: RISK FACTORS AND PREVENTION MEASURES"
+		},
+		"abstract": { "pt": "Filipe Cardoso", "en": "Filipe Cardoso" },
+		"room": "Auditório"
+	},
+	{
+		"id": "slot-2120",
+		"day": "2026-12-16",
+		"start": "21:20",
+		"end": "21:30",
+		"type": "session",
+		"title": {
+			"pt": "Reaproveitamento de módulos de memória RAM de baixa capacidade: agregação local e distribuída",
+			"en": "Reaproveitamento de módulos de memória RAM de baixa capacidade: agregação local e distribuída"
+		},
+		"abstract": { "pt": "Adulai Robalo Só", "en": "Adulai Robalo Só" },
+		"room": "Auditório"
+	},
+	{
+		"id": "closing",
+		"day": "2026-12-16",
+		"start": "21:30",
+		"end": "21:40",
+		"type": "closing",
+		"title": {
+			"pt": "Sessão de encerramento",
+			"en": "Closing session"
+		},
+		"room": "Auditório"
+	}
+]

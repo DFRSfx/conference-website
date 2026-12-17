@@ -8,8 +8,9 @@ const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 const tr = t(lang);
 const copy = {
 	pt: {
-		lead: 'Para questões sobre a ISCCT2026, escreve para o email da organização.',
-		emailLabel: 'Email da organização',
+		lead: 'Para questões sobre a ISCCT2026, contacta o responsável pela conferência.',
+		emailLabel: 'Contacto oficial',
+		contactPerson: 'Prof. Doutor Firmino Silva · Diretor do Centro de Investigação do ISLA Gaia',
 		write: 'Escrever email',
 		copy: 'Copiar endereço',
 		copied: 'Copiado',
@@ -21,8 +22,9 @@ const copy = {
 		hostNote: 'Até haver um contacto da organização, as questões gerais sobre o local podem ser dirigidas ao ISLA Gaia através do seu site.',
 	},
 	en: {
-		lead: 'For questions about ISCCT2026, write to the organisers by email.',
-		emailLabel: 'Organisers’ email',
+		lead: 'For questions about ISCCT2026, contact the conference chair.',
+		emailLabel: 'Official contact',
+		contactPerson: 'Prof. Doutor Firmino Silva · Director of the Research Centre at ISLA Gaia',
 		write: 'Write an email',
 		copy: 'Copy address',
 		copied: 'Copied',
@@ -42,6 +44,7 @@ const shortcuts: RouteKey[] = ['faq', 'cfp', 'submission', 'dates', 'venue'];
 		site.email ? (
 			<section class="mail" aria-labelledby="mail-h" data-reveal>
 				<h2 id="mail-h" class="eyebrow">{copy.emailLabel}</h2>
+				<p class="muted">{copy.contactPerson}</p>
 				<p class="address">
 					<a href={`mailto:${site.email}`}>{site.email}</a>
 				</p>

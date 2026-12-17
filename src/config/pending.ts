@@ -7,6 +7,4 @@ export interface PendingItem {
 	team?: string;
 }
 
-export const submissionPending: PendingItem[] = [
-	{ label: { pt: 'Publicação dos trabalhos aceites', en: 'Publication of accepted papers' } },
-];
+export const submissionPending: PendingItem[] = [];

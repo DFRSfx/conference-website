@@ -1,4 +1,6 @@
 ---
-lead: Os trabalhos aceites são apresentados em sessões no dia da conferência.
+lead: Cada trabalho aceite tem uma apresentação de 10 minutos no Auditório do ISLA Gaia.
 ---
-A duração das apresentações, o formato e o equipamento disponível no Auditório do ISLA Gaia serão anunciados aqui antes da conferência.
+- **Duração:** 10 minutos por apresentação.
+- **Perguntas do público:** as perguntas aos autores são submetidas diretamente através do website na página [Apresentações](/apresentacoes/).
+- **Formato dos slides:** não existe modelo obrigatório nem regras específicas de formatação para a apresentação.

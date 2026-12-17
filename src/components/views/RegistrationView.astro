@@ -16,18 +16,20 @@ const price = (v: number) => (v === 0 ? (lang === 'pt' ? 'Gratuito' : 'Free') : 
 
 const copy = {
 	pt: {
-		lead: 'As condições de inscrição ainda não foram definidas pela organização.',
+		lead: 'A assistência à conferência é pública, gratuita e livre. A apresentação de short papers é exclusiva a estudantes dos dois mestrados do ISLA Gaia.',
 		tbaTitle: 'Inscrição',
 		tbaText: 'Modalidades, preços e prazos de inscrição serão publicados nesta página.',
 		early: 'Inscrição antecipada',
 		late: 'Inscrição normal',
+		authorsNote: 'Apresentação de short papers: restrita aos estudantes dos Mestrados em Engenharia Informática e em Engenharia de Tecnologias e Sistemas Web do ISLA Gaia.',
 	},
 	en: {
-		lead: 'Registration terms have not yet been set by the organisers.',
+		lead: 'Attendance is open to the public, free and without prior registration. Short-paper presentations are restricted to students of the two MSc programmes at ISLA Gaia.',
 		tbaTitle: 'Registration',
 		tbaText: 'Registration options, fees and deadlines will be posted on this page.',
 		early: 'Early registration',
 		late: 'Standard registration',
+		authorsNote: 'Short-paper presentations: restricted to students of the MSc programmes in Computer Engineering and Web Technologies and Systems Engineering at ISLA Gaia.',
 	},
 }[lang];
 ---
@@ -47,6 +49,7 @@ const copy = {
 					groups.map(({ mode, rows }) => (
 						<section aria-labelledby={`fees-${mode}`} class="fees">
 							<h2 id={`fees-${mode}`}>{tr(`fees.${mode}`)}</h2>
+							<p class="muted" style="margin-block-end: var(--s-4);">{copy.authorsNote}</p>
 							<div class="table-wrap">
 								<table>
 									<thead>

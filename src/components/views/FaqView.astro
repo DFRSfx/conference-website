@@ -57,12 +57,12 @@ const byLang: Record<Lang, Group[]> = {
 							: `Os pareceres e a notificação das decisões decorrem a ${fmt(notification.data.date)}.`
 						: `A data será publicada em ${link('dates', 'datas importantes')}.`,
 				],
-				['Como são revistos os trabalhos?', 'O processo e os critérios de revisão foram estruturados pela equipa Programa Científico (2 revisores por artigo, regras de conflito de interesses e 6 critérios de pontuação) e constam das normas de submissão.'],
+				['Como são revistos os trabalhos?', `A conferência segue revisão duplamente cega (2 revisores por artigo e 9 critérios de avaliação), detalhada nas ${link('review', 'normas de revisão')}.`],
 				[
 					'O que acontece depois da aceitação?',
 					`Os autores preparam a versão final${cameraReady ? ` (${cameraReady.data.tentative ? 'data proposta: ' : 'até '}${fmt(cameraReady.data.date)})` : ''} e apresentam o trabalho numa sessão no dia da conferência.`,
 				],
-				['Os trabalhos aceites são publicados?', 'A forma de publicação ainda não está definida e será anunciada no site.'],
+				['Os trabalhos aceites são publicados?', `Sim. Todos os trabalhos aceites estão compilados no Livro de Atas disponível na página ${link('publications', 'publicações')}.`],
 			],
 		},
 		{
@@ -120,12 +120,12 @@ const byLang: Record<Lang, Group[]> = {
 							: `Reviews and decision notification take place on ${fmt(notification.data.date)}.`
 						: `The date will be posted under ${link('dates', 'important dates')}.`,
 				],
-				['How are papers reviewed?', 'The review process and criteria were structured by the Scientific Programme team (2 reviewers per paper, conflict-of-interest rules, and 6 scoring criteria) and are detailed in the submission guidelines.'],
+				['How are papers reviewed?', `The conference follows a double-blind peer-review process (2 reviewers per paper and 9 evaluation criteria), detailed in the ${link('review', 'reviewer guidelines')}.`],
 				[
 					'What happens after acceptance?',
 					`Authors prepare the final version${cameraReady ? ` (${cameraReady.data.tentative ? 'proposed date: ' : 'by '}${fmt(cameraReady.data.date)})` : ''} and present the paper in a session on the conference day.`,
 				],
-				['Are accepted papers published?', 'How accepted papers will be published is not yet decided and will be announced on the site.'],
+				['Are accepted papers published?', `Yes. All accepted papers are compiled in the Proceedings book available on the ${link('publications', 'publications')} page.`],
 			],
 		},
 		{

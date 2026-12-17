@@ -25,8 +25,8 @@ export const site = {
 	host: { name: 'ISLA Gaia', url: 'https://www.islagaia.pt' },
 	coHost: null as { name: string; url: string } | null,
 	// A definir pela organização
-	email: 'a22609978@mail.islagaia.pt' as string | null,
-	phone: null as string | null,
+	email: 'firmino.silva@islagaia.pt' as string | null,
+	phone: '+351 962 832 832' as string | null,
 	links: {
 		submit: 'https://submissions.iscct.islagaia.net' as string | null,
 	},

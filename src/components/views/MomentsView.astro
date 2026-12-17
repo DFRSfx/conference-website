@@ -1,0 +1,261 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { defaultLang, localizePath, type Lang } from '../../i18n/routes';
+import groupPhoto from '../../assets/photos/conferencia-grupo.jpg';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+
+const extraModules = import.meta.glob<{ default: ImageMetadata }>(
+	'../../assets/momentos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+	{ eager: true },
+);
+
+const extraPhotos = Object.entries(extraModules)
+	.sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+	.map(([, mod], index) => ({
+		src: mod.default,
+		featured: false,
+		alt: {
+			pt: `Momento da ISCCT2026 (${index + 1})`,
+			en: `ISCCT2026 moment (${index + 1})`,
+		},
+		caption: null as { pt: string; en: string } | null,
+	}));
+
+const gallery = [
+	{
+		src: groupPhoto,
+		featured: true,
+		alt: {
+			pt: 'Fotografia de grupo dos participantes, autores e docente da ISCCT2026 no palco do Auditório do ISLA Gaia com os certificados',
+			en: 'Group photo of ISCCT2026 participants, authors and lecturer on the ISLA Gaia auditorium stage holding certificates',
+		},
+		caption: {
+			pt: 'Encerramento da ISCCT2026 no Auditório do ISLA Gaia — autores, equipa organizadora e orientação docente.',
+			en: 'Closing of ISCCT2026 at the ISLA Gaia auditorium — authors, organising team and faculty supervision.',
+		} as { pt: string; en: string } | null,
+	},
+	...extraPhotos,
+];
+
+const copy = {
+	pt: {
+		lead: 'Registos da 1.ª edição da ISCCT2026, a 16 de dezembro de 2026 no Auditório do ISLA Gaia.',
+		thanksEyebrow: 'Agradecimento',
+		thanksTitle: 'Obrigado a todos os que tornaram a ISCCT2026 possível',
+		thanksText:
+			'Um agradecimento especial a todos os autores, revisores, colegas das equipas organizadoras, docentes e público presente no Auditório do ISLA Gaia. A vossa dedicação, partilha científica e espírito de equipa deram vida a esta conferência.',
+		proceedings: 'Descarregar Livro de Atas (PDF)',
+		program: 'Ver programa',
+		galleryTitle: 'Galeria da conferência',
+		close: 'Fechar fotografia',
+	},
+	en: {
+		lead: 'Highlights from the 1st edition of ISCCT2026, held on 16 December 2026 at the ISLA Gaia auditorium.',
+		thanksEyebrow: 'Acknowledgements',
+		thanksTitle: 'Thank you to everyone who made ISCCT2026 possible',
+		thanksText:
+			'A special thank you to all authors, reviewers, organising teams, faculty members and everyone who joined us at the ISLA Gaia auditorium. Your dedication, scientific exchange and teamwork brought this conference to life.',
+		proceedings: 'Download Proceedings (PDF)',
+		program: 'View programme',
+		galleryTitle: 'Conference gallery',
+		close: 'Close photo',
+	},
+}[lang];
+---
+
+<PageLayout routeKey="moments" lead={copy.lead}>
+	<section class="thanks-banner" aria-labelledby="thanks-h" data-reveal>
+		<div class="thanks-copy">
+			<span class="eyebrow">{copy.thanksEyebrow}</span>
+			<h2 id="thanks-h">{copy.thanksTitle}</h2>
+			<p class="muted">{copy.thanksText}</p>
+			<div class="cluster">
+				<a class="btn btn--primary" href="/documentos/ISCCT2026_Livro_de_Atas.pdf" target="_blank" rel="noopener">{copy.proceedings}</a>
+				<a class="btn btn--secondary" href={localizePath('program', lang)}>{copy.program}</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="gallery-section" aria-labelledby="gallery-h">
+		<h2 id="gallery-h" class="visually-hidden">{copy.galleryTitle}</h2>
+		<div class="gallery-grid" data-reveal>
+			{
+				gallery.map((item) => (
+					<figure class:list={['gallery-card', { 'gallery-card--featured': item.featured }]}>
+						<button type="button" class="gallery-media" data-lightbox>
+							<Picture
+								src={item.src}
+								alt={item.alt[lang]}
+								formats={['avif', 'webp']}
+								widths={item.featured ? [640, 1024, 1600] : [480, 900, 1400]}
+								sizes={item.featured ? '(max-width: 48rem) 100vw, 72rem' : '(max-width: 48rem) 100vw, 34rem'}
+								loading={item.featured ? 'eager' : 'lazy'}
+							/>
+						</button>
+						{item.caption && <figcaption class="muted">{item.caption[lang]}</figcaption>}
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<dialog class="lightbox" aria-label={copy.galleryTitle}>
+		<button type="button" class="btn btn--subtle lightbox-close" aria-label={copy.close}>{copy.close}</button>
+		<img src="" alt="" class="lightbox-img" />
+	</dialog>
+</PageLayout>
+
+<script is:inline>
+	(() => {
+		const dialog = document.querySelector('.lightbox');
+		const targetImg = dialog?.querySelector('.lightbox-img');
+		const closeBtn = dialog?.querySelector('.lightbox-close');
+		if (!dialog || !targetImg) return;
+
+		document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const img = btn.querySelector('img');
+				if (!img) return;
+				targetImg.src = img.currentSrc || img.src;
+				targetImg.alt = img.alt;
+				dialog.showModal();
+			});
+		});
+
+		closeBtn?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+	})();
+</script>
+
+<style>
+	.thanks-banner {
+		padding: var(--s-6);
+		background: var(--c-surface);
+		border: 1px solid var(--c-border);
+		border-inline-start: 4px solid var(--c-primary);
+		border-radius: var(--radius);
+		margin-block-end: var(--s-7);
+	}
+
+	.thanks-copy {
+		display: grid;
+		gap: var(--s-3);
+		max-width: 66ch;
+	}
+
+	.thanks-copy h2 {
+		font-size: var(--fs-2);
+		font-family: var(--font-display);
+		font-weight: 600;
+		color: var(--c-text-strong);
+	}
+
+	.thanks-copy p {
+		line-height: 1.65;
+	}
+
+	.gallery-grid {
+		display: grid;
+		gap: var(--s-5);
+		grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+	}
+
+	.gallery-card {
+		margin: 0;
+		background: var(--c-bg);
+		border: 1px solid var(--c-border);
+		border-radius: var(--radius);
+		overflow: hidden;
+		display: grid;
+		align-content: start;
+	}
+
+	.gallery-card--featured {
+		grid-column: 1 / -1;
+	}
+
+	.gallery-media {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: var(--c-ink);
+		overflow: hidden;
+		cursor: zoom-in;
+	}
+
+	.gallery-media :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		transition: transform 250ms ease;
+	}
+
+	.gallery-card--featured .gallery-media :global(img) {
+		aspect-ratio: auto;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.gallery-media:hover :global(img) {
+			transform: scale(1.02);
+		}
+	}
+
+	.gallery-card figcaption {
+		padding: var(--s-4) var(--s-5);
+		font-size: var(--fs--1);
+		line-height: 1.5;
+	}
+
+	.lightbox {
+		max-width: min(92vw, 80rem);
+		max-height: 90dvh;
+		margin: auto;
+		padding: var(--s-3);
+		border: 0;
+		border-radius: var(--radius);
+		background: var(--c-ink);
+		display: grid;
+		gap: var(--s-3);
+		justify-items: end;
+	}
+
+	.lightbox:not([open]) {
+		display: none;
+	}
+
+	.lightbox::backdrop {
+		background: rgba(13, 27, 42, 0.85);
+		backdrop-filter: blur(4px);
+	}
+
+	.lightbox-img {
+		max-width: 100%;
+		max-height: calc(90dvh - 5rem);
+		object-fit: contain;
+		border-radius: var(--radius-sm);
+	}
+
+	@media (max-width: 48rem) {
+		.thanks-banner {
+			padding: var(--s-5) var(--s-4);
+		}
+
+		.thanks-copy .cluster {
+			display: grid;
+			grid-template-columns: 1fr;
+		}
+
+		.thanks-copy .btn {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+</style>

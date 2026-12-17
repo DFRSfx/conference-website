@@ -1,1 +1,184 @@
-[]
+[
+	{
+		"id": "gc-dinis-paiva",
+		"name": "Dinis Paiva",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "general-chair"
+	},
+	{
+		"id": "gc-vitor-ventura",
+		"name": "Vitor Ventura",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "general-chair"
+	},
+	{
+		"id": "gc-adriano-neto",
+		"name": "Adriano Neto",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "general-chair"
+	},
+	{
+		"id": "gc-pedro-valente",
+		"name": "Pedro Valente",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "general-chair"
+	},
+	{
+		"id": "sci-adriano-neto",
+		"name": "Adriano Neto",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-andrei-pliukhaev",
+		"name": "Andrei Pliukhaev",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-bhagavati-savani",
+		"name": "Bhagavati Savani",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-dario-soares",
+		"name": "Dário Soares",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-dinis-paiva",
+		"name": "Dinis Paiva",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-diogo-pereira",
+		"name": "Diogo Pereira",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-filipe-cardoso",
+		"name": "Filipe Cardoso",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-guilherme-mota",
+		"name": "Guilherme Mota",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-gustavo-silva",
+		"name": "Gustavo da Silva",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-luis-pinto",
+		"name": "Luis Pinto",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-martim-santos",
+		"name": "Martim Santos",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-mikael-braun",
+		"name": "Mikael Braun",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-nuno-alexandre",
+		"name": "Nuno Alexandre",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-nuno-camacho",
+		"name": "Nuno Camacho",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-pedro-valente",
+		"name": "Pedro Valente",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-rafael-silva",
+		"name": "Rafael Silva",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-ruben-afonso",
+		"name": "Rúben Afonso",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-ruben-dias",
+		"name": "Rúben Dias",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-rui-machado",
+		"name": "Rui Machado",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-tiago-ribeiro",
+		"name": "Tiago Ribeiro",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-tomas-castro",
+		"name": "Tomás Castro",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	},
+	{
+		"id": "sci-vitor-ventura",
+		"name": "Vitor Ventura",
+		"affiliation": "ISLA Gaia",
+		"country": "Portugal",
+		"group": "scientific"
+	}
+]

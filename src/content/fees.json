@@ -1,1 +1,13 @@
-[]
+[
+	{
+		"id": "public-attendance",
+		"category": { "pt": "Assistência (público geral)", "en": "Attendance (general public)" },
+		"mode": "onsite",
+		"early": 0,
+		"late": 0,
+		"note": {
+			"pt": "Entrada gratuita e livre, sem necessidade de inscrição prévia.",
+			"en": "Free and open admission, no prior registration required."
+		}
+	}
+]

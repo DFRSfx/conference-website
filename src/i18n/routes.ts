@@ -22,6 +22,7 @@ export const routes = {
 	contact: { pt: 'contactos', en: 'contact' },
 	faq: { pt: 'perguntas-frequentes', en: 'faq' },
 	accessibility: { pt: 'acessibilidade', en: 'accessibility' },
+	moments: { pt: 'momentos', en: 'moments' },
 	presentations: { pt: 'apresentacoes', en: 'presentations' },
 	signup: { pt: 'apresentacoes/inscricao', en: 'presentations/sign-up' },
 	checkin: { pt: 'apresentacoes/presenca', en: 'presentations/check-in' },
@@ -42,11 +43,7 @@ export type NavEntry = RouteKey | NavGroup;
 // funcionam), mas saem do menu e do sitemap e levam noindex. Quando tiverem conteúdo, retirar daqui
 // e voltar a pô-las no `nav`. As de apresentações são partilhadas por ligação direta.
 export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
-	'registration',
-	'program',
 	'news',
-	'publications',
-	'presentation',
 	'signup',
 	'checkin',
 ]);
@@ -54,8 +51,9 @@ export const hiddenRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
 // Menu principal: três grupos. Grupos abrem com <details>; páginas soltas são links diretos.
 export const nav: NavEntry[] = [
 	{ label: 'conference', items: ['about', 'topics', 'committees', 'partners'] },
-	{ label: 'submissions', items: ['cfp', 'submission', 'review', 'dates'] },
-	{ label: 'participate', items: ['presentations', 'venue', 'faq', 'contact'] },
+	{ label: 'submissions', items: ['cfp', 'submission', 'review', 'presentation', 'publications', 'dates'] },
+	{ label: 'participate', items: ['program', 'presentations', 'registration', 'venue', 'faq', 'contact'] },
+	'moments',
 ];
 
 export const footerGroups: NavGroup[] = nav.filter((e): e is NavGroup => typeof e !== 'string');

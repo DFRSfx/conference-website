@@ -20,11 +20,11 @@ const copy = {
 		city: 'Cidade',
 		cityText: 'Na margem sul do Douro, em frente ao Porto.',
 		tbaTitle: 'Informação prática',
-		tbaText: 'Estes pontos serão publicados aqui antes da conferência.',
+		tbaText: 'ISLA Gaia — Rua Diogo de Macedo, 192, 4400-107 Vila Nova de Gaia (junto à Avenida da República).',
 		items: [
-			['Como chegar', 'Transportes públicos e acesso ao ISLA Gaia.'],
-			['Estacionamento', 'Onde estacionar perto do auditório.'],
-			['Acessibilidade', 'Acesso ao auditório para pessoas com mobilidade reduzida.'],
+			['Como chegar', 'Metro do Porto (Linha D — Amarela), estações João de Deus ou D. João II, a poucos minutos a pé pela Avenida da República, bem como autocarros STCP e UNIR.'],
+			['Estacionamento', 'Estacionamento tarifado na Rua Diogo de Macedo e Avenida da República, e parques públicos próximos (El Corte Inglés e Câmara Municipal de Gaia).'],
+			['Acessibilidade', 'O edifício e o auditório dispõem de acesso para pessoas com mobilidade reduzida. Para apoio específico, contacta previamente a organização.'],
 		],
 		calendar: 'Adicionar ao calendário',
 		contact: 'Contactos',
@@ -36,11 +36,11 @@ const copy = {
 		city: 'City',
 		cityText: 'On the south bank of the Douro, facing Porto.',
 		tbaTitle: 'Practical information',
-		tbaText: 'These points will be posted here before the conference.',
+		tbaText: 'ISLA Gaia — Rua Diogo de Macedo, 192, 4400-107 Vila Nova de Gaia (next to Avenida da República).',
 		items: [
-			['Getting there', 'Public transport and access to ISLA Gaia.'],
-			['Parking', 'Where to park near the auditorium.'],
-			['Accessibility', 'Access to the auditorium for people with reduced mobility.'],
+			['Getting there', 'Porto Metro (Line D — Yellow), João de Deus or D. João II stations, a short walk via Avenida da República, plus STCP and UNIR bus lines.'],
+			['Parking', 'Street parking on Rua Diogo de Macedo and Avenida da República, and nearby public car parks (El Corte Inglés and Vila Nova de Gaia City Hall).'],
+			['Accessibility', 'The building and auditorium are accessible for people with reduced mobility. Contact the organisers in advance if you need assistance.'],
 		],
 		calendar: 'Add to calendar',
 		contact: 'Contact',
@@ -66,7 +66,6 @@ const facts: Fact[] = [
 			{
 				copy.items.map(([title, text], i) => (
 					<li style={`--d:${i}`}>
-						<span class="badge badge--tentative">{tr('tba')}</span>
 						<h3>{title}</h3>
 						<p class="muted">{text}</p>
 					</li>

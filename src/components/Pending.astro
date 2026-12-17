@@ -20,31 +20,35 @@ const copy = {
 }[lang];
 ---
 
-<section class="pending" aria-labelledby={`${id}-h`} data-reveal>
-	<h2 id={`${id}-h`}>{copy.title}</h2>
-	<ul role="list">
-		{
-			items.map((item, i) => (
-				<li style={`--d:${i}`}>
-					<span class="what">{item.label[lang]}</span>
-					{item.team && teams.has(item.team) && (
-						<span class="who">
-							<span class="visually-hidden">, </span>
-							{copy.team} {teams.get(item.team)}
-						</span>
-					)}
-				</li>
-			))
-		}
-	</ul>
-	{
-		site.email && (
-			<p class="ask">
-				{copy.questions} <a href={`mailto:${site.email}`}>{site.email}</a>
-			</p>
-		)
-	}
-</section>
+{
+	items.length > 0 && (
+		<section class="pending" aria-labelledby={`${id}-h`} data-reveal>
+			<h2 id={`${id}-h`}>{copy.title}</h2>
+			<ul role="list">
+				{
+					items.map((item, i) => (
+						<li style={`--d:${i}`}>
+							<span class="what">{item.label[lang]}</span>
+							{item.team && teams.has(item.team) && (
+								<span class="who">
+									<span class="visually-hidden">, </span>
+									{copy.team} {teams.get(item.team)}
+								</span>
+							)}
+						</li>
+					))
+				}
+			</ul>
+			{
+				site.email && (
+					<p class="ask">
+						{copy.questions} <a href={`mailto:${site.email}`}>{site.email}</a>
+					</p>
+				)
+			}
+		</section>
+	)
+}
 
 <style>
 	.pending {

@@ -1,4 +1,6 @@
 ---
-lead: A forma de publicação dos trabalhos aceites ainda não está definida.
+lead: Os trabalhos aceites na ISCCT2026 estão reunidos no Livro de Atas oficial da conferência.
 ---
-Quando a organização a definir, esta página explica onde e como são publicados os trabalhos aceites na ISCCT2026.
+O **Livro de Atas da ISCCT2026** (*Proceedings*) compila todos os *short papers* aceites e apresentados na conferência.
+
+[Descarregar Livro de Atas (PDF)](/documentos/ISCCT2026_Livro_de_Atas.pdf)

@@ -91,6 +91,10 @@ export const pageMeta: Record<RouteKey, { title: Dict; description: Dict }> = {
 		title: { pt: 'Contactos', en: 'Contact' },
 		description: { pt: 'Contactos da organização da ISCCT2026.', en: 'Contacting the ISCCT2026 organisers.' },
 	},
+	moments: {
+		title: { pt: 'Momentos', en: 'Moments' },
+		description: { pt: 'Registos fotográficos e agradecimentos da ISCCT2026 no Auditório do ISLA Gaia.', en: 'Photo highlights and acknowledgements from ISCCT2026 at the ISLA Gaia auditorium.' },
+	},
 };
 
 export const ui = {
