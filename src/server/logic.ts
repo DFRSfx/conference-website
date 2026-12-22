@@ -1,4 +1,5 @@
 // Regras das apresentações, sem acesso a rede nem a segredos. Importado também pelos testes em Node.
+import { timingSafeEqual } from 'node:crypto';
 
 export interface Article {
 	id: string;
@@ -222,7 +223,12 @@ export async function presenceCode(secret: string, day: string): Promise<string>
 	return String(parseInt(digest.slice(0, 8), 16) % 1_000_000).padStart(6, '0');
 }
 
-export const validCode = async (secret: string, code: unknown, day: string) => code === (await presenceCode(secret, day));
+export function sameHex(a: unknown, b: string): boolean {
+	if (typeof a !== 'string' || a.length !== b.length) return false;
+	return timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
+
+export const validCode = async (secret: string, code: unknown, day: string) => sameHex(code, await presenceCode(secret, day));
 
 export function csv(state: State, articles: Article[]): string {
 	// Um valor começado por = + - @ seria executado como fórmula ao abrir no Excel

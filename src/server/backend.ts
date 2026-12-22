@@ -2,7 +2,7 @@
 import { getSecret } from 'astro:env/server';
 import nodemailer, { type Transporter } from 'nodemailer';
 import { presentations } from '../config/presentations';
-import { Fail, lisbon, sign, type Article, type Store } from './logic';
+import { Fail, lisbon, sameHex, sign, type Article, type Store } from './logic';
 import list from './articles.json';
 
 // Os valores por omissão só existem em desenvolvimento; em produção, a falta de configuração é um erro
@@ -161,12 +161,12 @@ export async function newSession() {
 
 export async function validSession(value = '') {
 	const [until, mac] = value.split('.');
-	return Number(until) > Date.now() && mac === (await sign(sessionKey(), until));
+	return Number(until) > Date.now() && sameHex(mac, await sign(sessionKey(), until));
 }
 
-// Compara assinaturas e não os textos, para o tempo de resposta não revelar a palavra-passe
+// Compara assinaturas em tempo constante, para o tempo de resposta não revelar a palavra-passe
 export const samePassword = async (given: unknown) =>
-	typeof given === 'string' && (await sign(presenceSecret(), given)) === (await sign(presenceSecret(), adminPassword()));
+	typeof given === 'string' && sameHex(await sign(presenceSecret(), given), await sign(presenceSecret(), adminPassword()));
 
 export interface Check {
 	label: string;

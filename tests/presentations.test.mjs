@@ -107,8 +107,8 @@ test('lista de artigos: dados completos, horas válidas e sem repetições', () 
 		assert.ok(a.title && a.abstract, a.id);
 		assert.match(a.lang ?? '', /^(pt|en)$/, a.id);
 		if (a.email) assert.equal(r.address(a.email), a.email.toLowerCase(), a.id);
-		// Quem tem hora vai apresentar: sem autor ou email não há a quem perguntar
-		if (a.slot) assert.ok(a.authors && a.email, a.id);
+		// Quem tem hora vai apresentar: exige nome do autor (email é opcional após o evento)
+		if (a.slot) assert.ok(a.authors, a.id);
 		if (a.titleLang) assert.match(a.titleLang, /^(pt|en)$/, a.id);
 		if (a.pdf) assert.ok(existsSync(new URL(`../public/apresentacoes/${a.pdf}`, import.meta.url)), a.pdf);
 	}
