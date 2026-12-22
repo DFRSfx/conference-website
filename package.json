@@ -23,5 +23,9 @@
     "@astrojs/check": "^0.9.12",
     "@types/nodemailer": "^8.0.2",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": ">=8.1.0",
+    "tar": ">=8.0.2"
   }
 }
